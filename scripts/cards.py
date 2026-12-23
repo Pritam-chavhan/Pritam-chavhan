@@ -114,10 +114,10 @@ def clause():
             x += wd + 7
     css = "@keyframes h{0%,12%{transform:scaleX(0)}26%,92%{transform:scaleX(1)}100%{transform:scaleX(0)}}.h{animation:h 7s ease-in-out infinite;transform-origin:560px 0}.h2{animation-delay:.5s}" \
           "@keyframes k{0%,38%{transform:scale(0)}44%{transform:scale(1.15)}48%,92%{transform:scale(1)}100%{transform:scale(0)}}#k{animation:k 7s infinite;transform-origin:762px 226px}" \
-          "@keyframes q{0%,28%{stroke-dashoffset:1}38%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}#q{stroke-dasharray:1;animation:q 7s infinite}"
+          "@keyframes q{0%,28%{stroke-dashoffset:1}38%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}#q{stroke-dasharray:1 2;animation:q 7s infinite}"
     art = f'''<g transform="rotate(3 650 160)"><rect x="548" y="30" width="226" height="300" fill="#0A3B33"/></g><rect x="540" y="24" width="230" height="300" fill="#fff"/>
 <rect class="h" x="560" y="131" width="196" height="19" fill="{SUN}"/><rect class="h h2" x="560" y="156" width="120" height="19" fill="{SUN}"/><g fill="#5B7A74">{rows}</g>
-<path id="q" pathLength="1" fill="none" stroke="#D93A2B" stroke-width="4" stroke-linecap="round" d="M552 126C545 126 545 126 545 134V170C545 180 545 180 552 180"/>
+<path id="q" pathLength="1" fill="none" stroke="#D93A2B" stroke-width="4" d="M552 126C545 126 545 126 545 134V170C545 180 545 180 552 180"/>
 <g id="k"><circle cx="762" cy="226" r="28" fill="#0F6B5C" stroke="#fff" stroke-width="4"/><path fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M750 227l9 9 16-19"/></g>'''
     card("clause-finder.svg", "Clause Finder", ["Ask about Gujarat\u2019s building rules in", "plain words. Code checks each quote", "against the regulation, word for word."],
          ["84% hit@5 on 19 held-out questions.", "Python, BM25, MiniLM, Gemini, Streamlit"], "#0F6B5C", "#FFFFFF", "#BFEBDD", art, css)
