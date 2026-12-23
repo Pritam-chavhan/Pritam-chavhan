@@ -37,7 +37,7 @@ I find a problem worth solving, talk to the people who have it, then build the p
 
 <img src="assets/intervue.svg" width="100%" alt="Intervue, product operations intern: new onboarding cut operational workload by 66% and interview drop-offs by 40%.">
 
-| | |
+| Where | What I did |
 |---|---|
 | **Team Innovation**<br>Growth and product operations associate | Grew reach to more than 25,000 customers, and tracked metrics across ₹20 lakh+ of daily business |
 | **Meesho DICE Challenge**<br>Business track | Interviewed more than 15 stakeholders, and proposed how to win back an estimated 20% leakage in sales value |

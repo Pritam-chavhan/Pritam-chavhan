@@ -113,7 +113,7 @@ def mirro():
         css += f"@keyframes s{i}{{0%,22%{{transform:translate({x}px,{y}px) rotate({r}deg)}}38%,84%{{transform:translate({X}px,{Y}px)}}100%{{transform:translate({x}px,{y}px) rotate({r}deg)}}}}#s{i}{{animation:s{i} 9s cubic-bezier(.6,0,.2,1) infinite}}"
         g += f'<g id="s{i}" transform="translate({X} {Y})"><rect width="66" height="66" rx="3" fill="{c}"/><path stroke="{INK}" stroke-opacity=".55" stroke-width="4" stroke-linecap="round" d="M11 20h{40-i*3}M11 33h{28+i*3}"/></g>'
     css += "@keyframes f{0%,34%{opacity:0}42%,82%{opacity:1}90%,100%{opacity:0}}.f{animation:f 9s linear infinite}"
-    css += "@keyframes a{0%,100%{transform:translate(560px,250px)}30%{transform:translate(610px,130px)}60%{transform:translate(590px,238px)}}@keyframes b{0%,100%{transform:translate(770px,60px)}35%{transform:translate(720px,150px)}70%{transform:translate(786px,226px)}}#a{animation:a 9s ease-in-out infinite}#b{animation:b 9s ease-in-out infinite}"
+    css += "@keyframes a{0%,100%{transform:translate(560px,250px)}30%{transform:translate(610px,130px)}60%{transform:translate(590px,238px)}}@keyframes b{0%,100%{transform:translate(762px,60px)}35%{transform:translate(720px,150px)}70%{transform:translate(764px,240px)}}#a{animation:a 9s ease-in-out infinite}#b{animation:b 9s ease-in-out infinite}"
     fr = f'<g class="f" fill="none" stroke="{COBALT}" stroke-width="2.5"><rect x="496" y="52" width="168" height="182" rx="6"/><rect x="676" y="52" width="90" height="182" rx="6"/></g>'
     def cur(i, c, n, x, y):
         wd = width(n, 15, "600") + 16
