@@ -1,16 +1,35 @@
-## Hi there 👋
+<p align="center">
+  <img src="assets/hero.svg" width="100%" alt="Pritam Chavhan. Civil engineering graduate, now building AI products. A load crosses a truss bridge and becomes a signal running through a neural network.">
+</p>
 
-<!--
-**Pritam-chavhan/Pritam-chavhan** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<p align="center">
+  <a href="https://knot-tau.vercel.app"><img src="assets/btn-knot.svg" height="42" alt="Try KNOT"></a>&nbsp;
+  <a href="https://www.linkedin.com/in/pritam-chavhan-8581b6421"><img src="assets/btn-linkedin.svg" height="42" alt="LinkedIn"></a>&nbsp;
+  <a href="mailto:pritam14chavhan@gmail.com"><img src="assets/btn-email.svg" height="42" alt="Email me"></a>
+</p>
 
-Here are some ideas to get you started:
+I like problems where a wrong answer costs someone something, so I build AI products that show their evidence and say when they don't know. I'm studying AI, ML and agentic AI at IIT Gandhinagar after a B.Tech in civil engineering.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Things I've built
+
+<a href="https://knot-tau.vercel.app"><img src="assets/knot.svg" width="100%" alt="KNOT. Campus email goes in, one live events feed comes out. Founder, live at IIT Gandhinagar."></a>
+
+**[Open KNOT](https://knot-tau.vercel.app)**. AI reads campus mail and publishes only the events it is sure about. The rest wait for a person to check.
+
+<a href="https://mirro-board.vercel.app"><img src="assets/mirro.svg" width="100%" alt="Mirro. A realtime whiteboard where an AI facilitator sorts sticky notes into themes."></a>
+
+**[Open Mirro](https://mirro-board.vercel.app)** or **[read the code](https://github.com/Pritam-chavhan/mirro)**. Two people can type in the same note at once, and offline edits merge when you reconnect. The README lists what broke along the way and how I fixed it.
+
+<a href="https://clause-finder.streamlit.app"><img src="assets/clause-finder.svg" width="100%" alt="Clause Finder. Ask about Gujarat's building rules in plain words. Code checks each quote against the regulation, word for word."></a>
+
+**[Open Clause Finder](https://clause-finder.streamlit.app)** or **[read the code](https://github.com/Pritam-chavhan/clause-finder)**. If a quote or number isn't in the cited clause, the answer is withheld. It's a prototype, and its README reports the weak results next to the good ones.
+
+## What I build with
+
+<img src="assets/stack.svg" width="100%" alt="Product: user research, PRDs, product analytics. Interface: React, Next.js, TypeScript, Streamlit. Intelligence: RAG, hybrid search, evaluation, Gemini. Realtime and data: PostgreSQL, Supabase, Redis, Yjs. Bedrock: Python, SQL, statistics.">
+
+## The city my commits built
+
+<img src="https://github.com/Pritam-chavhan/Pritam-chavhan/raw/output/skyline.svg" width="100%" alt="An isometric city drawn from my GitHub activity. Each building is a day and each lit window is one contribution.">
+
+<sub>Redrawn every night from live GitHub data by <a href="scripts/skyline.py">a script in this repo</a>.</sub>
