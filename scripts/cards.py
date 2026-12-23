@@ -122,6 +122,24 @@ def clause():
     card("clause-finder.svg", "Clause Finder", ["Ask about Gujarat\u2019s building rules in", "plain words. Code checks each quote", "against the regulation, word for word."],
          ["84% hit@5 on 19 held-out questions.", "Python, BM25, MiniLM, Gemini, Streamlit"], "#0F6B5C", "#FFFFFF", "#BFEBDD", art, css)
 
+# ---------- MedRAG: one mark for each of the 616 guideline pages ----------
+def medrag():
+    X = lambda n: 504 + (n - 1) % 28 * 10.6; Y = lambda n: 20 + (n - 1) // 28 * 12
+    pages = "".join(f"M{X(n):.1f} {Y(n)}h7v9h-7z" for n in range(1, 617))
+    hits = (15, 154, 155, 156)  # expected pages for "What is the recommended malaria vaccine schedule?"
+    css = "@keyframes sc{0%{transform:translateY(-14px);opacity:1}40%{transform:translateY(262px);opacity:1}42%,100%{transform:translateY(262px);opacity:0}}#sc{animation:sc 8s linear infinite}"
+    css += "@keyframes dm{0%,40%{opacity:1}48%,92%{opacity:.4}100%{opacity:1}}#dm{animation:dm 8s infinite}@keyframes tg{0%,46%{opacity:0}52%,92%{opacity:1}98%,100%{opacity:0}}#tg{animation:tg 8s infinite}"
+    g = ""
+    for n in hits:
+        at = 40 * (Y(n) + 14) / 276
+        css += f"@keyframes h{n}{{0%,{at:.1f}%{{fill:#F2A3AE;transform:scale(1)}}{at+2:.1f}%{{fill:{SUN};transform:scale(1.5)}}{at+6:.1f}%,92%{{fill:{SUN};transform:scale(1.25)}}100%{{fill:#F2A3AE;transform:scale(1)}}}}#h{n}{{animation:h{n} 8s infinite;transform-origin:{X(n)+3.5:.1f}px {Y(n)+4.5}px}}"
+        g += f'<path id="h{n}" fill="{SUN}" d="M{X(n):.1f} {Y(n)}h7v9h-7z"/>'
+    lab = "WHO guideline, pages 154 to 156"; wd = width(lab, 16, "600") + 24; cx = X(155) + 3.5; ty = Y(155) + 26
+    tag = f'<g id="tg"><path fill="{SUN}" d="M{cx-8:.1f} {ty+1}l8-10 8 10z"/><rect x="{cx-wd/2:.1f}" y="{ty}" width="{wd:.1f}" height="30" rx="5" fill="{SUN}"/>{text(lab, cx, ty+20.5, 16, fill="#5E0F1E", w="600", anchor="middle")}</g>'
+    art = f'<path id="dm" fill="#F2A3AE" d="{pages}"/>{g}<rect id="sc" x="496" y="20" width="309" height="3" rx="1.5" fill="#fff"/>{tag}'
+    card("medrag.svg", "MedRAG", ["Searches 616 pages of malaria and", "heart-failure guidelines, then cites", "the page or says it doesn\u2019t know."],
+         ["Right page in the top 5 on all 13 test questions.", "Python, BM25, MiniLM, cross-encoder, Gemini"], "#A3203A", "#FFFFFF", "#FFD3DA", art, css)
+
 # ---------- stack as a borehole log ----------
 def core():
     Ls = [("Product", "User research, PRDs, product analytics", SUN, "dots"), ("Interface", "React, Next.js, TypeScript, Streamlit", "#7FD6B4", "dash"),
@@ -147,5 +165,5 @@ def button(n, label):
     w = width(label, 21, "600") + 44
     save(n, svg(round(w), 46, label, label, f'<rect width="{w:.0f}" height="46" rx="8" fill="{SUN}"/>' + text(label, w/2, 30.5, 21, fill=INK, w="600", anchor="middle")))
 
-hero(); knot(); mirro(); clause(); core()
+hero(); knot(); mirro(); clause(); medrag(); core()
 button("btn-knot.svg", "Try KNOT"); button("btn-linkedin.svg", "LinkedIn"); button("btn-email.svg", "Email me")

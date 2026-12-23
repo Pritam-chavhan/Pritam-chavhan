@@ -24,6 +24,10 @@ I like problems where a wrong answer costs someone something, so I build AI prod
 
 **[Open Clause Finder](https://clause-finder.streamlit.app)** or **[read the code](https://github.com/Pritam-chavhan/clause-finder)**. If a quote or number isn't in the cited clause, the answer is withheld. It's a prototype, and its README reports the weak results next to the good ones.
 
+<a href="https://github.com/Pritam-chavhan/MedRAG"><img src="assets/medrag.svg" width="100%" alt="MedRAG. Searches 616 pages of malaria and heart-failure guidelines, then cites the page or says it doesn't know."></a>
+
+**[Read the MedRAG code](https://github.com/Pritam-chavhan/MedRAG)**. A command-line tool where every answer names its guideline and page. The test set is small and made by hand, and the tool is for learning, not medical advice.
+
 ## What I build with
 
 <img src="assets/stack.svg" width="100%" alt="Product: user research, PRDs, product analytics. Interface: React, Next.js, TypeScript, Streamlit. Intelligence: RAG, hybrid search, evaluation, Gemini. Realtime and data: PostgreSQL, Supabase, Redis, Yjs. Bedrock: Python, SQL, statistics.">
