@@ -73,7 +73,7 @@ def draw(days, today):
         l, m, r = P(a, B), P(A, B), P(A, b)
         clips += f'<clipPath id="c{i}"><path d="M{l[0]-1:.1f} -60V{l[1]:.1f}L{m[0]:.1f} {m[1]:.1f}L{r[0]+1:.1f} {r[1]:.1f}V-60z"/></clipPath>'
         drop = h + 1; cv = "animation-timing-function:cubic-bezier(.2,1.3,.4,1)"
-        css += (f"@keyframes u{i}{{0%,{at:.1f}%{{transform:translateY({drop:.0f}px);opacity:0;{cv}}}{at+.05:.2f}%{{transform:translateY({drop:.0f}px);opacity:1;{cv}}}{at+4:.1f}%,{HOLD}%{{transform:none;opacity:1}}{SINK-1}%{{transform:translateY({drop:.0f}px);opacity:1}}{SINK}%,100%{{transform:translateY({drop:.0f}px);opacity:0}}}}#u{i}{{animation:u{i} {T}s infinite}}"
+        css += (f"@keyframes u{i}{{0%,{at:.2f}%{{transform:translateY({drop:.0f}px);opacity:0;{cv}}}{at+.1:.2f}%{{transform:translateY({drop:.0f}px);opacity:1;{cv}}}{at+4:.1f}%,{HOLD}%{{transform:none;opacity:1}}{SINK-1}%{{transform:translateY({drop:.0f}px);opacity:1}}{SINK}%,100%{{transform:translateY({drop:.0f}px);opacity:0}}}}#u{i}{{animation:u{i} {T}s infinite}}"
                 f"@keyframes l{i}{{0%,{at+3:.1f}%{{opacity:0}}{at+5:.1f}%,{HOLD-1}%{{opacity:1}}{HOLD}%,100%{{opacity:0}}}}.l{i}{{animation:l{i} {T}s infinite}}")
         towers += f'<g clip-path="url(#c{i})"><g id="u{i}">{body}</g></g>'
 
