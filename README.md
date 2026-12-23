@@ -3,10 +3,13 @@
 </p>
 
 <p align="center">
+  <a href="https://pritamchavhan.vercel.app"><img src="assets/btn-portfolio.svg" height="42" alt="Portfolio"></a>&nbsp;
   <a href="https://knot-tau.vercel.app"><img src="assets/btn-knot.svg" height="42" alt="Try KNOT"></a>&nbsp;
   <a href="https://www.linkedin.com/in/pritam-chavhan-8581b6421"><img src="assets/btn-linkedin.svg" height="42" alt="LinkedIn"></a>&nbsp;
   <a href="mailto:pritam14chavhan@gmail.com"><img src="assets/btn-email.svg" height="42" alt="Email me"></a>
 </p>
+
+**[My portfolio](https://pritamchavhan.vercel.app)** opens on a real truss bridge. Drop weights on it until it breaks.
 
 I find a problem worth solving, talk to the people who have it, then build the product myself. I care most about AI that shows its evidence and says when it doesn't know.
 

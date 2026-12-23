@@ -198,4 +198,4 @@ def button(n, label):
     save(n, svg(round(w), 46, label, label, f'<rect width="{w:.0f}" height="46" rx="8" fill="{SUN}"/>' + text(label, w/2, 30.5, 21, fill=INK, w="600", anchor="middle")))
 
 hero(); knot(); mirro(); clause(); medrag(); impact(); core()
-button("btn-knot.svg", "Try KNOT"); button("btn-linkedin.svg", "LinkedIn"); button("btn-email.svg", "Email me")
+button("btn-portfolio.svg", "Portfolio"); button("btn-knot.svg", "Try KNOT"); button("btn-linkedin.svg", "LinkedIn"); button("btn-email.svg", "Email me")
