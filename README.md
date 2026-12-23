@@ -42,7 +42,7 @@ I find a problem worth solving, talk to the people who have it, then build the p
 
 | Project | What I did |
 |---|---|
-| **[Support inbox triage](https://github.com/OmRohamare/Phish_and_Chips)**<br>Routes a digital bank's support messages, or hands them to a person | Product and field lead. Wrote the PRD, the error analysis, the prediction command line and its tests |
+| **[Support inbox triage](https://github.com/OmRohamare/Phish_and_Chips)**<br>Routes a digital bank's support messages, or hands them to a person | Product and field lead. Wrote the PRD, the error analysis, and the command-line tool with its tests |
 | **[Hotel oversell buffer](https://github.com/OmRohamare/hotel-oversell)**<br>Decides how many extra rooms a hotel can safely sell | Wrote the cost rule with its tests, and compared four methods by backtest |
 | **[Kalpa Health analysis](https://github.com/OmRohamare/Kalpa-Medical-Study)**<br>Finds where a six-city diagnostics business fell short of plan | Contributed to the analysis with the team |
 
