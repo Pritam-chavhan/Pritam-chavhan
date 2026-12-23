@@ -8,7 +8,11 @@
   <a href="mailto:pritam14chavhan@gmail.com"><img src="assets/btn-email.svg" height="42" alt="Email me"></a>
 </p>
 
-I like problems where a wrong answer costs someone something, so I build AI products that show their evidence and say when they don't know. I'm studying AI, ML and agentic AI at IIT Gandhinagar after a B.Tech in civil engineering.
+I find a problem worth solving, talk to the people who have it, then build the product myself. I care most about AI that shows its evidence and says when it doesn't know.
+
+- **Now:** founder of KNOT, and studying AI, ML and agentic AI full time at IIT Gandhinagar until March 2027
+- **Before:** product and operations at Intervue, and a B.Tech in civil engineering
+- **Strongest at:** user research, PRDs, product analytics, and shipping working AI prototypes
 
 ## Things I've built
 
@@ -27,6 +31,22 @@ I like problems where a wrong answer costs someone something, so I build AI prod
 <a href="https://github.com/Pritam-chavhan/MedRAG"><img src="assets/medrag.svg" width="100%" alt="MedRAG. Searches 616 pages of malaria and heart-failure guidelines, then cites the page or says it doesn't know."></a>
 
 **[Read the MedRAG code](https://github.com/Pritam-chavhan/MedRAG)**. A command-line tool where every answer names its guideline and page. The test set is small and made by hand, and the tool is for learning, not medical advice.
+
+## Product work
+
+<img src="assets/intervue.svg" width="100%" alt="Intervue, product and operations: 66% less team workload and 40% fewer interview drop-offs.">
+
+**Product research on Meesho.** More than 15 stakeholder conversations, turned into a roadmap ready to pilot.
+
+## Built with a team
+
+| Project | What I did |
+|---|---|
+| **[Support inbox triage](https://github.com/OmRohamare/Phish_and_Chips)**<br>Routes a digital bank's support messages, or hands them to a person | Product and field lead. Wrote the PRD, the error analysis, the prediction command line and its tests |
+| **[Hotel oversell buffer](https://github.com/OmRohamare/hotel-oversell)**<br>Decides how many extra rooms a hotel can safely sell | Wrote the cost rule with its tests, and compared four methods by backtest |
+| **[Kalpa Health analysis](https://github.com/OmRohamare/Kalpa-Medical-Study)**<br>Finds where a six-city diagnostics business fell short of plan | Contributed to the analysis with the team |
+
+For SQL, see **[which retail promotions worked](https://github.com/Pritam-chavhan/retail-promotions-sql)**: 20 questions on 1,500 promotion events, answered in MySQL.
 
 ## What I build with
 

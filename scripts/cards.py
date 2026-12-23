@@ -140,6 +140,17 @@ def medrag():
     card("medrag.svg", "MedRAG", ["Searches 616 pages of malaria and", "heart-failure guidelines, then cites", "the page or says it doesn\u2019t know."],
          ["Right page in the top 5 on all 13 test questions.", "Python, BM25, MiniLM, cross-encoder, Gemini"], "#A3203A", "#FFFFFF", "#FFD3DA", art, css)
 
+# ---------- Intervue: bars drawn to scale ----------
+def impact():
+    a = css = ""
+    for i, (lab, cut) in enumerate((("Team workload", 66), ("Interview drop-offs", 40))):
+        y, w = 78 + i * 104, 340; k = 1 - cut / 100
+        css += f"@keyframes b{i}{{0%,12%{{transform:scaleX(1)}}30%,94%{{transform:scaleX({k:.2f})}}100%{{transform:scaleX(1)}}}}#b{i}{{animation:b{i} 9s cubic-bezier(.6,0,.2,1) infinite;transform-origin:460px 0}}"
+        a += text(lab, 460, y, 20, fill=INK, w="600") + text(f"{cut}% less", 460 + w, y, 26, fill=INK, w="800", anchor="end")
+        a += f'<rect x="460" y="{y+14}" width="{w}" height="34" fill="none" stroke="{INK}" stroke-width="2" stroke-dasharray="6 5"/><rect id="b{i}" x="460" y="{y+14}" width="{w}" height="34" fill="{COBALT}" transform="translate({460*(1-k):.1f} 0) scale({k:.2f} 1)"/>'
+    card("intervue.svg", "Intervue", ["Product and operations. I cut", "the team\u2019s workload and the", "share of interviews that dropped."],
+         ["Bars are drawn to scale:", "dashed is before, solid is after."], SUN, INK, INK, a, css, "Product and operations at Intervue: 66% less team workload and 40% fewer interview drop-offs.")
+
 # ---------- stack as a borehole log ----------
 def core():
     Ls = [("Product", "User research, PRDs, product analytics", SUN, "dots"), ("Interface", "React, Next.js, TypeScript, Streamlit", "#7FD6B4", "dash"),
@@ -165,5 +176,5 @@ def button(n, label):
     w = width(label, 21, "600") + 44
     save(n, svg(round(w), 46, label, label, f'<rect width="{w:.0f}" height="46" rx="8" fill="{SUN}"/>' + text(label, w/2, 30.5, 21, fill=INK, w="600", anchor="middle")))
 
-hero(); knot(); mirro(); clause(); medrag(); core()
+hero(); knot(); mirro(); clause(); medrag(); impact(); core()
 button("btn-knot.svg", "Try KNOT"); button("btn-linkedin.svg", "LinkedIn"); button("btn-email.svg", "Email me")
