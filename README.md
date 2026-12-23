@@ -57,8 +57,8 @@ For SQL, see **[which retail promotions worked](https://github.com/Pritam-chavha
 
 <img src="assets/stack.svg" width="100%" alt="Product: user research, PRDs, product analytics. Interface: React, Next.js, TypeScript, Streamlit. Intelligence: RAG, hybrid search, evaluation, Gemini. Realtime and data: PostgreSQL, Supabase, Redis, Yjs. Bedrock: Python, SQL, statistics.">
 
-## The city my commits built
+## My green boxes, but they grow
 
-<img src="https://github.com/Pritam-chavhan/Pritam-chavhan/raw/output/skyline.svg" width="100%" alt="An isometric city drawn from my GitHub activity. Each building is a day and each lit window is one contribution.">
+<img src="https://github.com/Pritam-chavhan/Pritam-chavhan/raw/output/skyline.svg" width="100%" alt="My GitHub activity as a grid of green boxes, one per day. The grid tilts back and each day grows into a tower, with one lit window per contribution.">
 
 <sub>Redrawn every night from live GitHub data by <a href="scripts/skyline.py">a script in this repo</a>.</sub>

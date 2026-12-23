@@ -1,4 +1,4 @@
-name: Redraw the commit city
+name: Redraw the commit graph
 on:
   schedule:
     - cron: "40 18 * * *" # 00:10 in India
@@ -24,5 +24,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add skyline.svg
-          git commit -qm "Redraw the commit city"
+          git commit -qm "Redraw the commit graph"
           git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" output
