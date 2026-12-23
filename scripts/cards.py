@@ -48,41 +48,60 @@ def hero():
     nodes = "".join(f'<circle class="n{q}" cx="{x}" cy="{y}" r="{13 if q==4 else 7}"/>' for q in range(5) for x, y in L[q+1])
     css += f"@keyframes load{{0%{{transform:translateX(0)}}{share}%{{transform:translateX({n*P}px);opacity:1}}{share+1}%,99%{{transform:translateX({n*P}px);opacity:0}}100%{{transform:translateX(0);opacity:0}}}}#load{{animation:load 8s linear infinite}}"
     css += ".pl{stroke-dasharray:.35 3;stroke-dashoffset:.36}"
-    grid = "".join(f'<path d="M{x} 0V420"/>' for x in range(20, 840, 40)) + "".join(f'<path d="M0 {y}H840"/>' for y in range(20, 420, 40))
+    grid = "".join(f'<path d="M{x} -40V460"/>' for x in range(-20, 900, 40)) + "".join(f'<path d="M-40 {y}H880"/>' for y in range(-20, 460, 40))
+    css += "@keyframes gr{to{transform:translate(40px,40px)}}#gr{animation:gr 12s linear infinite}"
     piers = "".join(f'<path fill="{SKY}" d="M{x-6} {deck+8}h12l5 46h-22z"/>' for x in (x0, end[0]))
-    body = f'''<defs><clipPath id="c"><rect width="840" height="420" rx="14"/></clipPath></defs><g clip-path="url(#c)">
-<rect width="840" height="420" fill="{COBALT}"/><g stroke="#fff" stroke-opacity=".07">{grid}</g>
-<path fill="{DEEP}" d="M0 376H840V420H0z"/>{piers}
+    wave = lambda y, amp: f"M-120 {y}" + "".join(f"q15 {-amp} 30 0t30 0" for _ in range(18)) + "V430H-120z"
+    css += "@keyframes wv{to{transform:translateX(60px)}}.wv{animation:wv 4s linear infinite}.w2{animation-duration:7s;animation-direction:reverse}"
+    # the load carries a glow, and the last node bursts when the signal arrives
+    done = share + 5 * w
+    css += f"@keyframes bu{{0%,{done-1}%{{transform:scale(.3);opacity:0}}{done}%{{opacity:.9}}{done+12}%,100%{{transform:scale(3.4);opacity:0}}}}.bu{{animation:bu 8s ease-out infinite;transform-origin:800px 218px}}.b2{{animation-delay:.35s}}"
+    rot = ["now building AI products.", "now founder of KNOT.", "now at IIT Gandhinagar."]
+    css += "@keyframes ro{0%{opacity:0;transform:translateY(16px)}3%,30%{opacity:1;transform:none}33.3%,100%{opacity:0;transform:translateY(-16px)}}.ro{opacity:0;animation:ro 12s infinite both}"
+    lines2 = "".join(f'<g class="ro" style="animation-delay:{i*4}s">{text(t, 40, 177, 27)}</g>' for i, t in enumerate(rot))
+    css += "@media (prefers-reduced-motion:reduce){.ro:first-of-type{opacity:1}}"
+    body = f'''<defs><clipPath id="c"><rect width="840" height="420" rx="14"/></clipPath><radialGradient id="gl"><stop offset="0" stop-color="{SUN}" stop-opacity=".75"/><stop offset="1" stop-color="{SUN}" stop-opacity="0"/></radialGradient>
+<radialGradient id="bg" cx=".8" cy=".45" r=".7"><stop offset="0" stop-color="#2F63FF"/><stop offset="1" stop-color="{COBALT}"/></radialGradient></defs><g clip-path="url(#c)">
+<rect width="840" height="420" fill="url(#bg)"/><g id="gr" stroke="#fff" stroke-opacity=".07">{grid}</g>
+<path class="wv w2" fill="#2450DA" d="{wave(362, 7)}"/>{piers}<path class="wv" fill="{DEEP}" d="{wave(374, 6)}"/>
 <g stroke="{SKY}" stroke-opacity=".38" stroke-width="1.2">{net}</g>
-<g class="pl" fill="none" stroke="{SUN}" stroke-width="2.6">{pul}</g>
+<g class="g" fill="none" stroke="{SUN}" stroke-width="2.6">{pul.replace('<path class="p', '<path class="pl p')}</g>
+<g fill="none" stroke="{SUN}" stroke-width="3"><circle class="bu" cx="800" cy="218" r="13"/><circle class="bu b2" cx="800" cy="218" r="13"/></g>
 <g stroke="{SKY}" stroke-width="2.5">{nodes}</g>
 <g fill="none" stroke-linecap="round">{g}</g>
 <g fill="{COBALT}" stroke="{SKY}" stroke-width="2.5">{"".join(f'<circle cx="{x}" cy="{y}" r="5"/>' for x, y in J)}</g>
-<g id="load"><circle cx="{x0}" cy="{deck-14}" r="10" fill="{SUN}"/></g>
-{text("Pritam Chavhan", 38, 98, 66, w="800")}
-{lines(["Civil engineering graduate,", "now building AI products."], 40, 142, 27, 35, fill="#fff")}
-{text("Forces in this truss are solved, not drawn: yellow is tension, white is compression.", 40, 404, 15.5, fill=SKY)}</g>'''
-    save("hero.svg", svg(840, 420, "Pritam Chavhan", "Civil engineering graduate, now building AI products. A load crosses a truss bridge and turns into a signal running through a neural network.", body.replace('class="pl"', 'class="g"').replace('<path class="p', '<path class="pl p'), css))
+<g id="load"><circle cx="{x0}" cy="{deck-14}" r="34" fill="url(#gl)"/><circle cx="{x0}" cy="{deck-14}" r="10" fill="{SUN}"/></g>
+{text("Pritam Chavhan", 38, 98, 66, w="800")}{text("Civil engineering graduate,", 40, 142, 27)}{lines2}
+{text("Forces in this truss are solved, not drawn: yellow is tension, white is compression.", 40, 406, 15.5, fill=SKY)}</g>'''
+    save("hero.svg", svg(840, 420, "Pritam Chavhan", "Civil engineering graduate, now building AI products. A load crosses a truss bridge and turns into a signal running through a neural network.", body, css))
 
 def card(name, title, blurb, fact, bg, fg, sub, art, css="", desc=""):
     body = f'''<defs><clipPath id="c"><rect width="840" height="300" rx="14"/></clipPath></defs><g clip-path="url(#c)"><rect width="840" height="300" fill="{bg}"/>{art}
 {text(title, 38, 84, 54, fill=fg, w="800")}{lines(blurb, 40, 130, 23, 32, fill=fg)}{lines(fact, 40, 236, 19, 27, fill=sub, w="600")}</g>'''
     save(name, svg(840, 300, title, desc or " ".join(blurb + fact), body, css))
 
-# ---------- KNOT ----------
+# ---------- KNOT: campus mail turns into an events feed ----------
 def knot():
-    N, r, cx, cy = 240, 38, 650, 132; pts = []
-    for i in range(N + 1):
-        t = 2 * math.pi * i / N
-        pts.append((cx + r * (math.sin(t) + 2 * math.sin(2*t)), cy - r * (math.cos(t) - 2 * math.cos(2*t))))
-    path = lambda a, b: "M" + "L".join(f"{pts[k % N][0]:.1f} {pts[k % N][1]:.1f}" for k in range(a, b + 1))
-    a = f'<path stroke="#8B7BFF" stroke-width="20" d="{path(0, N)}Z"/>'
-    for c in (N//4, N//4 + N//3, N//4 + 2*N//3):  # where the strand passes over
-        a += f'<path stroke="#171334" stroke-width="33" d="{path(c-17, c+17)}"/><path stroke="#8B7BFF" stroke-width="20" d="{path(c-20, c+20)}"/>'
-    full = "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in pts)
-    dots = "".join(f'<circle r="6.5" fill="{SUN}"><animateMotion dur="9s" begin="-{k*1.5}s" repeatCount="indefinite" path="{full}"/></circle>' for k in range(6))
+    IND, NIGHT, AMB, TEAL = "#5A3DF0", "#17132B", "#FFB020", "#0B7A68"
+    N, r, cx, cy = 180, 70, 640, 128
+    P = [(cx + r * (math.sin(t) + 2 * math.sin(2*t)), cy - r * (math.cos(t) - 2 * math.cos(2*t))) for t in (2*math.pi*i/N for i in range(N))]
+    path = "M" + "L".join(f"{x:.0f} {y:.0f}" for x, y in P) + "z"
+    css = "@keyframes dr{0%{stroke-dashoffset:1}40%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}#tr{stroke-dasharray:1;animation:dr 12s ease-in-out infinite}"
+    ev = [("Open mic night", "8:00 pm", 48, AMB), ("Maggi and board games", "11:00 pm", 14, "#8FE3CF"), ("Night cycle ride", "11:30 pm", 9, "#FF9EB5")]
+    mails, feed = "", ""
+    for i, (t, h, n, c) in enumerate(ev):
+        y = 96 + i * 66; d = 6 + i * 9
+        # an envelope flies in, lands, and the event card opens in its place
+        css += (f"@keyframes e{i}{{0%,{d}%{{transform:translate(-150px,{30-i*34}px) rotate(-14deg);opacity:0}}{d+2}%{{opacity:1}}{d+8}%{{transform:translate(0,0);opacity:1}}{d+9}%,100%{{transform:translate(0,0) scale(.4);opacity:0}}}}#e{i}{{animation:e{i} 10s ease-in infinite;transform-origin:640px {y+28}px}}"
+                f"@keyframes v{i}{{0%,{d+8}%{{transform:scale(.7);opacity:0}}{d+11}%{{transform:scale(1.05);opacity:1}}{d+13}%,94%{{transform:scale(1);opacity:1}}98%,100%{{transform:scale(1);opacity:0}}}}#v{i}{{animation:v{i} 10s infinite;transform-origin:650px {y+28}px}}")
+        mails += f'<g id="e{i}" opacity="0"><rect x="614" y="{y+10}" width="52" height="36" rx="5" fill="#fff"/><path fill="none" stroke="{IND}" stroke-width="3" stroke-linejoin="round" d="M616 {y+13}l24 18 24-18"/></g>'
+        av = "".join(f'<circle cx="{577+k*15}" cy="{y+43}" r="8" fill="{q}" stroke="#fff" stroke-width="2"/>' for k, q in enumerate((AMB, "#5FD6C4", "#FF9EB5")))
+        feed += f'<g id="v{i}"><rect x="556" y="{y}" width="188" height="58" rx="11" fill="#fff"/><rect x="556" y="{y+12}" width="5" height="34" rx="2.5" fill="{c}"/>{text(t, 570, y+21, 14.5, fill=NIGHT, w="800")}{av}{text(f"{n} going", 624, y+48, 12.5, fill="#5B5670", w="600")}{text(h, 736, y+48, 12, fill="#5B5670", w="600", anchor="end")}</g>'
+    phone = f'<rect x="537" y="18" width="226" height="330" rx="32" fill="{NIGHT}"/><rect x="545" y="26" width="210" height="330" rx="25" fill="#F1F1F6"/>{text("Tonight", 560, 78, 24, fill=NIGHT, w="800")}<circle cx="728" cy="69" r="13" fill="{TEAL}"/>{text("P", 728, 74.5, 15, w="800", anchor="middle")}'
+    css += "@keyframes fl{50%{transform:translateY(-7px)}}#ph{animation:fl 6s ease-in-out infinite}"
+    art = f'<path fill="none" stroke="#6E54FF" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" id="tr" pathLength="1" d="{path}"/><g id="ph">{phone}{feed}{mails}</g>'
     card("knot.svg", "KNOT", ["Campus email goes in, one live", "events feed comes out. See what\u2019s", "on, who\u2019s going, and join them."],
-         ["Founder. Live at IIT Gandhinagar.", "Next.js, TypeScript, PostgreSQL"], "#171334", "#FFFFFF", "#B9AEFF", f'<g fill="none">{a}</g>{dots}')
+         ["Founder. Live at IIT Gandhinagar.", "Next.js, TypeScript, PostgreSQL"], IND, "#FFFFFF", "#FFD98A", art, css)
 
 # ---------- Mirro ----------
 def mirro():
@@ -143,13 +162,13 @@ def medrag():
 # ---------- Intervue: bars drawn to scale ----------
 def impact():
     a = css = ""
-    for i, (lab, cut) in enumerate((("Team workload", 66), ("Interview drop-offs", 40))):
+    for i, (lab, cut) in enumerate((("Operational workload", 66), ("Interview drop-offs", 40))):
         y, w = 78 + i * 104, 340; k = 1 - cut / 100
         css += f"@keyframes b{i}{{0%,12%{{transform:scaleX(1)}}30%,94%{{transform:scaleX({k:.2f})}}100%{{transform:scaleX(1)}}}}#b{i}{{animation:b{i} 9s cubic-bezier(.6,0,.2,1) infinite;transform-origin:460px 0}}"
         a += text(lab, 460, y, 20, fill=INK, w="600") + text(f"{cut}% less", 460 + w, y, 26, fill=INK, w="800", anchor="end")
         a += f'<rect x="460" y="{y+14}" width="{w}" height="34" fill="none" stroke="{INK}" stroke-width="2" stroke-dasharray="6 5"/><rect id="b{i}" x="460" y="{y+14}" width="{w}" height="34" fill="{COBALT}" transform="translate({460*(1-k):.1f} 0) scale({k:.2f} 1)"/>'
-    card("intervue.svg", "Intervue", ["Product and operations. I cut", "the team\u2019s workload, and fewer", "candidates dropped out."],
-         ["Bars are drawn to scale:", "dashed is before, solid is after."], SUN, INK, INK, a, css, "Product and operations at Intervue: 66% less team workload and 40% fewer interview drop-offs.")
+    card("intervue.svg", "Intervue", ["Product operations intern. New", "onboarding cut work for the", "team and interview drop-offs."],
+         ["Bars are drawn to scale:", "dashed is before, solid is after."], SUN, INK, INK, a, css, "Product operations intern at Intervue: 66% less operational workload and 40% fewer interview drop-offs.")
 
 # ---------- stack as a borehole log ----------
 def core():
@@ -161,16 +180,18 @@ def core():
 <pattern id="wave" width="24" height="12" patternUnits="userSpaceOnUse"><path fill="none" stroke="#fff" stroke-width="2" d="M0 6q6-7 12 0t12 0"/></pattern>
 <pattern id="brick" width="28" height="20" patternUnits="userSpaceOnUse"><path fill="none" stroke="#fff" stroke-width="1.8" d="M0 1h28M0 11h28M7 1v10M21 11v10"/></pattern>
 <pattern id="cross" width="16" height="16" patternUnits="userSpaceOnUse"><path stroke="#8FA8F5" stroke-width="1.8" d="M4 8h8M8 4v8"/></pattern>'''
-    H = 66; y = 40; b = ""
+    H = 66; y = 40; b = labels = ""
     for i, (n, it, c, p) in enumerate(Ls):
         e = lambda yy, up: f"Q95 {yy+(8 if i%2 else -8)} 130 {yy}T220 {yy}"
         t_ = "M40 40" + "H220" if i == 0 else f"M40 {y}Q85 {y+(9 if i%2 else -9)} 130 {y}T220 {y}"
         yb = y + H; bot = f"V{yb}H40z" if i == 4 else f"V{yb}Q175 {yb+(9 if i%2 else -9)} 130 {yb}T40 {yb}z"
         b += f'<path fill="{c}" d="{t_}{bot}"/><path fill="url(#{p})" d="{t_}{bot}"/>'
         m = y + H / 2
-        b += f'<path stroke="{COBALT}" stroke-width="2" d="M230 {m}h26"/>' + text(n, 270, m - 3, 25, fill=INK, w="800") + text(it, 270, m + 23, 20.5, fill="#33457F")
+        labels += f'<path stroke="{COBALT}" stroke-width="2" d="M230 {m}h26"/>' + text(n, 270, m - 3, 25, fill=INK, w="800") + text(it, 270, m + 23, 20.5, fill="#33457F")
         y += H
-    save("stack.svg", svg(840, 410, "What I build with", "; ".join(f"{a}: {c}" for a, c, *_ in Ls), f'<defs>{pats}</defs><rect width="840" height="410" rx="14" fill="#E4EBFF"/>{b}'))
+    css = "@keyframes rv{0%{transform:scaleY(0)}45%,92%{transform:scaleY(1)}100%{transform:scaleY(0)}}#rv{animation:rv 14s linear infinite;transform-origin:0 36px}@keyframes dl{0%{transform:translateY(0)}45%,92%{transform:translateY(336px)}100%{transform:translateY(0)}}#dl{animation:dl 14s linear infinite}@keyframes sp{to{stroke-dashoffset:-20}}#sp{animation:sp .5s linear infinite}"
+    drill = f'<g id="dl"><path fill="#33457F" d="M124 -340h12v372h-12z"/><path id="sp" stroke="{SUN}" stroke-width="12" stroke-dasharray="4 6" d="M130 -340V30"/><path fill="{INK}" d="M108 22h44l-8 16-14 14-14-14z"/></g>'
+    save("stack.svg", svg(840, 410, "What I build with", "; ".join(f"{a}: {c}" for a, c, *_ in Ls), f'<defs>{pats}<clipPath id="cr"><rect id="rv" y="36" width="840" height="340"/></clipPath><clipPath id="cb"><rect width="840" height="410" rx="14"/></clipPath></defs><g clip-path="url(#cb)"><rect width="840" height="410" fill="#E4EBFF"/><rect x="40" y="40" width="180" height="330" fill="#C6D3FA"/><g clip-path="url(#cr)">{b}</g>{drill}{labels}</g>', css))
 
 def button(n, label):
     w = width(label, 21, "600") + 44

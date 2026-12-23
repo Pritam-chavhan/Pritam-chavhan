@@ -11,14 +11,15 @@
 I find a problem worth solving, talk to the people who have it, then build the product myself. I care most about AI that shows its evidence and says when it doesn't know.
 
 - **Now:** founder of KNOT, and studying AI, ML and agentic AI full time at IIT Gandhinagar until March 2027
-- **Before:** product and operations at Intervue, and a B.Tech in civil engineering
+- **Before:** product operations at Intervue, growth and operations at Team Innovation, and a B.Tech in civil engineering
+- **Recognised:** national rank 7 in the Government of India's MeitY product hackathon
 - **Strongest at:** user research, PRDs, product analytics, and shipping working AI prototypes
 
 ## Things I've built
 
 <a href="https://knot-tau.vercel.app"><img src="assets/knot.svg" width="100%" alt="KNOT. Campus email goes in, one live events feed comes out. Founder, live at IIT Gandhinagar."></a>
 
-**[Open KNOT](https://knot-tau.vercel.app)**. AI reads campus mail and publishes only the events it is sure about. The rest wait for a person to check.
+**[Open KNOT](https://knot-tau.vercel.app)** or **[read how I built it](https://github.com/Pritam-chavhan/knot-showcase)**. AI reads campus mail and publishes only the events it is sure about. The rest wait for a person to check.
 
 <a href="https://mirro-board.vercel.app"><img src="assets/mirro.svg" width="100%" alt="Mirro. A realtime whiteboard where an AI facilitator sorts sticky notes into themes."></a>
 
@@ -34,9 +35,13 @@ I find a problem worth solving, talk to the people who have it, then build the p
 
 ## Product work
 
-<img src="assets/intervue.svg" width="100%" alt="Intervue, product and operations: 66% less team workload and 40% fewer interview drop-offs.">
+<img src="assets/intervue.svg" width="100%" alt="Intervue, product operations intern: new onboarding cut operational workload by 66% and interview drop-offs by 40%.">
 
-**Product research on Meesho.** More than 15 stakeholder conversations, turned into a roadmap ready to pilot.
+| | |
+|---|---|
+| **Team Innovation**<br>Growth and product operations associate | Grew reach to more than 25,000 customers, and tracked metrics across ₹20 lakh+ of daily business |
+| **Meesho DICE Challenge**<br>Business track | Interviewed more than 15 stakeholders, and proposed how to win back an estimated 20% leakage in sales value |
+| **MeitY product hackathon**<br>Government of India, national rank 7 | Turned 8 user pain points into a roadmap for a medical tourism platform, and pitched it to the national jury |
 
 ## Built with a team
 
