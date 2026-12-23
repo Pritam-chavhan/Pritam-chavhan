@@ -11,11 +11,16 @@ LEVELS = [  # box and roof, left wall, right wall, unlit window
     ("#1F7A43", "#17633A", "#0F4A2B", "#0C3D24"), ("#2C9C50", "#1F7A43", "#17633A", "#11492B"),
     ("#39C463", "#2A9A4E", "#1E7A3E", "#155C2F"), ("#6BF08F", "#39C463", "#279148", "#1A6B37")]
 
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))  # days start at midnight in India, as on my profile
+
 def fetch(user, token):
-    q = "query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}"
-    r = urllib.request.Request("https://api.github.com/graphql", json.dumps({"query": q, "variables": {"u": user}}).encode(),
+    q = "query($u:String!,$a:DateTime!,$b:DateTime!){user(login:$u){contributionsCollection(from:$a,to:$b){contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}"
+    today = dt.datetime.now(IST).date()
+    span = {"a": f"{today - dt.timedelta(days=364)}T00:00:00Z", "b": f"{today}T23:59:59Z"}
+    r = urllib.request.Request("https://api.github.com/graphql", json.dumps({"query": q, "variables": {"u": user, **span}}).encode(),
                                {"Authorization": f"bearer {token}", "User-Agent": user})
     d = json.load(urllib.request.urlopen(r, timeout=30))
+    if "errors" in d: raise SystemExit(d["errors"])
     w = d["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
     return {x["date"]: x["contributionCount"] for k in w for x in k["contributionDays"]}
 
@@ -103,6 +108,6 @@ def draw(days, today):
 if __name__ == "__main__":
     out = sys.argv[1]
     days = json.load(open(sys.argv[2])) if len(sys.argv) > 2 else fetch(os.environ["GH_USER"], os.environ["GITHUB_TOKEN"])
-    today = max(dt.date.fromisoformat(d) for d in days)
+    today = min(max(dt.date.fromisoformat(d) for d in days), dt.datetime.now(IST).date())
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     open(out, "w").write(draw(days, today))

@@ -61,4 +61,4 @@ For SQL, see **[which retail promotions worked](https://github.com/Pritam-chavha
 
 <img src="https://github.com/Pritam-chavhan/Pritam-chavhan/raw/output/skyline.svg" width="100%" alt="My GitHub activity as a grid of green boxes, one per day. The grid tilts back and each day grows into a tower, with one lit window per contribution.">
 
-<sub>Redrawn every night from live GitHub data by <a href="scripts/skyline.py">a script in this repo</a>.</sub>
+<sub>Redrawn twice a day from live GitHub data by <a href="scripts/skyline.py">a script in this repo</a>.</sub>
