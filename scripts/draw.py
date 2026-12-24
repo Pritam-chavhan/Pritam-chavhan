@@ -134,7 +134,7 @@ def knot(ph):
     y = by + (58 if ph else 62); s += lines(["Event emails went unread.", "So I made AI read them."], m, y, 31 if ph else 30, 39 if ph else 40, w="800")
     s += lines(["It finds the events, asks a person when", "unsure, and shows who’s going."] if ph else ["It finds the events, asks a person", "when it isn’t sure, and shows", "students who’s going."], m, y + (80 if ph else 84), 21, 29, fill="#E2DAFF")
     s += pill("Live at IIT Gandhinagar", m, y + (128 if ph else 172), 19 if ph else 19, YEL, NAVY)
-    if not ph: s += lines(["Founded, designed and coded by me"], m, y + 236, 17, 24, fill="#E2DAFF")
+    if not ph: s += lines(["Founded, designed and built by me"], m, y + 236, 17, 24, fill="#E2DAFF")
     ps = [(1, 34, 440, 196), (2, 250, 404, 196)] if ph else [(1, 474, 190, 168), (2, 660, 62, 168)]; css = KN + "@keyframes ri{50%{transform:translateY(-10px)}}.ri{animation:ri 7s ease-in-out infinite}@keyframes ml{0%{opacity:0;transform:none}12%,70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.45) rotate(24deg)}}.ml{transform-box:fill-box;transform-origin:center;opacity:0;animation:ml 4.5s cubic-bezier(.5,0,.7,1) infinite}"
     for i, (k, x, y_, w) in enumerate(ps): h = round(w * 2.16); s += f'<clipPath id="p{i}"><rect x="{x}" y="{y_}" width="{w}" height="{h}" rx="22"/></clipPath><g class="ri" style="animation-delay:-{i*3}s"><rect x="{x-7}" y="{y_-7}" width="{w+14}" height="{h+14}" rx="28" fill="{NAVY}"/><g clip-path="url(#p{i})">{pic(f"knot{k}.jpg", x, y_, w, h)}</g></g>'
     tx, ty = (132, 520) if ph else (546, 250)

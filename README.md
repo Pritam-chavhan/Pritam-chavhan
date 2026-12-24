@@ -6,9 +6,9 @@
   <a href="mailto:pritam14chavhan@gmail.com"><img src="assets/links/email.svg" height="44" alt="Email me"></a>
 </p>
 
-**A bridge engineer doesn't hope it holds. They check.** I build AI that way. I start with a problem people really have, write the code myself, then test it until I know where it fails. My AI shows its evidence, and says when it doesn't know.
+**A bridge engineer doesn't hope it holds. They check.** I build AI that way. I start with a problem people really have, build it end to end, then test it until I know where it fails. My AI shows its evidence, and says when it doesn't know.
 
-<a href="https://knot-tau.vercel.app"><picture><source media="(max-width: 640px)" srcset="assets/knot-phone.svg"><img src="assets/knot.svg" width="100%" alt="KNOT. Event emails went unread, so I made AI read them. Live at IIT Gandhinagar. Founded, designed and coded by me."></picture></a>
+<a href="https://knot-tau.vercel.app"><picture><source media="(max-width: 640px)" srcset="assets/knot-phone.svg"><img src="assets/knot.svg" width="100%" alt="KNOT. Event emails went unread, so I made AI read them. Live at IIT Gandhinagar. Founded, designed and built by me."></picture></a>
 
 **[Open KNOT](https://knot-tau.vercel.app)** or **[read the case study](https://github.com/Pritam-chavhan/knot-showcase)**. The code is private because real students use it.
 
