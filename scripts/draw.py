@@ -60,11 +60,11 @@ def bridge(x0, deck, pan, T, still, F=17, cross=.5, want_sag=False):
     return f'<g stroke-linecap="round" fill="none">{s}</g>{joints}'
 
 def hero(ph, still=False):
-    W, H = (480, 960) if ph else (840, 560); C = 6.4; T = C * 4; m = 30 if ph else 44; css = WAVE
+    W, H = (480, 1172) if ph else (840, 660); C = 6.4; T = C * 4; m = 30 if ph else 44; css = WAVE
     s = f'<defs><radialGradient id="sun" cx="{.5 if ph else .82}" cy="{.52 if ph else .5}" r=".75"><stop stop-color="#3B73FF"/><stop offset="1" stop-color="{COB}" stop-opacity="0"/></radialGradient></defs><rect width="{W}" height="{H}" fill="url(#sun)"/>'
     s += f'<path stroke="#fff" stroke-opacity=".07" d="' + "".join(f"M{x} 0V{H}" for x in range(20, W, 40)) + "".join(f"M0 {y}H{W}" for y in range(20, H, 40)) + '"/>'
     if ph:
-        s += lines(["Pritam", "Chavhan"], m - 4, 108, 104, 94, w="800") + lines(["Heavy problems go in.", "Working AI products come out."], m, 254, 28, 36, w="600") + lines(["AI engineer and product builder.", "Civil engineer by training. Studying", "at IIT Gandhinagar."], m, 334, 21, 28, fill=SOFT)
+        s += lines(["Pritam", "Chavhan"], m - 4, 108, 104, 94, w="800") + lines(["Heavy problems go in.", "Working AI products come out."], m, 254, 28, 36, w="600") + lines(["AI engineer and product builder. Civil", "engineer. Studying at IIT Gandhinagar."], m, 328, 21, 27, fill=SOFT)
         x0, deck, pan = 36, 858, 66; wl = 904
     else:
         s += text("Pritam Chavhan", m - 3, 100, 84, w="800") + text("Heavy problems go in. Working AI products come out.", m, 144, 26.5, w="600") + text("AI engineer and product builder. Civil engineer by training. Studying at IIT Gandhinagar.", m, 176, 17, fill=SOFT)
@@ -87,7 +87,8 @@ def hero(ph, still=False):
     for q, l in enumerate(L):
         for x, y in l: s += f'<circle class="n{q}" cx="{x:.0f}" cy="{y:.0f}" r="{(17 if ph else 16) if q == 4 else 8.5}" fill="{COB}" stroke="#fff" stroke-width="{3.4 if q == 4 else 2.6}"/>'
     # ground, water, piers
-    s += waves(W, wl, H, "#2C5BEA", "#0F2F9E")
+    s += f'<use href="#br" transform="translate({16 if ph else 20} {-12 if ph else -15})" opacity=".22"/>'
+    wt = wl; s += f'<rect y="{wl+8}" width="{W}" height="{H}" fill="#0F2F9E"/>' + waves(W, wl,  wl + 60, "#2C5BEA", "#0F2F9E")
     pier = lambda x: f'<path fill="#C9D8FF" d="M{x-10} {deck+8}h20l7 {wl-deck+14}h-34z"/>'
     s += pier(x0) + pier(x1)
     s += f'<path stroke="#C9D8FF" stroke-width="9" d="M-4 {deck+3}H{x0}"/>'
@@ -95,7 +96,7 @@ def hero(ph, still=False):
     sag = bridge(x0, deck, pan, C, still, want_sag=True); n = len(sag); lead = 34 * truckk
     ride = f'<animateTransform attributeName="transform" type="translate" dur="{C}s" repeatCount="indefinite" keyTimes="0;{";".join(f"{.10+.40*i/(n-1):.3f}" for i in range(n))};.501;1" values="-20 0;{";".join(f"{x0+6*pan*i/(n-1)+lead:.1f} {-v:.1f}" for i, v in enumerate(sag))};-60 0;-60 0"/>' if not still else ""
     css += f"@keyframes tg{{0%{{transform:translateX(-160px)}}10%{{transform:translateX({x0-40}px)}}46%{{transform:translateX({x1-(150 if ph else 44)}px);opacity:1}}51%,100%{{transform:translateX({x1-(140 if ph else 34)}px);opacity:0}}}}#tg{{animation:tg {C}s linear infinite}}"
-    s += bridge(x0, deck, pan, C, still)
+    br = bridge(x0, deck, pan, C, still); s += f'<g id="br">{br}</g>'
     tx = f'transform="translate({x0+3.6*pan:.0f} 12)"' if still else 'transform="translate(-200 0)"' if False else ""
     s += f'<radialGradient id="halo"><stop stop-color="{YEL}" stop-opacity=".7"/><stop offset="1" stop-color="{YEL}" stop-opacity="0"/></radialGradient><g transform="translate(0 {deck})"><g {tx}>{ride}{load(13 if ph else 14)}</g></g>'
     # problems over the truck, products over the last node
@@ -110,90 +111,144 @@ def hero(ph, still=False):
     css += f"@keyframes po{{0%,{go+20}%{{transform:scale(0)}}{go+25}%{{transform:scale(1.12)}}{go+28}%,97%{{transform:scale(1)}}100%{{transform:scale(0)}}}}#po{{transform-origin:{ox:.0f}px {oy-16:.0f}px;animation:po {C}s ease-out infinite}}"
     s += f'<g id="tg" {f"transform=\"translate({x0+1.6*pan:.0f} 0)\"" if still else ""}>{tags}</g><g id="po">{outs}</g>'
     if still: css = ""; css = WAVE + "".join(f".t{i}{{opacity:{0 if i else 1}}}" for i in range(4))
-    s += text("The forces are solved, not drawn: yellow is pulled, white is pushed.", m, H - (18 if ph else 22), 13.6 if ph else 15.5, fill="#B9CBFF")
+    s += text("The forces are solved, not drawn: yellow is pulled, white is pushed.", m, wl + (44 if ph else 42), 13.6 if ph else 15, fill="#B9CBFF")
+    by = wl + (62 if ph else 60); s += f'<rect y="{by}" width="{W}" height="{H-by}" fill="{NAVY}"/>'
+    for i, (a, b) in enumerate([("Live", ["KNOT, used by students", "at IIT Gandhinagar"]), ("0 of 240", ["fraud messages missed", "by our bank triage AI"]), ("63 to 84%", ["better legal search", "in Clause Finder"]), ("7th", ["in India, MeitY", "product hackathon"])]):
+        X, Y = (m + (i % 2) * 218, by + 50 + (i // 2) * 88) if ph else (m + (0, 196, 392, 606)[i], by + 48); s += text(a, X, Y, 30 if ph else 32, fill=YEL, w="800") + lines(b, X, Y + 22, 14.6 if ph else 14.5, 18, fill=SOFT)
     save("hero", ph, W, H, "Pritam Chavhan", "Heavy problems go in, working AI products come out. A load, labelled with a problem, travels across a truss bridge whose members change colour with the real forces in them. It reaches the far side, a signal runs through a neural network, and a product pops out: unread campus email becomes KNOT, a wall of sticky notes becomes Mirro, a dense building rulebook becomes Clause Finder, and 616 pages of guidelines become MedRAG.", s, css, still=still)
 
 
 
-# ---------- case-study cards: one layout, real screens, results to scale ----------
-PAPER, TINT, MUTE, LINE_ = "#F8FAFF", "#E3EBFF", "#4B5B8C", "#C9D5F5"
-def card(name, kind, title, claim, pclaim, stats, visual, desc, ph, vh, H=420):
-    W = 480 if ph else 840; m = 30 if ph else 40; css = ""
-    if ph: H = 0
-    y = 58; zt = min(50 if ph else 48, 48 * (410 if ph else 350) / width(title, 48, "800")); rows = pclaim if ph else claim; zc, lc = (25, 33) if ph else (22.5, 30)
-    s = text(kind, m, y, 19 if ph else 16.5, fill=COB, w="600") + text(title, m - 2, y + (58 if ph else 54), zt, fill=NAVY, w="800") + lines(rows, m, y + (104 if ph else 96), zc, lc, fill=NAVY)
-    yb = y + (104 if ph else 96) + (len(rows) - 1) * lc
-    if ph: vy = yb + 34; v, css = visual(m, vy, W - 2 * m, vh, ph); sy = vy + vh + 66; H = sy + 58 + (0 if max(len(l) for _, l in stats) < 2 else 24)
-    else: v, css = visual(424, 0, 416, H, ph); sy = H - 74
-    x = m
+
+# ---------- project cards ----------
+WALL = "#AFC3FF"
+def glow(i, W, H, cx, cy, r_, a, b): return f'<radialGradient id="{i}" gradientUnits="userSpaceOnUse" cx="{cx}" cy="{cy}" r="{r_}"><stop stop-color="{b}"/><stop offset="1" stop-color="{a}"/></radialGradient><rect width="{W}" height="{H}" fill="url(#{i})"/>'
+def card(name, kind, title, claim, pclaim, stats, visual, desc, ph, vh, cols, ink=WHITE, soft="#D5DEFF", hot=YEL, H=500):
+    W = 480 if ph else 840; m = 30 if ph else 44; y = 60; zt = min(64 if ph else 66, 60 * (420 if ph else 346) / width(title, 60, "800")); rows = pclaim if ph else claim; zc, lc = (24, 32) if ph else (22, 30)
+    t = text(kind, m, y, 18.5 if ph else 16.5, fill=hot, w="600") + text(title, m - 3, y + 66, zt, fill=ink, w="800") + lines(rows, m, y + 112, zc, lc, fill=ink); yb = y + 112 + (len(rows) - 1) * lc
+    if ph: v, css = visual(30, yb + 30, 420, vh, ph); sy = yb + 30 + vh + 62; H = sy + 74
+    else: v, css = visual(420, 0, 420, H, ph); sy = H - 72
+    x = m; b = ""
     for n, lab in stats:
-        s += text(n, x - 1, sy, 40 if ph else 36, fill=COB, w="800") + lines(lab, x, sy + (28 if ph else 25), 17 if ph else 14.8, 22 if ph else 19, fill=MUTE)
-        x += (W - 2 * m) / len(stats) if ph else max([width(n, 36, "800")] + [width(l, 14.8) for l in lab]) + 30
-    save(name, ph, W, H, title, desc, v + s, css, PAPER)
+        b += text(n, x - 1, sy, 40, fill=hot, w="800") + lines(lab, x, sy + 27, 16.5 if ph else 15, 20 if ph else 19, fill=soft); x += (W - 2 * m) / len(stats) if ph else max([width(n, 40, "800")] + [width(l, 15) for l in lab]) + 30
+    g = glow("bg", W, H, W * (.5 if ph else .74), H * (.55 if ph else .5), W * (.95 if ph else .62), cols[0], cols[1]); save(name, ph, W, H, title, desc, g + v + t + b, css, cols[0])
 
-def framed(i, name, x, y, w, h, r_=12, crop=None): return f'<clipPath id="fr{i}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r_}"/></clipPath><rect x="{x-1}" y="{y-1}" width="{w+2}" height="{h+2}" rx="{r_+1}" fill="{LINE_}"/><g clip-path="url(#fr{i})">{pic(name, *(crop or (x, y, w, h)))}</g>'
-
+def tilt(i, name, x, y, w, sky, sx=1.0, r_=18):  # a phone screen turned in space
+    h = w * 2.16; return f'<g transform="translate({x} {y}) matrix({sx} {sky} 0 1 0 0)"><rect x="-5" y="-5" width="{w+10}" height="{h+10:.0f}" rx="{r_+5}" fill="#0A0626"/><rect x="-5" y="-5" width="{w+10}" height="{h+10:.0f}" rx="{r_+5}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><clipPath id="ti{i}"><rect width="{w}" height="{h:.0f}" rx="{r_}"/></clipPath><g clip-path="url(#ti{i})">{pic(name, 0, 0, w, round(h))}</g></g>'
 def v_knot(x, y, w, h, ph):
-    s = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{TINT}"/>' if not ph else f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="16" fill="{TINT}"/>'
-    s += f'<clipPath id="kv"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{16 if ph else 0}"/></clipPath><g clip-path="url(#kv)">'; pw = 122 if ph else 116
-    for i, (k, dy) in enumerate(((1, 60), (2, 30), (4, 60))): px = x + (w - 3 * pw - 28) / 2 + i * (pw + 14); s += f'<rect x="{px-4}" y="{y+dy-4}" width="{pw+8}" height="{pw*2.16+8:.0f}" rx="19" fill="{NAVY}"/>' + framed(i, f"knot{k}.jpg", px, y + dy, pw, round(pw * 2.16), 15)
-    return s + "</g>", ""
+    css = "@keyframes ri{50%{transform:translateY(-8px)}}.ri{animation:ri 7s ease-in-out infinite}"; X, Y, a = (x, y, 150) if ph else (406, 0, 152); s = ""
+    for i, (k, dx, dy, sk, sx) in enumerate(((1, 2, 52, .13, .84), (4, 288, 72, -.13, .84), (2, 134, 22, 0, 1))): s += f'<g class="ri" style="animation-delay:-{i*2.3}s">{tilt(i, f"knot{k}.jpg", X + dx, Y + dy + (0 if ph else 8), a, sk, sx)}</g>'
+    # what happens to one email
+    Yp = y + h - 74 if ph else 424; X0 = x if ph else 420; W_ = w if ph else 396; s += f'<rect x="{X0-12}" y="{Yp-6}" width="{W_+24}" height="{74}" rx="14" fill="#140A45"/>'
+    st = [("Campus email", 0), ("AI reads it", .36), ("Published if sure", .68)]; ln = f"M{X0+8} {Yp+18}H{X0+W_-8}"
+    s += f'<path stroke="{WALL}" stroke-opacity=".5" stroke-width="3" d="{ln}"/>' + "".join(f'<circle r="6" fill="{YEL}"><animateMotion dur="4.5s" begin="-{i*1.5}s" repeatCount="indefinite" path="{ln}"/></circle>' for i in range(3))
+    for t_, f in st: s += f'<circle cx="{X0+8+f*(W_-16):.0f}" cy="{Yp+18}" r="8" fill="#140A45" stroke="#fff" stroke-width="3"/>' + text(t_, X0 + f * (W_ - 16), Yp + 42, 14.5 if ph else 13.8, w="600")
+    s += text("If unsure, a person checks", X0 + .36 * (W_ - 16), Yp + 60, 14 if ph else 13.4, fill=WALL)
+    return s, css
 
 FROM = [(218, 134), (518, 146), (76, 166), (665, 168), (370, 172), (244, 260), (538, 270), (96, 290), (678, 294), (388, 296)]
 TO = [(94, 276), (95, 384), (95, 170), (470, 168), (284, 169), (96, 492), (660, 276), (660, 169), (284, 278), (284, 384)]
 THEMES = [(74, 135, 163, 470), (263, 135, 162, 362), (452, 135, 162, 149), (639, 135, 162, 256)]
-def v_mirro(x, y, w, h, ph):  # the same ten notes, cut from one real board, move to where the AI put them
-    k = (w if ph else 396) / 852; X, Y = (x, y) if ph else (424, 46); css = "@keyframes th{0%,26%{opacity:0}34%,90%{opacity:1}96%,100%{opacity:0}}.th{animation:th 12s infinite}"
-    s = f'<g transform="translate({X} {Y}) scale({k:.4f})"><rect x="-3" y="-3" width="858" height="702" rx="26" fill="{LINE_}"/><clipPath id="m"><rect width="852" height="696" rx="24"/></clipPath><g clip-path="url(#m)">{pic("board.jpg", 0, 0, 852, 696)}'
-    s += "".join(pic(f"theme{i}.jpg", *q, 'class="th"') for i, q in enumerate(THEMES))
-    for i, ((a, b), (c, d)) in enumerate(zip(FROM, TO)):
-        t = 24 + i * .9; css += f"@keyframes n{i}{{0%,{t:.1f}%{{transform:translate({a-c}px,{b-d}px);animation-timing-function:cubic-bezier(.5,0,.1,1)}}{t+8:.1f}%,90%{{transform:none;animation-timing-function:ease-in-out}}96%,100%{{transform:translate({a-c}px,{b-d}px)}}}}#n{i}{{animation:n{i} 12s infinite}}"
-        s += f'<g id="n{i}">{pic(f"note{i}.jpg", c, d, 120, 94)}</g>'
-    return s + "</g></g>", css
+def v_mirro(x, y, w, h, ph):
+    k = .47 if ph else .66; a, b, c, d = .82 * k, .25 * k, -.48 * k, .56 * k; ox, oy = (186, y + 14) if ph else (512, 74); det = a * d - b * c; lx, ly = (lambda dy: (-c * dy / det, a * dy / det))(-52 if ph else -74)
+    css = "@keyframes th{0%,22%{opacity:0}30%,88%{opacity:1}94%,100%{opacity:0}}.th{animation:th 11s infinite}@keyframes cu{0%,100%{transform:none}25%{transform:translate(60px,30px)}55%{transform:translate(-36px,54px)}80%{transform:translate(-50px,-10px)}}.cu{animation:cu 11s ease-in-out infinite}"
+    mat = f"matrix({a:.4f} {b:.4f} {c:.4f} {d:.4f} {ox} {oy})"; s = f'<g transform="translate(0 {30 if ph else 44})"><g transform="{mat}"><rect width="852" height="696" rx="24" fill="#A86F00" opacity=".45"/></g></g><g transform="translate(0 {9 if ph else 13})"><g transform="{mat}"><rect width="852" height="696" rx="24" fill="#C7D3F3"/></g></g><g transform="{mat}"><clipPath id="m"><rect width="852" height="696" rx="24"/></clipPath><g clip-path="url(#m)">{pic("board.jpg", 0, 0, 852, 696)}'
+    s += "".join(pic(f"theme{i}.jpg", *q, 'class="th"') for i, q in enumerate(THEMES)); sh = nt = ""
+    for i, ((x_, y_), (X, Y)) in enumerate(zip(FROM, TO)):
+        t = 20 + i * 1.4; e1, e2 = "animation-timing-function:cubic-bezier(.4,0,.2,1)", "animation-timing-function:cubic-bezier(.5,0,.3,1)"; A = (x_ - X, y_ - Y)
+        css += (f"@keyframes n{i}{{0%,{t:.1f}%{{transform:translate({A[0]}px,{A[1]}px);{e1}}}{t+4:.1f}%{{transform:translate({A[0]+lx:.0f}px,{A[1]+ly:.0f}px);{e2}}}{t+10:.1f}%{{transform:translate({lx:.0f}px,{ly:.0f}px);{e1}}}{t+14:.1f}%,88%{{transform:none;{e2}}}95%,100%{{transform:translate({A[0]}px,{A[1]}px)}}}}#n{i}{{animation:n{i} 11s infinite}}"
+                f"@keyframes h{i}{{0%,{t+4:.1f}%{{transform:translate({A[0]}px,{A[1]}px);{e2}}}{t+10:.1f}%,88%{{transform:none;{e2}}}95%,100%{{transform:translate({A[0]}px,{A[1]}px)}}}}#h{i}{{animation:h{i} 11s infinite}}")
+        sh += f'<rect id="h{i}" x="{X+3}" y="{Y+5}" width="120" height="94" fill="{NAVY}" opacity=".13"/>'; nt += f'<g id="n{i}">{pic(f"note{i}.jpg", X, Y, 120, 94)}</g>'
+    s += f"{sh}</g>{nt}</g>"; cur = lambda x, y, c_, n, dl: f'<g class="cu" style="animation-delay:-{dl}s"><g transform="translate({x} {y})"><path fill="{c_}" stroke="#fff" stroke-width="2" d="M0 0l7 24 6-10 11-3z"/><rect x="16" y="18" width="{width(n, 16, "600")+18:.0f}" height="27" rx="6" fill="{c_}"/>{text(n, 25, 37, 16, w="600")}</g></g>'
+    return s + cur(*((130, y + 140) if ph else (500, 210)), "#D42A62", "Asha", 0) + cur(*((330, y + 210) if ph else (690, 300)), COB, "Ravi", 5), css
 
-def v_clause(x, y, w, h, ph):  # a real answer from the live app, with the checked quote marked
-    k = w / 820 if ph else .56; X, Y, W_, H_ = (x, y, w, h) if ph else (424, 46, 459, 291); s = framed(0, "clause.jpg", X, Y, W_ if ph else 456, H_, 12, (X, Y, round(820 * k), round(520 * k)))
-    css = "@keyframes hl{0%,14%{transform:scaleX(0)}34%,94%{transform:none;opacity:.9}100%{transform:none;opacity:0}}#hl{transform-box:fill-box;transform-origin:0 0;animation:hl 8s ease-in-out infinite}"
-    return s + f'<rect id="hl" x="{X+44*k:.1f}" y="{Y+306*k:.1f}" width="{572*k:.1f}" height="{36*k:.1f}" fill="{YEL}" opacity=".9" style="mix-blend-mode:multiply"/>', css
+def v_clause(x, y, w, h, ph):
+    k = .5 if ph else .6; X, Y = (x + 4, y + 26) if ph else (436, 66); css = "@keyframes hl{0%,14%{transform:scaleX(0)}34%,94%{transform:none;opacity:1}100%{transform:none;opacity:0}}#hl{transform-box:fill-box;transform-origin:0 0;animation:hl 8s ease-in-out infinite}@keyframes se{0%,36%{transform:scale(0)}42%{transform:scale(1.18)}46%,94%{transform:none}100%{transform:scale(0)}}#se{transform-box:fill-box;transform-origin:center;animation:se 8s infinite}"
+    m = "matrix(.985 -.06 .05 .99 0 0)"; body = f'<g transform="translate({X+14} {Y+22}) {m} scale({k})"><rect width="820" height="520" rx="20" fill="#021D18" opacity=".55"/></g><g transform="translate({X} {Y}) {m} scale({k})"><clipPath id="cl"><rect width="820" height="520" rx="20"/></clipPath><g clip-path="url(#cl)"><rect width="820" height="520" fill="#fff"/><rect id="hl" x="44" y="304" width="574" height="40" fill="{YEL}"/>{pic("clause.jpg", 0, 0, 820, 520, "style=" + chr(34) + "mix-blend-mode:multiply" + chr(34))}</g></g>'
+    s = body + f'<g id="se">{seal(X + (574*k + 40 if ph else 306), Y + (304*k - 14 if ph else 218), 24 if ph else 27, COB, WHITE)}</g>'; bx, by, bw = (x, y + h - 92, 420) if ph else (440, 408, 340)
+    for i, (l, v, c, ink) in enumerate((("Clause Finder", 84, YEL, NAVY), ("Keyword search", 63, "#2B8C76", WHITE))): yy = by + i * 38; s += f'<rect x="{bx}" y="{yy}" width="{bw*v/100:.0f}" height="32" rx="6" fill="{c}"/>' + text(l, bx + 12, yy + 22, 15.5, fill=ink, w="600") + text(f"{v}%", bx + bw * v / 100 - 10, yy + 22.5, 18, fill=ink, w="800", anchor="end")
+    return s, css
 
 def v_medrag(x, y, w, h, ph):
-    cx, cy, k = (x + w / 2, y + h / 2, 7.4) if ph else (640, 210, 7.4); GA = math.pi * (3 - 5 ** .5); pt = lambda i: (cx + k * math.sqrt(i) * math.cos(i * GA), cy + k * math.sqrt(i) * math.sin(i * GA))
-    s = "".join(f'<circle cx="{a:.1f}" cy="{b:.1f}" r="{2.1 + i/616*.9:.1f}" fill="{"#8FA9F5" if i <= 478 else "#B9C8F2"}"/>' for i in range(1, 617) for a, b in [pt(i)])
-    css = "@keyframes q{0%{opacity:0}3%,30%{opacity:1}33.3%,100%{opacity:0}}.q{opacity:0;animation:q 18s infinite both}@keyframes dr{0%,12%{stroke-dashoffset:1}28%,100%{stroke-dashoffset:0}}.dr{stroke-dasharray:1;animation:dr 6s infinite}@media (prefers-reduced-motion:reduce){.q1{opacity:1}}"
+    cx, cy, k = (240, y + 208, 8.2) if ph else (622, 250, 9.3); GA = math.pi * (3 - 5 ** .5); pt = lambda i: (cx + k * math.sqrt(i) * math.cos(i * GA), cy + k * math.sqrt(i) * math.sin(i * GA)); g = [""] * 14
+    for i in range(1, 617): a, b = pt(i); g[min(13, int(math.sqrt(i / 616) * 14))] += f'<circle cx="{a:.1f}" cy="{b:.1f}" r="{2.5 + i/616*1.2:.1f}" fill="{"#FFC2CF" if i <= 478 else "#FF7294"}"/>'
+    css = "@keyframes wv{0%{opacity:.45}7%{opacity:1}18%,100%{opacity:.45}}.r{opacity:.45;animation:wv 6s linear infinite}@keyframes q{0%{opacity:0}4%,30%{opacity:1}33.3%,100%{opacity:0}}.q{opacity:0;animation:q 18s infinite both}@keyframes dr{0%,18%{stroke-dashoffset:1}32%,100%{stroke-dashoffset:0}}.dr{stroke-dasharray:1;animation:dr 6s infinite}@keyframes po{0%,28%{transform:scale(0)}35%{transform:scale(1.35)}40%,100%{transform:none}}.po{transform-box:fill-box;transform-origin:center;animation:po 6s infinite}@media (prefers-reduced-motion:reduce){.q1{opacity:1}}"
+    s = "".join(f'<g class="r" style="animation-delay:{i*.1:.1f}s">{c}</g>' for i, c in enumerate(g))
     for j, (qn, ps, a) in enumerate([("What is the malaria vaccine schedule?", [15, 154, 155, 156], "Pages 15 and 154 to 156"), ("How is malaria diagnosed?", [164, 166], "Pages 164 and 166"), ("When should ARNI be used?", [512], "Heart failure guideline, page 34")]):
-        s += f'<g class="q q{j+1}" style="animation-delay:{-18+j*6}s">' + "".join(f'<path class="dr" pathLength="1" stroke="{COB}" stroke-width="2.4" d="M{cx} {cy}L{pt(p)[0]:.0f} {pt(p)[1]:.0f}"/><circle cx="{pt(p)[0]:.1f}" cy="{pt(p)[1]:.1f}" r="13" fill="{YEL}"/>{text(str(p if p < 479 else p - 478), pt(p)[0], pt(p)[1] + 4.2, 12, fill=NAVY, w="800", anchor="middle")}' for p in ps)
-        bw = 330; by = (cy + 7.4 * 25 + 14) if ph else 0; z = 16.5
-        if ph: s += text(qn, cx, by + 12, 18.5, fill=NAVY, w="600", anchor="middle") + text(a, cx, by + 38, 18.5, fill=COB, w="600", anchor="middle")
-        s += "</g>"
-    return s + f'<circle cx="{cx}" cy="{cy}" r="5" fill="{COB}"/>', css
+        s += f'<g class="q q{j+1}" style="animation-delay:{-18+j*6}s">' + "".join(f'<path class="dr" pathLength="1" fill="none" stroke="{YEL}" stroke-width="3" d="M{cx} {cy}L{pt(p)[0]:.0f} {pt(p)[1]:.0f}"/>' for p in ps) + "".join(f'<g class="po"><circle cx="{pt(p)[0]:.1f}" cy="{pt(p)[1]:.1f}" r="16" fill="{YEL}"/>{text(str(p if p < 479 else p - 478), pt(p)[0], pt(p)[1] + 5, 14.5, fill=NAVY, w="800", anchor="middle")}</g>' for p in ps)
+        X, Y, bw = (30, y + h - 66, 420) if ph else (444, 412, 356); s += f'<rect x="{X}" y="{Y}" width="{bw}" height="66" rx="12" fill="#fff"/>{text(qn, X + 16, Y + 28, 18.5 if ph else 17, fill=NAVY, w="600")}{text(a, X + 16, Y + 51, 17.5 if ph else 16, fill="#A81C3A", w="600")}</g>'
+    return s + f'<circle cx="{cx}" cy="{cy}" r="7" fill="#fff"/>', css
 
-GROW = "@keyframes gr{0%{transform:scaleX(0)}16%,100%{transform:none}}.gr{transform-box:fill-box;transform-origin:0 0;animation:gr 10s cubic-bezier(.2,.7,.2,1) infinite}"
-def bars(title, rows, foot):
-    def v(x, y, w, h, ph):
-        X, W_ = (x, w) if ph else (440, 360); Y = y + (6 if ph else 58); s = text(title, X, Y + 10, 18 if ph else 16.5, fill=NAVY, w="600"); top = max(v_ for _, v_, _, _ in rows); st = 78 if ph else 82
-        for i, (l, v_, lab, hot) in enumerate(rows):
-            Yb = Y + 34 + i * st; bw = v_ / top * W_; s += text(l, X, Yb + 14, 17.5 if ph else 16, fill=NAVY if hot else MUTE, w="600" if hot else "400") + f'<rect x="{X}" y="{Yb+24}" width="{W_}" height="30" rx="4" fill="{TINT}"/><rect class="gr" x="{X}" y="{Yb+24}" width="{bw:.1f}" height="30" rx="4" fill="{YEL if hot else COB if i == 0 else "#7C98EE"}"/>'
-            ins = bw > width(lab, 19, "800") + 26; s += text(lab, X + bw + (-12 if ins else 12), Yb + 46, 19, fill=WHITE if ins and not hot else NAVY, w="800", anchor="end" if ins else "start")
-        return s + (lines(foot, X, Y + 34 + len(rows) * st + 14, 16.5 if ph else 14.8, 21, fill=MUTE)), GROW
-    return v
+ROUTE = [("Fraud", 218, YEL), ("Cards", 704, "#6E9BFF"), ("Charges", 565, "#5C8BFA"), ("Transfers", 335, "#7FA8FF"), ("Account", 319, "#5C8BFA"), ("Top-ups", 312, "#6E9BFF"), ("Cash", 152, "#7FA8FF"), ("A person", 775, "#FFFFFF")]
+def v_bank(x, y, w, h, ph):  # where all 3,380 test messages went, widths to scale
+    X0, X1 = (x, x + 314) if ph else (448, 706); top, tall = (y + 26, 350) if ph else (56, 380); gap = 9; k = (tall - gap * 7) / 3380; ya = top + gap * 3.5; yb = top; s = text("3,380 messages", X0, top + gap * 3.5 - 10, 15.5 if ph else 14.5, w="600"); dots = ""
+    for i, (n, c, col) in enumerate(ROUTE):
+        t = c * k; mx = (X0 + X1) / 2; s += f'<path fill="{col}" fill-opacity="{.85 if i in (0, 7) else .55}" d="M{X0+14} {ya:.1f}C{mx} {ya:.1f} {mx} {yb:.1f} {X1} {yb:.1f}V{yb+t:.1f}C{mx} {yb+t:.1f} {mx} {ya+t:.1f} {X0+14} {ya+t:.1f}z"/><rect x="{X1}" y="{yb:.1f}" width="10" height="{t:.1f}" rx="2" fill="{col}"/>' + text(n, X1 + 20, yb + t / 2 + 5, 15.5 if ph else 15, w="600")
+        for q in range(max(1, round(c / 160))):
+            f = (q + .5) / max(1, round(c / 160)); a, b = ya + t * f, yb + t * f; dots += f'<circle r="{3 if ph else 3.2}" fill="{NAVY if i in (0, 7) else WHITE}"><animateMotion dur="{3.6 + (q * 7 + i * 3) % 5 * .35:.2f}s" begin="-{(q * 1.37 + i * .61) % 4:.2f}s" repeatCount="indefinite" path="M{X0+6} {a:.1f}C{mx} {a:.1f} {mx} {b:.1f} {X1+4} {b:.1f}"/></circle>'
+        ya += t; yb += t + gap
+    return s + f'<rect x="{X0}" y="{top+gap*3.5:.1f}" width="14" height="{3380*k:.1f}" rx="3" fill="#fff"/>' + dots, ""
 
-def v_kalpa(x, y, w, h, ph):
-    X, W_ = (x, w) if ph else (440, 360); Y = y + (6 if ph else 58); s = text("Why the gap: 57,738 fewer tests than planned", X, Y + 10, 18 if ph else 16.5, fill=NAVY, w="600"); a = W_ * .74
-    s += f'<rect class="gr" x="{X}" y="{Y+34}" width="{a-2:.0f}" height="74" rx="4" fill="{COB}"/><rect class="gr" x="{X+a:.0f}" y="{Y+34}" width="{W_-a:.0f}" height="74" rx="4" fill="{YEL}"/>' + text("74%", X + 16, Y + 84, 36, w="800") + text("26%", X + a + 14, Y + 82, 27, fill=NAVY, w="800")
-    s += lines(["The plan asked for more than", "even the healthy cities delivered"], X, Y + 136, 16.5 if ph else 15, 21, fill=NAVY) + lines(["Two cities stopped", "winning new patients"] if not ph else ["Two cities lost", "new patients"], X + W_, Y + 136, 16.5 if ph else 15, 21, fill=NAVY, anchor="end") if ph else lines(["The plan asked for more", "than healthy cities delivered"], X, Y + 134, 15, 20, fill=NAVY) + lines(["Two cities lost", "new patients"], X + W_, Y + 134, 15, 20, fill=NAVY, anchor="end")
-    Y2 = Y + 200; s += text("New patients, change on last year", X, Y2, 17.5 if ph else 16, fill=NAVY, w="600"); mid = X + W_ * .6
-    for i, (n, v_, lab) in enumerate((("Jaipur", -34, "-34%"), ("Chennai", -27, "-27%"), ("Other four cities", 17, "+15 to 19%"))):
-        yy = Y2 + 16 + i * 30; bw = abs(v_) * W_ * .0088; s += f'<rect x="{mid - bw if v_ < 0 else mid:.0f}" y="{yy}" width="{bw:.0f}" height="22" rx="3" fill="{YEL if v_ < 0 else "#7C98EE"}"/>' + text(n, X, yy + 17, 16 if ph else 15, fill=MUTE) + text(lab, mid + (8 if v_ < 0 else bw + 8), yy + 17, 15.5, fill=NAVY, w="600")
-    return s, GROW
+def v_hotel(x, y, w, h, ph):  # one lit window for every EUR 50,000 of cost
+    X0, base = (x, y + h - 40) if ph else (440, 430); tw = 118; gp = (w - 3 * tw) / 2 if ph else 12; css = "@keyframes wi{0%{opacity:0}2.5%,100%{opacity:1}}.wi{animation:wi 11s both infinite}@keyframes tw{0%,92%{opacity:1}96%{opacity:.35}}.tw{animation:tw 5s infinite}"; s = f'<path stroke="#fff" stroke-opacity=".5" stroke-width="2" d="M{X0-20} {base}H{X0+3*tw+2*gp+20:.0f}"/>'
+    for t, (lab, v, eur, col) in enumerate((("No extra rooms", 97, "4.83 million", "#FF9A62"), ("Flat rule", 40, "2.02 million", "#FFC98F"), ("Our model", 26, "1.32 million", YEL))):
+        X = X0 + t * (tw + gp); rows = math.ceil(v / 6); st = 19.6; Ht = rows * st + 14; s += f'<path fill="#2B1C5E" d="M{X+tw:.0f} {base-Ht:.0f}l10 -8V{base}h-10zM{X:.0f} {base-Ht:.0f}l10 -8h{tw}l-10 8z"/><rect x="{X:.0f}" y="{base-Ht:.0f}" width="{tw}" height="{Ht:.0f}" fill="#160D3A"/>'
+        for q in range(v): r_, c_ = divmod(q, 6); s += f'<g class="wi" style="animation-delay:{r_*.09 + t*.5:.2f}s"><rect class="tw" style="animation-delay:-{(q*37)%50/10:.1f}s" x="{X+7+c_*17.8:.1f}" y="{base-12-(r_+1)*st+6:.1f}" width="13" height="13" rx="2" fill="{col}"/></g>'
+        s += text("EUR " + eur, X + tw / 2, base - Ht - 16, 15.5, w="800", anchor="middle", fill=YEL if t == 2 else WHITE) + text(lab, X + tw / 2, base + 24, 16, w="600", anchor="middle", fill=YEL if t == 2 else WHITE)
+    return s + text("One window is EUR 50,000 of cost, over 486 hotel nights", X0 if ph else X0 + 3 * tw / 2 + gp, base + (0 if ph else 48), 14, fill="#CFC4FF", anchor="start" if ph else "middle") if not ph else s, css
+
+CITY = [("Jaipur", [76.4, 72.6, 72, 80.3, 76.8, 84.6]), ("Chennai", [88.5, 97.7, 80.7, 82.8, 84.8, 82.3]), ("Bengaluru", [89.1, 98.6, 83, 92, 89.5, 86.1]), ("Pune", [93.2, 87.8, 97.8, 90.7, 84.1, 91.6]), ("Hyderabad", [88.9, 91.9, 93.3, 88.5, 88.4, 95.5]), ("Ahmedabad", [92.6, 98.2, 97, 89.3, 93, 92.6])]
+def v_kalpa(x, y, w, h, ph):  # how far each city fell short of plan, month by month
+    u = 27 if ph else 28.5; ox, oy = (262, y + 128) if ph else (628, 172); P = lambda a, b: (ox + (a - b) * u, oy + (a + b) * u * .5); poly = lambda c, *p: f'<path fill="{c}" d="M' + "L".join(f"{a:.1f} {b:.1f}" for a, b in p) + 'z"/>'
+    css = "@keyframes up{0%{transform:scaleY(.04)}12%,100%{transform:none}}.up{transform-box:fill-box;transform-origin:50% 100%;animation:up 10s cubic-bezier(.2,.8,.3,1) infinite both}"; s = poly("#04202F", P(-.15, -.15), P(6.15, -.15), P(6.15, 6.15), P(-.15, 6.15))
+    for r_ in range(6):
+        for c in range(6):
+            short = 100 - CITY[c][1][r_]; hh = short * (4.1 if ph else 4.4); bad = c < 2; q = short / 28; top = mix("#FFE08A", "#FFB400", q) if bad else mix("#46BFE3", "#BFF1FF", 1 - q * 1.6 if q < .6 else 0); L, R_ = (mix(top, "#5A3200" if bad else "#064C68", .38), mix(top, "#5A3200" if bad else "#064C68", .62)); a, b, A, B = c + .1, r_ + .1, c + .9, r_ + .9; e = lambda p: (p[0], p[1] - hh)
+            s += f'<g class="up" style="animation-delay:{(r_+c)*.06:.2f}s">' + poly(L, P(a, B), P(A, B), e(P(A, B)), e(P(a, B))) + poly(R_, P(A, B), P(A, b), e(P(A, b)), e(P(A, B))) + poly(top, e(P(a, b)), e(P(A, b)), e(P(A, B)), e(P(a, B))) + "</g>"
+    for c, (n, _) in enumerate(CITY): a, b = P(c + .5, 6.25); s += text(n, a - 4, b + 11, 14.5, fill=YEL if c < 2 else WHITE, w="600", anchor="end")
+    for r_, n in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun"]): a, b = P(6.25, r_ + .5); s += text(n, a + 4, b + 11, 13.5, fill="#BFE9F7")
+    return s + text("Taller means further below plan", (240 if ph else 628), (y + h + 2 if ph else 420), 15.5 if ph else 15, fill="#BFE9F7", anchor="middle"), css
 
 def cards(ph):
-    card("knot", "Founder. Live at IIT Gandhinagar", "KNOT", ["AI reads the campus inbox,", "publishes the events it’s sure", "of, and sends the rest to", "a person."], ["AI reads the campus inbox, publishes", "the events it’s sure of, and sends", "the rest to a person."], [("Live", ["used by students", "on campus"]), ("Solo", ["problem, PRD,", "design and build"])], v_knot, "KNOT, live at IIT Gandhinagar. Three real screens of the app with example people and events.", ph, 330)
-    card("mirro", "Full-stack build. Live demo", "Mirro", ["A real-time whiteboard. Many", "people edit at once, even", "offline, and AI groups the", "notes into themes."], ["A real-time whiteboard. Many people", "edit at once, even offline, and AI", "groups the notes into themes."], [("0.6 s", ["to open a board of", "2,000 objects, warm"]), ("2", ["live servers", "kept in sync"])], v_mirro, "Mirro. On a real board, ten scattered sticky notes move into the four themes the AI chose.", ph, 344)
-    card("clause-finder", "AI search. Live prototype", "Clause Finder", ["Plain answers from Gujarat’s", "building rules. If a quote isn’t", "in the law word for word, you", "don’t see the answer."], ["Plain answers from Gujarat’s building", "rules. If a quote isn’t in the law word", "for word, you don’t see the answer."], [("63% to 84%", ["right clause in the top five,", "19 held-out questions"])], v_clause, "Clause Finder. A real answer from the live app, with the checked quote from clause 6.7.3 highlighted.", ph, 266)
-    card("medrag", "Retrieval pipeline. Command line", "MedRAG", ["Searches 616 pages of WHO", "and heart-failure guidelines,", "then cites the page, or says", "the evidence isn’t there."], ["Searches 616 pages of WHO and", "heart-failure guidelines, then cites the", "page, or says the evidence isn’t there."], [("13 of 13", ["test questions had a right", "page in the top five"])], v_medrag, "MedRAG. 616 dots, one per guideline page. Lines reach out to the pages that answer each question.", ph, 474)
-    card("bank-triage", "Team project. I owned product and field tests", "Bank support triage", ["Sends each customer message", "to the right desk, or to a", "person when it isn’t sure."], ["Sends each customer message to the", "right desk, or to a person when it", "isn’t sure."], [("0 of 240", ["fraud messages", "missed"]), ("77%", ["routed without", "a person"])], bars("Cost per 1,000 messages", [("Bank’s keyword rules", 59593, "Rs 59,593", 0), ("Everything read by people", 12000, "Rs 12,000", 0), ("Our system", 3201, "Rs 3,201", 1)], ["3,380 unseen messages, scored once"]), "Bank support triage. Cost per 1,000 messages: keyword rules Rs 59,593, all human Rs 12,000, our system Rs 3,201. 0 of 240 fraud messages missed.", ph, 320)
-    card("hotel-oversell", "Team project. I built the cost rule and models", "Hotel overselling", ["How many extra rooms can a", "hotel sell without turning a", "guest away?"], ["How many extra rooms can a hotel", "sell without turning a guest away?"], [("35%", ["cheaper than", "a flat rule"]), ("6.8", ["guests moved per 1,000,", "limit is 10"])], bars("Cost over 486 hotel nights", [("Sell no extra rooms", 4830633, "EUR 4.83 million", 0), ("Flat rule", 2017456, "EUR 2.02 million", 0), ("Our model", 1316070, "EUR 1.32 million", 1)], ["Tested on 2017 bookings it had never seen"]), "Hotel overselling. Cost over 486 hotel nights: no extra rooms EUR 4.83 million, flat rule 2.02 million, our model 1.32 million.", ph, 320)
-    card("kalpa-health", "Team project. I led the business analysis", "Kalpa Health", ["Bookings grew 5% against an", "18% plan. We found why, and", "what to fix first."], ["Bookings grew 5% against an 18%", "plan. We found why, and what to", "fix first."], [("568,007", ["bookings", "analysed"]), ("6 cities", ["36 city-months,", "all below plan"])], v_kalpa, "Kalpa Health. Of a gap of 57,738 tests, 74% came from a plan above what healthy cities delivered, and 26% from two cities, Chennai and Jaipur, losing new patients.", ph, 330)
+    card("knot", "Founder. Live at IIT Gandhinagar", "KNOT", ["Good campus events were", "buried in email. AI now", "reads the inbox and shows", "students who’s going."], ["Good campus events were buried in", "email. AI now reads the inbox and", "shows students who’s going."], [("Live", ["used by students", "on campus"]), ("Solo", ["problem, PRD,", "design and build"])], v_knot, "KNOT, live at IIT Gandhinagar. Three real screens with example people and events. Below, an email's path: AI reads it, publishes it if sure, and asks a person if not.", ph, 478, ("#1E0F5C", "#5636E8"))
+    card("mirro", "Full-stack build. Live demo", "Mirro", ["A whiteboard for many", "people at once, even", "offline. AI sorts the mess", "into themes."], ["A whiteboard for many people at once,", "even offline. AI sorts the mess into", "themes."], [("0.6 s", ["to open 2,000", "objects, once warm"]), ("2", ["servers live,", "kept in sync"])], v_mirro, "Mirro. A real board tilted in space while ten sticky notes lift off and land in the four themes the AI chose. Cursor names are examples.", ph, 340, ("#FFB81F", "#FFD45C"), NAVY, "#4A3A00", NAVY)
+    card("clause-finder", "AI search. Live prototype", "Clause Finder", ["An AI that isn’t allowed to", "make up a rule. No exact", "quote from the law, no", "answer."], ["An AI that isn’t allowed to make up", "a rule. No exact quote from the law,", "no answer."], [("63 to 84%", ["right clause in the top five,", "19 held-out questions"])], v_clause, "Clause Finder. A real answer from the live app: the quote from clause 6.7.3 is highlighted, then stamped as checked. The right clause is in the top five for 84% of test questions, against 63% for keyword search.", ph, 390, ("#04332B", "#0F8069"), WHITE, "#CDEFE5")
+    card("medrag", "Retrieval pipeline. Command line", "MedRAG", ["616 pages of clinical", "guidelines. It finds the", "page that answers you, or", "says it can’t."], ["616 pages of clinical guidelines. It", "finds the page that answers you, or", "says it can’t."], [("13 of 13", ["test questions had a right", "page in the top five"])], v_medrag, "MedRAG. 616 points of light, one per guideline page. For each question, lines reach out to the pages that answer it.", ph, 500, ("#3D0716", "#A31A38"), WHITE, "#FFD6DF")
+    card("bank-triage", "Team project. I owned product and field tests", "Bank support triage", ["Every message goes to the", "right desk, or to a person", "when the AI isn’t sure."], ["Every message goes to the right desk,", "or to a person when the AI isn’t sure."], [("0", ["of 240 fraud", "messages missed"]), ("Rs 3,201", ["per 1,000 messages,", "down from Rs 12,000"])], v_bank, "Bank support triage. All 3,380 test messages flow to eight places, drawn to scale: cards 704, charges 565, transfers 335, account 319, top-ups 312, fraud 218, cash 152, and 775 to a person. No fraud message went to a wrong desk.", ph, 400, ("#050F33", "#1D49CF"))
+    card("hotel-oversell", "Team project. I built the cost rule and models", "Hotel overselling", ["How many extra rooms can", "a hotel sell without turning", "a guest away?"], ["How many extra rooms can a hotel sell", "without turning a guest away?"], [("35%", ["cheaper than", "a flat rule"]), ("6.8", ["guests moved per", "1,000. Limit is 10"])], v_hotel, "Hotel overselling. Three towers with one lit window for every EUR 50,000 of cost over 486 hotel nights: no extra rooms 4.83 million, a flat rule 2.02 million, our model 1.32 million.", ph, 440, ("#0E0829", "#4A2F9E"), WHITE, "#D6CCFF")
+    card("kalpa-health", "Team project. I led the business analysis", "Kalpa Health", ["Bookings grew 5% against", "an 18% plan. Every city", "missed, but two had a", "different problem."], ["Bookings grew 5% against an 18% plan.", "Every city missed, but two had a", "different problem."], [("74%", ["of the gap was", "the plan itself"]), ("568,007", ["bookings", "analysed"])], v_kalpa, "Kalpa Health. A 3D grid of six cities by six months, where taller bars are further below plan. Jaipur and Chennai stand out in yellow.", ph, 370, ("#03202F", "#0B6F92"), WHITE, "#CBEFFA")
+
+# ---------- experience, in numbers ----------
+def impact(ph):
+    W, H = (480, 900) if ph else (840, 420); m = 30 if ph else 44; css = "@keyframes rg{0%{stroke-dashoffset:100}18%,100%{stroke-dashoffset:var(--e)}}.rg{animation:rg 10s cubic-bezier(.2,.7,.2,1) infinite}@keyframes dt{0%{opacity:.15}3%,100%{opacity:1}}.dt{animation:dt 10s both infinite}"
+    s = glow("bg", W, H, W * .5, H * .55, W * .75, "#071340", "#1A4BD8") + text("What I moved before this", m - 2, 72 if ph else 78, 34 if ph else 46, w="800")
+    def ring(cx, cy, r_, pct, col): return f'<g transform="rotate(-90 {cx} {cy})" fill="none" stroke-width="15"><circle cx="{cx}" cy="{cy}" r="{r_}" stroke="#fff" stroke-opacity=".16"/><circle class="rg" style="--e:{100-pct}" pathLength="100" stroke-dasharray="100" stroke-dashoffset="{100-pct}" stroke-linecap="round" cx="{cx}" cy="{cy}" r="{r_}" stroke="{col}"/></g>' + text(f"{pct}%", cx, cy + 13, 36, w="800", anchor="middle")
+    dots = lambda x, y, p: "".join(f'<circle class="dt" style="animation-delay:{(q%25)*.05+(q//25)*.04:.2f}s" cx="{x+(q%25)*p:.1f}" cy="{y+(q//25)*p:.1f}" r="{p*.33:.1f}" fill="{YEL}"/>' for q in range(250))
+    lab = lambda x, y, a, b: lines(a, x, y, 17.5, 23, w="600") + lines(b, x, y + 23 * len(a) + 3, 14.6, 19, fill=SOFT)
+    if ph:
+        s += ring(98, 180, 58, 66, YEL) + lab(180, 158, ["less operational", "workload"], ["Intervue, by automating", "onboarding, 2024 to 2025"]) + ring(98, 344, 58, 40, "#8FB0FF") + lab(180, 322, ["fewer interview", "drop-offs"], ["Intervue, product", "operations intern"])
+        s += text("25,000+", m, 480, 46, fill=YEL, w="800") + dots(m + 4, 504, 16.6) + lab(m, 700, ["customers reached"], ["Team Innovation, growth and product", "operations, 2023 to 2024. One dot is 100."]) + text("7th", m, 830, 58, fill=YEL, w="800") + lab(150, 800, ["in India"], ["MeitY product hackathon,", "Government of India, 2025"])
+    else:
+        s += ring(114, 192, 60, 66, YEL) + lab(m, 300, ["less operational", "workload"], ["Intervue, by automating", "onboarding"]) + ring(294, 192, 60, 40, "#8FB0FF") + lab(226, 300, ["fewer interview", "drop-offs"], ["Intervue, product", "operations intern"])
+        s += text("25,000+", 408, 160, 44, fill=YEL, w="800") + dots(412, 182, 8.2) + lab(408, 300, ["customers reached"], ["Team Innovation, growth", "and product operations.", "One dot is 100 people"]) + text("7th", 660, 226, 84, fill=YEL, w="800") + lab(662, 300, ["in India"], ["MeitY product", "hackathon, 2025"])
+    save("impact", ph, W, H, "What I moved before this", "66% less operational workload and 40% fewer interview drop-offs at Intervue. 25,000+ customers reached at Team Innovation. 7th in India at the MeitY product hackathon.", s, css, "#071340")
+
+# ---------- skills against projects ----------
+PJ = [["KNOT"], ["Mirro"], ["Clause", "Finder"], ["MedRAG"], ["Bank", "triage"], ["Hotel"], ["Kalpa"]]
+SK = [("LLM features", "Gemini, structured output", "1111000"), ("Search and RAG", "Embeddings, BM25, reranking", "0011000"), ("Safety checks", "Guardrails, human review", "1111100"), ("Testing AI", "Held-out sets, error checks", "0011110"), ("Machine learning", "scikit-learn, calibration", "0000110"), ("Full stack", "React, Next.js, Node.js", "1100000"), ("Data", "SQL, pandas, PostgreSQL, Redis", "1100111"), ("Product", "User research, PRDs, analysis", "1000101")]
+def skills(ph):
+    W, H = (480, 780) if ph else (840, 640); m = 30 if ph else 44; x0, st = (228, 34) if ph else (322, 74); y0, rw = (242, 64) if ph else (186, 53); css = "@keyframes pp{0%{transform:scale(0)}4%{transform:scale(1.25)}7%,100%{transform:none}}.pp{transform-box:fill-box;transform-origin:center;animation:pp 12s both infinite}"
+    s = text("Skills, with proof", m - 2, 76 if ph else 82, 40 if ph else 46, fill=NAVY, w="800")
+    for c, n in enumerate(PJ):
+        X = x0 + c * st
+        s += f'<g transform="rotate(-62 {X+4} {y0-34})">{text(" ".join(n), X + 4, y0 - 34, 14.5, fill=COB, w="600")}</g>' if ph else lines(n, X, y0 - 32 - (len(n) - 1) * 17, 14.8, 17, fill=COB, w="600", anchor="middle")
+    for r_, (n, t, on) in enumerate(SK):
+        Y = y0 + r_ * rw; s += f'<rect x="{m-14}" y="{Y-rw/2+2:.0f}" width="{W-2*m+28}" height="{rw-4}" rx="10" fill="{"#EDF2FF" if r_ % 2 == 0 else "#F8FAFF"}"/>' + text(n, m, Y - 2, 18 if ph else 18.5, fill=NAVY, w="800") + (text(t, m, Y + 18, 14.4, fill="#4B5B8C") if not ph else text(t.split(", ")[0] + ("" if len(t.split(", ")[0]) > 11 else ", " + t.split(", ")[1]), m, Y + 18, 14, fill="#4B5B8C"))
+        idx = [c for c in range(7) if on[c] == "1"]; X = lambda c: x0 + c * st
+        s += f'<path stroke="#B9CBFF" stroke-width="{4 if ph else 6}" stroke-linecap="round" d="M{X(idx[0])} {Y}H{X(idx[-1])}"/>'
+        for c in range(7): s += f'<circle class="pp" style="animation-delay:{r_*.09+c*.06:.2f}s" cx="{X(c)}" cy="{Y}" r="{10 if ph else 13}" fill="{COB if c < 4 else YEL}" stroke="#fff" stroke-width="3"/>' if on[c] == "1" else f'<circle cx="{X(c)}" cy="{Y}" r="{3 if ph else 4}" fill="#C6D2F2"/>'
+    yk = H - 26; s += f'<circle cx="{m+7}" cy="{yk-5}" r="7" fill="{COB}"/>' + text("My own projects", m + 22, yk, 15, fill=NAVY) + f'<circle cx="{m+167}" cy="{yk-5}" r="7" fill="{YEL}"/>' + text("Team projects", m + 182, yk, 15, fill=NAVY)
+    save("skills", ph, W, H, "Skills, with proof", "A grid of skills against projects. " + ". ".join(f"{n} ({t}): " + ", ".join(" ".join(PJ[c]) for c in range(7) if on[c] == "1") for n, t, on in SK) + ".", s, css, "#F8FAFF")
 
 def button(n, label, main=False):
     w = width(label, 21, "600") + 48; p = os.path.join(OUT, "links", n + ".svg"); os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -204,4 +259,6 @@ if __name__ == "__main__":
     for ph in (0, 1):
         if go("hero"): hero(ph); hero(ph, True)
         if go("cards"): cards(ph)
+        if go("impact"): impact(ph)
+        if go("skills"): skills(ph)
     if go("links"): button("portfolio", "Portfolio", True); button("linkedin", "LinkedIn"); button("email", "Email")

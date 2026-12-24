@@ -1,4 +1,4 @@
-<picture><source media="(prefers-reduced-motion: reduce) and (max-width: 640px)" srcset="assets/hero-phone-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg"><source media="(max-width: 640px)" srcset="assets/hero-phone.svg"><img src="assets/hero.svg" width="100%" alt="Pritam Chavhan. Heavy problems go in, working AI products come out. AI engineer and product builder, civil engineer by training, studying at IIT Gandhinagar."></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (max-width: 640px)" srcset="assets/hero-phone-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg"><source media="(max-width: 640px)" srcset="assets/hero-phone.svg"><img src="assets/hero.svg" width="100%" alt="Pritam Chavhan. Heavy problems go in, working AI products come out. AI engineer and product builder, civil engineer by training, studying at IIT Gandhinagar. KNOT is live and used by students. 0 of 240 fraud messages missed by our bank triage AI. Legal search improved from 63% to 84% in Clause Finder. 7th in India at the MeitY product hackathon."></picture>
 
 <p align="center">
   <a href="https://pritamchavhan.vercel.app"><img src="assets/links/portfolio.svg" height="42" alt="Portfolio"></a>&nbsp;
@@ -8,16 +8,11 @@
 
 I find a problem people really have, build the AI product end to end, and test it until I know where it fails. My civil engineering degree taught me to check that things hold before anyone stands on them. I build AI the same way.
 
-| | |
-|---|---|
-| **Now** | Founder of KNOT, live at IIT Gandhinagar. Full-time PG Diploma in AI-ML and Agentic AI, until March 2027 |
-| **Before** | Product operations at Intervue and growth at Team Innovation |
-| **Best at** | Retrieval and LLM pipelines that check their own answers, evaluation, and turning user research into a shipped product |
-| **Recognised** | National rank 7, MeitY product hackathon, Government of India |
+**Now:** founder of KNOT, and a full-time PG Diploma in AI-ML and Agentic AI at IIT Gandhinagar until March 2027.
 
 ## Products I built
 
-<a href="https://knot-tau.vercel.app"><picture><source media="(max-width: 640px)" srcset="assets/knot-phone.svg"><img src="assets/knot.svg" width="100%" alt="KNOT. Founder, live at IIT Gandhinagar. AI reads the campus inbox, publishes the events it's sure of, and sends the rest to a person."></picture></a>
+<a href="https://knot-tau.vercel.app"><picture><source media="(max-width: 640px)" srcset="assets/knot-phone.svg"><img src="assets/knot.svg" width="100%" alt="KNOT. Founder, live at IIT Gandhinagar. AI reads the campus inbox, publishes the events it's sure of, and sends the rest to a person. Screens show example people and events."></picture></a>
 
 Students were missing events buried in campus email. I wrote the PRD, designed the app and built it: events, plans, networking and chat. The hard part was trust, so unclear emails go to a review queue instead of being guessed at.
 
@@ -27,7 +22,7 @@ Students were missing events buried in campus email. I wrote the PRD, designed t
 
 <br>
 
-<a href="https://mirro-board.vercel.app"><picture><source media="(max-width: 640px)" srcset="assets/mirro-phone.svg"><img src="assets/mirro.svg" width="100%" alt="Mirro. A real-time whiteboard. Many people edit at once, even offline, and AI groups the notes into themes. 0.6 seconds to open a 2,000-object board once warm."></picture></a>
+<a href="https://mirro-board.vercel.app"><picture><source media="(max-width: 640px)" srcset="assets/mirro-phone.svg"><img src="assets/mirro.svg" width="100%" alt="Mirro. A whiteboard for many people at once, even offline. AI sorts the notes into themes. 0.6 seconds to open 2,000 objects once warm, on two servers kept in sync."></picture></a>
 
 Two people can type in the same note and both keep their words. The AI runs in a separate worker, its output is checked before it reaches the board, and anyone can undo it. The README lists what broke along the way and how I fixed it.
 
@@ -83,7 +78,7 @@ Two searches, one by meaning and one by keyword, are merged and reranked to five
 
 Built with classmates at IIT Gandhinagar, from client-style briefs with real or supplied data. Here's what the team achieved, and which part was mine.
 
-<a href="https://github.com/OmRohamare/Phish_and_Chips"><picture><source media="(max-width: 640px)" srcset="assets/bank-triage-phone.svg"><img src="assets/bank-triage.svg" width="100%" alt="Bank support triage, team project. Cost per 1,000 messages fell to Rs 3,201, against Rs 12,000 with people reading everything and Rs 59,593 with keyword rules. 0 of 240 fraud messages missed. 77% routed without a person."></picture></a>
+<a href="https://github.com/OmRohamare/Phish_and_Chips"><picture><source media="(max-width: 640px)" srcset="assets/bank-triage-phone.svg"><img src="assets/bank-triage.svg" width="100%" alt="Bank support triage, team project. 3,380 test messages flow to seven bank desks or a person, drawn to scale. 0 of 240 fraud messages missed. Rs 3,201 per 1,000 messages, down from Rs 12,000 with people reading everything."></picture></a>
 
 **My part:** product and field owner. I wrote the PRD, the error analysis, the prediction tool with its safety tests, and a new test set of Indian banking messages with UPI, KYC and Hinglish. I also made the ship decision: the simpler model passed all five of the client's terms, and the neural one didn't.
 
@@ -93,7 +88,7 @@ Built with classmates at IIT Gandhinagar, from client-style briefs with real or 
 
 <br>
 
-<a href="https://github.com/OmRohamare/hotel-oversell"><picture><source media="(max-width: 640px)" srcset="assets/hotel-oversell-phone.svg"><img src="assets/hotel-oversell.svg" width="100%" alt="Hotel overselling, team project. Cost over 486 hotel nights fell to EUR 1.32 million, against 2.02 million for a flat rule and 4.83 million with no extra rooms. 6.8 guests moved per 1,000, under the limit of 10."></picture></a>
+<a href="https://github.com/OmRohamare/hotel-oversell"><picture><source media="(max-width: 640px)" srcset="assets/hotel-oversell-phone.svg"><img src="assets/hotel-oversell.svg" width="100%" alt="Hotel overselling, team project. Cost over 486 hotel nights: EUR 4.83 million with no extra rooms, 2.02 million with a flat rule, 1.32 million with our model. 6.8 guests moved per 1,000, under the limit of 10."></picture></a>
 
 **My part:** I wrote the cost rule with its tests, and built and compared the four forecasting methods. Logistic regression won. Random forest cost about the same but moved too many guests. The result depends on how repeated bookings are treated, and the report says so.
 
@@ -103,7 +98,7 @@ Built with classmates at IIT Gandhinagar, from client-style briefs with real or 
 
 <br>
 
-<a href="https://github.com/OmRohamare/Kalpa-Medical-Study"><picture><source media="(max-width: 640px)" srcset="assets/kalpa-health-phone.svg"><img src="assets/kalpa-health.svg" width="100%" alt="Kalpa Health, team project. Of a gap of 57,738 tests, 74% came from a plan above what healthy cities delivered, and 26% from two cities losing new patients."></picture></a>
+<a href="https://github.com/OmRohamare/Kalpa-Medical-Study"><picture><source media="(max-width: 640px)" srcset="assets/kalpa-health-phone.svg"><img src="assets/kalpa-health.svg" width="100%" alt="Kalpa Health, team project. Bookings grew 5% against an 18% plan. A 3D chart of six cities over six months shows Jaipur furthest below plan. 74% of the gap was the plan itself. 568,007 bookings analysed."></picture></a>
 
 **My part:** I framed the question, led the business analysis, and turned it into the board presentation. The obvious suspect was a new booking system. The dates ruled it out: the drop began in January, and the system went live in April.
 
@@ -113,23 +108,18 @@ Built with classmates at IIT Gandhinagar, from client-style briefs with real or 
 
 ## Experience
 
-| Role | Result |
-|---|---|
-| **Product operations intern, Intervue**<br>Nov 2024 to Jan 2025 | Cut operational workload by **66%** with automated onboarding, and interview drop-offs by **40%** |
-| **Growth and product operations associate, Team Innovation**<br>Nov 2023 to Sep 2024 | Grew reach to more than **25,000 customers**, and tracked metrics across ₹20 lakh+ of daily business |
-| **Meesho DICE Challenge**, business track<br>Sep 2025 | Interviewed more than **15 stakeholders** and traced an estimated **20%** leak in sales value |
-| **MeitY product hackathon**, Government of India<br>Jul 2025 | **7th in India**, with a roadmap for a medical tourism platform |
+<picture><source media="(max-width: 640px)" srcset="assets/impact-phone.svg"><img src="assets/impact.svg" width="100%" alt="66% less operational workload and 40% fewer interview drop-offs at Intervue. More than 25,000 customers reached at Team Innovation. 7th in India at the MeitY product hackathon."></picture>
 
-## Skills, and where I used them
+- **Intervue**, product operations intern, Nov 2024 to Jan 2025. I automated onboarding, which cut the team's workload by two thirds.
+- **Team Innovation**, growth and product operations associate, Nov 2023 to Sep 2024. I tracked the metrics behind ₹20 lakh+ of daily business.
+- **Meesho DICE Challenge**, business track, Sep 2025. I interviewed more than 15 stakeholders and traced an estimated 20% leak in sales value.
+- **MeitY product hackathon**, Government of India, Jul 2025. My roadmap was for a medical tourism platform.
 
-| Area | Tools | Proof |
-|---|---|---|
-| **LLM and RAG** | Gemini, embeddings, BM25, rank fusion, reranking, guardrails | [Clause Finder](https://github.com/Pritam-chavhan/clause-finder), [MedRAG](https://github.com/Pritam-chavhan/MedRAG) |
-| **AI workflows** | Background workers, checked output, human review | [Mirro](https://github.com/Pritam-chavhan/mirro), [KNOT](https://github.com/Pritam-chavhan/knot-showcase) |
-| **Machine learning** | scikit-learn, calibration, backtesting, evaluation | [Bank triage](https://github.com/OmRohamare/Phish_and_Chips), [Hotel overselling](https://github.com/OmRohamare/hotel-oversell) |
-| **Full stack** | TypeScript, React, Next.js, Node.js, WebSockets | [Mirro](https://github.com/Pritam-chavhan/mirro), [portfolio site](https://github.com/Pritam-chavhan/portfolio) |
-| **Data** | Python, SQL, PostgreSQL, Redis, MySQL, pandas | [Retail promotions in SQL](https://github.com/Pritam-chavhan/retail-promotions-sql), [Kalpa Health](https://github.com/OmRohamare/Kalpa-Medical-Study) |
-| **Product** | User research, PRDs, prioritisation, analytics | [Bank triage PRD](https://github.com/OmRohamare/Phish_and_Chips/blob/main/docs/PRD.md) |
+## Skills
+
+<picture><source media="(max-width: 640px)" srcset="assets/skills-phone.svg"><img src="assets/skills.svg" width="100%" alt="Skills against projects. LLM features: KNOT, Mirro, Clause Finder, MedRAG. Search and RAG: Clause Finder, MedRAG. Safety checks: KNOT, Mirro, Clause Finder, MedRAG, Bank triage. Testing AI: Clause Finder, MedRAG, Bank triage, Hotel. Machine learning: Bank triage, Hotel. Full stack: KNOT, Mirro. Data: KNOT, Mirro, Bank triage, Hotel, Kalpa. Product: KNOT, Bank triage, Kalpa."></picture>
+
+**See the proof:** [PRD for the bank project](https://github.com/OmRohamare/Phish_and_Chips/blob/main/docs/PRD.md), [retail promotions in SQL](https://github.com/Pritam-chavhan/retail-promotions-sql), [the 3D portfolio site](https://github.com/Pritam-chavhan/portfolio).
 
 <details>
 <summary><b>My commits, drawn as a city</b></summary>
