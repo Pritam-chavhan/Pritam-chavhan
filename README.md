@@ -1,75 +1,145 @@
-<picture><source media="(prefers-reduced-motion: reduce) and (max-width: 640px)" srcset="assets/hero-phone-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg"><source media="(max-width: 640px)" srcset="assets/hero-phone.svg"><img src="assets/hero.svg" width="100%" alt="Pritam Chavhan. Heavy problems go in, working AI products come out. Civil engineer by training, now an AI engineer and product builder, studying at IIT Gandhinagar. A truck carries each problem over a truss bridge and into a neural network, and a product comes out: KNOT, Mirro, Clause Finder and MedRAG."></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (max-width: 640px)" srcset="assets/hero-phone-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg"><source media="(max-width: 640px)" srcset="assets/hero-phone.svg"><img src="assets/hero.svg" width="100%" alt="Pritam Chavhan. Heavy problems go in, working AI products come out. AI engineer and product builder, civil engineer by training, studying at IIT Gandhinagar."></picture>
 
 <p align="center">
-  <a href="https://pritamchavhan.vercel.app"><img src="assets/links/portfolio.svg" height="44" alt="Break my bridge: my 3D portfolio"></a>&nbsp;
-  <a href="https://linkedin.com/in/pritam-chavhan-8581b6421"><img src="assets/links/linkedin.svg" height="44" alt="LinkedIn"></a>&nbsp;
-  <a href="mailto:pritam14chavhan@gmail.com"><img src="assets/links/email.svg" height="44" alt="Email me"></a>
+  <a href="https://pritamchavhan.vercel.app"><img src="assets/links/portfolio.svg" height="42" alt="Portfolio"></a>&nbsp;
+  <a href="https://linkedin.com/in/pritam-chavhan-8581b6421"><img src="assets/links/linkedin.svg" height="42" alt="LinkedIn"></a>&nbsp;
+  <a href="mailto:pritam14chavhan@gmail.com"><img src="assets/links/email.svg" height="42" alt="Email"></a>
 </p>
 
-**A bridge engineer doesn't hope it holds. They check.** I build AI that way. I start with a problem people really have, build it end to end, then test it until I know where it fails. My AI shows its evidence, and says when it doesn't know.
+I find a problem people really have, build the AI product end to end, and test it until I know where it fails. My civil engineering degree taught me to check that things hold before anyone stands on them. I build AI the same way.
 
-<a href="https://knot-tau.vercel.app"><picture><source media="(max-width: 640px)" srcset="assets/knot-phone.svg"><img src="assets/knot.svg" width="100%" alt="KNOT. Event emails went unread, so I made AI read them. Live at IIT Gandhinagar. Founded, designed and built by me."></picture></a>
+| | |
+|---|---|
+| **Now** | Founder of KNOT, live at IIT Gandhinagar. Full-time PG Diploma in AI-ML and Agentic AI, until March 2027 |
+| **Before** | Product operations at Intervue and growth at Team Innovation |
+| **Best at** | Retrieval and LLM pipelines that check their own answers, evaluation, and turning user research into a shipped product |
+| **Recognised** | National rank 7, MeitY product hackathon, Government of India |
+
+## Products I built
+
+<a href="https://knot-tau.vercel.app"><picture><source media="(max-width: 640px)" srcset="assets/knot-phone.svg"><img src="assets/knot.svg" width="100%" alt="KNOT. Founder, live at IIT Gandhinagar. AI reads the campus inbox, publishes the events it's sure of, and sends the rest to a person."></picture></a>
+
+Students were missing events buried in campus email. I wrote the PRD, designed the app and built it: events, plans, networking and chat. The hard part was trust, so unclear emails go to a review queue instead of being guessed at.
+
+`Next.js` `TypeScript` `PostgreSQL` `Supabase` `LLM pipeline`
 
 **[Open KNOT](https://knot-tau.vercel.app)** or **[read the case study](https://github.com/Pritam-chavhan/knot-showcase)**. The code is private because real students use it.
 
-`Next.js` `TypeScript` `PostgreSQL` `Supabase` `LLM pipeline with human review`
+<br>
 
-<a href="https://mirro-board.vercel.app"><picture><source media="(max-width: 640px)" srcset="assets/mirro-phone.svg"><img src="assets/mirro.svg" width="100%" alt="Mirro. Brainstorms make a mess. AI sorts it while you watch. 2,000 objects open in 0.6 seconds once warm."></picture></a>
+<a href="https://mirro-board.vercel.app"><picture><source media="(max-width: 640px)" srcset="assets/mirro-phone.svg"><img src="assets/mirro.svg" width="100%" alt="Mirro. A real-time whiteboard. Many people edit at once, even offline, and AI groups the notes into themes. 0.6 seconds to open a 2,000-object board once warm."></picture></a>
 
-**[Open Mirro](https://mirro-board.vercel.app)**, **[watch the film](https://mirro-board.vercel.app/watch)** or **[read the code](https://github.com/Pritam-chavhan/mirro)**. Two people can type in the same note and both keep their words. The README lists what broke and how I fixed it.
+Two people can type in the same note and both keep their words. The AI runs in a separate worker, its output is checked before it reaches the board, and anyone can undo it. The README lists what broke along the way and how I fixed it.
 
 `TypeScript` `React` `Node.js` `WebSockets` `Yjs` `PostgreSQL` `Redis` `Gemini`
 
+**[Open Mirro](https://mirro-board.vercel.app)**, **[watch the 3-minute film](https://mirro-board.vercel.app/watch)** or **[read the code](https://github.com/Pritam-chavhan/mirro)**
+
 <details>
-<summary><b>How it works inside</b></summary>
+<summary><b>Architecture</b></summary>
 <br>
 
 <picture><source media="(max-width: 640px)" srcset="assets/architecture/mirro-phone.svg"><img src="assets/architecture/mirro.svg" width="100%" alt="Browsers sync over websockets to two servers. Redis keeps the servers in step. Postgres stores the board and the AI job queue. A separate worker calls Gemini."></picture>
 
 </details>
 
-<a href="https://clause-finder.streamlit.app"><picture><source media="(max-width: 640px)" srcset="assets/clause-finder-phone.svg"><img src="assets/clause-finder.svg" width="100%" alt="Clause Finder. An AI that isn't allowed to make up a rule. Right clause in the top five for 84% of 19 test questions, against 63% for keyword search."></picture></a>
+<br>
 
-**[Ask it a question](https://clause-finder.streamlit.app)** or **[read the code](https://github.com/Pritam-chavhan/clause-finder)**. After the code checks the quotes, a second model call checks that the clause really answers you. It's a prototype, and its README reports the weak results too.
+<a href="https://clause-finder.streamlit.app"><picture><source media="(max-width: 640px)" srcset="assets/clause-finder-phone.svg"><img src="assets/clause-finder.svg" width="100%" alt="Clause Finder. Plain answers from Gujarat's building rules. If a quote isn't in the law word for word, you don't see the answer. 63% to 84% right clause in the top five on 19 held-out questions."></picture></a>
 
-`Python` `BM25` `Embeddings` `Rank fusion` `Gemini` `Streamlit`
+Adding a civil engineering term map to hybrid search lifted retrieval from 63% to 84%. Code then checks every quote and number, and a second model call checks that the clause really answers the question. It's a prototype, and the README reports the weak results too.
+
+`Python` `BM25` `Embeddings` `Rank fusion` `Gemini` `Streamlit` `GitHub Actions`
+
+**[Ask it a question](https://clause-finder.streamlit.app)** or **[read the code](https://github.com/Pritam-chavhan/clause-finder)**
 
 <details>
-<summary><b>How it works inside</b></summary>
+<summary><b>Architecture</b></summary>
 <br>
 
 <picture><source media="(max-width: 640px)" srcset="assets/architecture/clause-finder-phone.svg"><img src="assets/architecture/clause-finder.svg" width="100%" alt="A question is matched to regulatory terms, searched by keyword and meaning, merged, and drafted by Gemini. Code checks the quotes, then a second model call reviews the answer. It either passes or is withheld."></picture>
 
 </details>
 
-<a href="https://github.com/Pritam-chavhan/MedRAG"><picture><source media="(max-width: 640px)" srcset="assets/medrag-phone.svg"><img src="assets/medrag.svg" width="100%" alt="MedRAG. 616 pages. It finds the one that answers you. Searches two clinical guidelines, cites the page, or says it doesn't know. For learning, not medical advice."></picture></a>
+<br>
 
-**[Read the code](https://github.com/Pritam-chavhan/MedRAG)**. An expected page was in the top five for all 13 test questions, a small set I made by hand.
+<a href="https://github.com/Pritam-chavhan/MedRAG"><picture><source media="(max-width: 640px)" srcset="assets/medrag-phone.svg"><img src="assets/medrag.svg" width="100%" alt="MedRAG. Searches 616 pages of WHO and heart-failure guidelines, then cites the page, or says the evidence isn't there. 13 of 13 test questions had a right page in the top five."></picture></a>
+
+Two searches, one by meaning and one by keyword, are merged and reranked to five passages. The model may only answer from those, with the document and page. The test set is small and made by hand, and the tool is for learning, not medical advice.
 
 `Python` `Sentence Transformers` `BM25` `Cross-encoder reranking` `PyMuPDF` `Gemini`
 
+**[Read the code](https://github.com/Pritam-chavhan/MedRAG)**
+
 <details>
-<summary><b>How it works inside</b></summary>
+<summary><b>Architecture</b></summary>
 <br>
 
 <picture><source media="(max-width: 640px)" srcset="assets/architecture/medrag-phone.svg"><img src="assets/architecture/medrag.svg" width="100%" alt="Two PDFs become page text and 700-token chunks. A question gets a domain check, two searches, rank fusion and reranking, then a cited answer from Gemini or a statement that evidence is insufficient."></picture>
 
 </details>
 
-<picture><source media="(max-width: 640px)" srcset="assets/results-phone.svg"><img src="assets/results.svg" width="100%" alt="Before AI, I made work lighter. At Intervue as a product operations intern: 66% less operational workload and 40% fewer interview drop-offs. 25,000+ customers reached at Team Innovation. 7th in India at the MeitY product hackathon. 15+ stakeholders interviewed for Meesho DICE."></picture>
+## Team projects
 
-With a team, I was product lead on **[a support inbox that routes a bank's messages, or hands them to a person](https://github.com/OmRohamare/Phish_and_Chips)**, and I wrote the cost rule for **[how many extra rooms a hotel can safely sell](https://github.com/OmRohamare/hotel-oversell)**.
+Built with classmates at IIT Gandhinagar, from client-style briefs with real or supplied data. Here's what the team achieved, and which part was mine.
 
-<picture><source media="(max-width: 640px)" srcset="assets/ground-phone.svg"><img src="assets/ground.svg" width="100%" alt="What it all stands on. Product sense: user research, PRDs, analytics. Interfaces: React, Next.js, TypeScript, Streamlit. AI: RAG, embeddings, reranking, evaluation, Gemini, agent workflows with human review. Live data: PostgreSQL, Supabase, Redis, WebSockets, Yjs. Bedrock: Python, SQL, scikit-learn, Pandas, statistics."></picture>
+<a href="https://github.com/OmRohamare/Phish_and_Chips"><picture><source media="(max-width: 640px)" srcset="assets/bank-triage-phone.svg"><img src="assets/bank-triage.svg" width="100%" alt="Bank support triage, team project. Cost per 1,000 messages fell to Rs 3,201, against Rs 12,000 with people reading everything and Rs 59,593 with keyword rules. 0 of 240 fraud messages missed. 77% routed without a person."></picture></a>
 
-<picture><source media="(max-width: 640px)" srcset="https://github.com/Pritam-chavhan/Pritam-chavhan/raw/output/city-phone.svg"><img src="https://github.com/Pritam-chavhan/Pritam-chavhan/raw/output/city.svg" width="100%" alt="My GitHub contributions as a grid of boxes that tilts back and grows into a green city, one lit window per contribution."></picture>
+**My part:** product and field owner. I wrote the PRD, the error analysis, the prediction tool with its safety tests, and a new test set of Indian banking messages with UPI, KYC and Hinglish. I also made the ship decision: the simpler model passed all five of the client's terms, and the neural one didn't.
 
-<a href="mailto:pritam14chavhan@gmail.com?subject=A%20heavy%20problem"><picture><source media="(max-width: 640px)" srcset="assets/close-phone.svg"><img src="assets/close.svg" width="100%" alt="Got a heavy problem? Send it over. I'll bring the bridge."></picture></a>
+`Python` `scikit-learn` `PyTorch` `Calibration` `pytest`
 
-<p align="center">
-  <a href="https://pritamchavhan.vercel.app"><img src="assets/links/portfolio.svg" height="44" alt="Break my bridge: my 3D portfolio"></a>&nbsp;
-  <a href="https://linkedin.com/in/pritam-chavhan-8581b6421"><img src="assets/links/linkedin.svg" height="44" alt="LinkedIn"></a>&nbsp;
-  <a href="mailto:pritam14chavhan@gmail.com"><img src="assets/links/email.svg" height="44" alt="Email me"></a>
-</p>
+**[See the project](https://github.com/OmRohamare/Phish_and_Chips)**
 
-<sub>The bridge at the top is really solved, with <a href="scripts/draw.py">the same method engineers use</a>. The city is <a href="scripts/skyline.py">redrawn twice a day</a> from live GitHub data.</sub>
+<br>
+
+<a href="https://github.com/OmRohamare/hotel-oversell"><picture><source media="(max-width: 640px)" srcset="assets/hotel-oversell-phone.svg"><img src="assets/hotel-oversell.svg" width="100%" alt="Hotel overselling, team project. Cost over 486 hotel nights fell to EUR 1.32 million, against 2.02 million for a flat rule and 4.83 million with no extra rooms. 6.8 guests moved per 1,000, under the limit of 10."></picture></a>
+
+**My part:** I wrote the cost rule with its tests, and built and compared the four forecasting methods. Logistic regression won. Random forest cost about the same but moved too many guests. The result depends on how repeated bookings are treated, and the report says so.
+
+`Python` `scikit-learn` `pandas` `DVC` `MLflow` `GitHub Actions`
+
+**[See the project](https://github.com/OmRohamare/hotel-oversell)**
+
+<br>
+
+<a href="https://github.com/OmRohamare/Kalpa-Medical-Study"><picture><source media="(max-width: 640px)" srcset="assets/kalpa-health-phone.svg"><img src="assets/kalpa-health.svg" width="100%" alt="Kalpa Health, team project. Of a gap of 57,738 tests, 74% came from a plan above what healthy cities delivered, and 26% from two cities losing new patients."></picture></a>
+
+**My part:** I framed the question, led the business analysis, and turned it into the board presentation. The obvious suspect was a new booking system. The dates ruled it out: the drop began in January, and the system went live in April.
+
+`Python` `pandas` `Root-cause analysis` `Board presentation`
+
+**[See the project](https://github.com/OmRohamare/Kalpa-Medical-Study)** or **[read my write-up](https://github.com/OmRohamare/Kalpa-Medical-Study/blob/main/Writeups/PRITAM_CHAVHAN_Kalpa_Individual_Writeup.md)**
+
+## Experience
+
+| Role | Result |
+|---|---|
+| **Product operations intern, Intervue**<br>Nov 2024 to Jan 2025 | Cut operational workload by **66%** with automated onboarding, and interview drop-offs by **40%** |
+| **Growth and product operations associate, Team Innovation**<br>Nov 2023 to Sep 2024 | Grew reach to more than **25,000 customers**, and tracked metrics across ₹20 lakh+ of daily business |
+| **Meesho DICE Challenge**, business track<br>Sep 2025 | Interviewed more than **15 stakeholders** and traced an estimated **20%** leak in sales value |
+| **MeitY product hackathon**, Government of India<br>Jul 2025 | **7th in India**, with a roadmap for a medical tourism platform |
+
+## Skills, and where I used them
+
+| Area | Tools | Proof |
+|---|---|---|
+| **LLM and RAG** | Gemini, embeddings, BM25, rank fusion, reranking, guardrails | [Clause Finder](https://github.com/Pritam-chavhan/clause-finder), [MedRAG](https://github.com/Pritam-chavhan/MedRAG) |
+| **AI workflows** | Background workers, checked output, human review | [Mirro](https://github.com/Pritam-chavhan/mirro), [KNOT](https://github.com/Pritam-chavhan/knot-showcase) |
+| **Machine learning** | scikit-learn, calibration, backtesting, evaluation | [Bank triage](https://github.com/OmRohamare/Phish_and_Chips), [Hotel overselling](https://github.com/OmRohamare/hotel-oversell) |
+| **Full stack** | TypeScript, React, Next.js, Node.js, WebSockets | [Mirro](https://github.com/Pritam-chavhan/mirro), [portfolio site](https://github.com/Pritam-chavhan/portfolio) |
+| **Data** | Python, SQL, PostgreSQL, Redis, MySQL, pandas | [Retail promotions in SQL](https://github.com/Pritam-chavhan/retail-promotions-sql), [Kalpa Health](https://github.com/OmRohamare/Kalpa-Medical-Study) |
+| **Product** | User research, PRDs, prioritisation, analytics | [Bank triage PRD](https://github.com/OmRohamare/Phish_and_Chips/blob/main/docs/PRD.md) |
+
+<details>
+<summary><b>My commits, drawn as a city</b></summary>
+<br>
+
+<picture><source media="(max-width: 640px)" srcset="https://github.com/Pritam-chavhan/Pritam-chavhan/raw/output/city-phone.svg"><img src="https://github.com/Pritam-chavhan/Pritam-chavhan/raw/output/city.svg" width="100%" alt="My GitHub contributions as a grid that tilts back and grows into a city, one lit window per contribution."></picture>
+
+<sub>Redrawn twice a day from live GitHub data by <a href="scripts/skyline.py">a script in this repo</a>.</sub>
+</details>
+
+## Have a heavy problem?
+
+I'd like to hear about it: **[pritam14chavhan@gmail.com](mailto:pritam14chavhan@gmail.com)** or **[LinkedIn](https://linkedin.com/in/pritam-chavhan-8581b6421)**.
