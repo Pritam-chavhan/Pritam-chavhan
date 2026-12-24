@@ -95,7 +95,7 @@ MCSS = "@keyframes ml{0%{opacity:0;transform:translate(0,0) rotate(-14deg)}14%{o
 def MAIL(ph):  # campus mail on its way into the feed
     s = ""; tx, ty = (240, 420) if ph else (606, 190)
     for i, (x, y) in enumerate([(60, 262), (420, 262), (130, 252), (350, 252)] if ph else [(380, 22), (800, 26), (360, 330), (470, 18), (735, 20)]):
-        s += f'<g class="ml" style="--x:{tx-x}px;--y:{ty-y}px;animation-delay:{i*1.0-5:.1f}s"><rect x="{x-15}" y="{y-10}" width="30" height="21" rx="3" fill="{WHITE}"/><path fill="none" stroke="{BLUE}" stroke-width="2" d="M{x-13} {y-8}l13 10 13-10"/></g>'
+        s += f'<g class="ml" style="--x:{tx-x}px;--y:{ty-y}px;animation-delay:{i*1.0-5:.1f}s"><rect x="{x-15}" y="{y-10}" width="30" height="21" rx="3" fill="{BLUE}"/><path fill="none" stroke="{WHITE}" stroke-width="2" d="M{x-13} {y-8}l13 10 13-10"/></g>'
     return s
 def v_knot(ph):
     s = ""
