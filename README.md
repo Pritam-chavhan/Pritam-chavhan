@@ -5,10 +5,10 @@
 In civil engineering you follow the load until it reaches the ground. I build AI the same way: find what the answer rests on, check that it holds, and say so when it doesn't.
 
 <p align="center">
-  <a href="https://pritamchavhan.vercel.app"><img src="assets/links/portfolio.svg" height="46" alt="Break my bridge: my portfolio"></a>&nbsp;
-  <a href="https://linkedin.com/in/pritam-chavhan-8581b6421"><img src="assets/links/linkedin.svg" height="46" alt="LinkedIn"></a>&nbsp;
-  <a href="https://github.com/Pritam-chavhan?tab=repositories"><img src="assets/links/github.svg" height="46" alt="All repositories"></a>&nbsp;
-  <a href="mailto:pritam14chavhan@gmail.com"><img src="assets/links/email.svg" height="46" alt="Email"></a>
+  <a href="https://pritamchavhan.vercel.app"><img src="assets/links/portfolio.svg" height="40" alt="Break my bridge: my portfolio"></a>&nbsp;
+  <a href="https://linkedin.com/in/pritam-chavhan-8581b6421"><img src="assets/links/linkedin.svg" height="40" alt="LinkedIn"></a>&nbsp;
+  <a href="https://github.com/Pritam-chavhan?tab=repositories"><img src="assets/links/github.svg" height="40" alt="All repositories"></a>&nbsp;
+  <a href="mailto:pritam14chavhan@gmail.com"><img src="assets/links/email.svg" height="40" alt="Email"></a>
 </p>
 
 <picture><source media="(max-width: 640px)" srcset="assets/selected-work-phone.svg"><img src="assets/selected-work.svg" width="100%" alt="Selected work"></picture>
@@ -25,7 +25,7 @@ A language model reads the college inbox and publishes the events it's sure abou
 
 <a href="https://mirro-board.vercel.app"><picture><source media="(max-width: 640px)" srcset="assets/work/mirro-phone.svg"><img src="assets/work/mirro.svg" width="100%" alt="Mirro. Everyone moves at once. AI sorts the mess."></picture></a>
 
-A whiteboard where two people can type in the same note, even offline, and nothing is lost. The AI groups notes into themes, turns a sentence into an editable diagram, and drafts next steps. Its work lands as a normal edit, so anyone can undo it.
+A whiteboard where two people can type in the same note, and both keep their words. Offline edits merge when you reconnect. The AI groups notes into themes, turns a sentence into an editable diagram, and drafts next steps. Its work lands as a normal edit, so anyone can undo it.
 
 `TypeScript` `React` `Node.js` `WebSockets` `Yjs` `PostgreSQL` `Redis` `Gemini`
 
@@ -91,10 +91,10 @@ Searches the WHO malaria and 2022 heart failure guidelines, reranks the best pas
 <a href="mailto:pritam14chavhan@gmail.com"><picture><source media="(max-width: 640px)" srcset="assets/ground-phone.svg"><img src="assets/ground.svg" width="100%" alt="Bring me something heavy. I build AI that shows its evidence, and says when it doesn't know."></picture></a>
 
 <p align="center">
-  <a href="https://pritamchavhan.vercel.app"><img src="assets/links/portfolio.svg" height="46" alt="Break my bridge: my portfolio"></a>&nbsp;
-  <a href="https://linkedin.com/in/pritam-chavhan-8581b6421"><img src="assets/links/linkedin.svg" height="46" alt="LinkedIn"></a>&nbsp;
-  <a href="https://github.com/Pritam-chavhan?tab=repositories"><img src="assets/links/github.svg" height="46" alt="All repositories"></a>&nbsp;
-  <a href="mailto:pritam14chavhan@gmail.com"><img src="assets/links/email.svg" height="46" alt="Email"></a>
+  <a href="https://pritamchavhan.vercel.app"><img src="assets/links/portfolio.svg" height="40" alt="Break my bridge: my portfolio"></a>&nbsp;
+  <a href="https://linkedin.com/in/pritam-chavhan-8581b6421"><img src="assets/links/linkedin.svg" height="40" alt="LinkedIn"></a>&nbsp;
+  <a href="https://github.com/Pritam-chavhan?tab=repositories"><img src="assets/links/github.svg" height="40" alt="All repositories"></a>&nbsp;
+  <a href="mailto:pritam14chavhan@gmail.com"><img src="assets/links/email.svg" height="40" alt="Email"></a>
 </p>
 
 <sub>The bridge at the top is really solved: 119 joints, 234 members, and <a href="scripts/truss.py">the direct stiffness method</a> for every position of the load.</sub>
