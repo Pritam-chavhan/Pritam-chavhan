@@ -41,7 +41,7 @@ def hero(ph):
     if ph: px, py, pw, qs, bh, ql, u, top = 24, 322, 432, 20, 82, 29, 19.2, 508
     else: px, py, pw, qs, bh, ql, u, top = 440, 32, 366, 17, 72, 24, 16.2, 188
     v = u / 2; N = 16; ox = px + 6 * u + (pw - 22 * u) / 2; oy = top
-    s = f'<defs><radialGradient id="gl"><stop stop-color="#1F4FD8" stop-opacity=".55"/><stop offset="1" stop-color="#1F4FD8" stop-opacity="0"/></radialGradient><linearGradient id="be" x2="0" y2="1"><stop stop-color="{CYAN}" stop-opacity="0"/><stop offset="1" stop-color="{CYAN}" stop-opacity=".8"/></linearGradient></defs><ellipse id="glow" cx="{ox+5*u:.0f}" cy="{oy+11*v:.0f}" rx="{17*u:.0f}" ry="{12*u:.0f}" fill="url(#gl)"/>'
+    s = f'<defs><radialGradient id="gl"><stop stop-color="#1F4FD8" stop-opacity=".72"/><stop offset="1" stop-color="#1F4FD8" stop-opacity="0"/></radialGradient><linearGradient id="be" x2="0" y2="1"><stop stop-color="{CYAN}" stop-opacity="0"/><stop offset="1" stop-color="{CYAN}" stop-opacity=".8"/></linearGradient></defs><ellipse id="glow" cx="{ox+5*u:.0f}" cy="{oy+11*v:.0f}" rx="{17*u:.0f}" ry="{12*u:.0f}" fill="url(#gl)"/>'
     if ph:
         s += lines(["Pritam", "Chavhan"], x - 3, 98, 84, 76, w="800")
         s += text("AI Engineer", x, 228, 34, w="600") + lines(["GenAI developer and", "technical product builder"], x, 262, 24, 31, fill=SOFT)
@@ -65,11 +65,11 @@ def hero(ph):
     win, cands = (12, 3), [(5, 1), (8, 4), (3, 3), (10, 0)]
     # which block is which clause: numbered so that clause 6.7.3 (the 15th) is the one that rises
     for c, r in sorted(((c, r) for r in range(6) for c in range(N) if r * N + c < 94), key=lambda t: (t[0] + t[1], t[0])):
-        d = 1.55 + (c + r) * .075; norm = block(c, r, 15, "#24397A", "#16244F", "#101B3E"); hot = block(c, r, 15, BLUE, "#1D49BE", "#163A9A")
+        d = 1.55 + (c + r) * .075; norm = block(c, r, 15, "#2F4C9E", "#1D3069", "#152350"); hot = block(c, r, 15, BLUE, "#1D49BE", "#163A9A")
         if (c, r) == win:
-            f = block(c, r, 72, "#24397A", "#16244F", "#101B3E"); g = block(c, r, 72, CYAN, "#2F9BD6", "#1E74B0"); bx, by = P(c + .5, r + .5)
+            f = block(c, r, 72, "#2F4C9E", "#1D3069", "#152350"); g = block(c, r, 72, CYAN, "#2F9BD6", "#1E74B0"); bx, by = P(c + .5, r + .5)
             s += f'<g clip-path="url(#pl)"><g class="a"><path id="beam" fill="url(#be)" d="M{bx-u*.8:.1f} {by-58:.1f}V{by-58-(66 if ph else 58):.1f}H{bx+u*.8:.1f}V{by-58:.1f}L{bx:.1f} {by-58+v*.8:.1f}z"/><g class="wn">{f}<g class="g">{g}</g></g></g><g class="b"><g class="cd">{f}<g class="g">{block(c, r, 72, BLUE, "#1D49BE", "#163A9A")}</g></g></g></g>'
-        elif (c, r) in cands: s += f'<g clip-path="url(#pl)"><g class="cd">{block(c, r, 38, "#24397A", "#16244F", "#101B3E")}<g class="g">{block(c, r, 38, BLUE, "#1D49BE", "#163A9A")}</g></g></g>'
+        elif (c, r) in cands: s += f'<g clip-path="url(#pl)"><g class="cd">{block(c, r, 38, "#2F4C9E", "#1D3069", "#152350")}<g class="g">{block(c, r, 38, BLUE, "#1D49BE", "#163A9A")}</g></g></g>'
         else: s += f'<g class="w" style="animation-delay:{d:.2f}s">{norm}<g class="g">{hot}</g></g>'
     ry = oy + 22 * v + (26 if ph else 18); rx = px + 34; hs, bs = (22, 19) if ph else (18.5, 15.5); ld = 26 if ph else 21
     s += f'<g class="a"><g class="re">{tick(px+12, ry+15)}{text("No. Clause 6.7.3 says so.", rx, ry+22, hs, w="600")}{lines(["“No rainwater from the roof shall be", "drained in the adjoining property.”"], rx, ry+22+ld+3, bs, ld, fill=SOFT)}{text("Quote checked word for word", rx, ry+25+3*ld+3, bs, fill=CYAN, w="600")}</g></g>'
