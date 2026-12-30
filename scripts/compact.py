@@ -25,7 +25,8 @@ def corners(x, y, w, h, c=HI, k=12):
 
 # ---------- header: name, what I do, a bridge whose cables light up one by one ----------
 SKILLS = ["RAG", "LLM evals", "Agents", "Python", "TypeScript", "SQL", "Product"]
-def bridge(tx, top, deck, x0, x1, n_l, n_r, k=1.0):
+CABLES = ["RAG", "LLM evals", "Agents", "Guardrails", "Reranking", "Python", "SQL", "TypeScript", "Next.js", "PyTorch", "MediaPipe", "Product"]
+def bridge(tx, top, deck, x0, x1, n_l, n_r, k=1.0, labels=True):
     s = f'<path stroke="#E8C266" stroke-opacity=".45" stroke-dasharray="10 4 2 4" d="M{tx} {top-18}V{deck+46}"/>'
     s += f'<rect x="{tx-5*k:.1f}" y="{top}" width="{10*k:.1f}" height="{deck+40-top}" fill="{PAPER}" stroke="{INK}" stroke-width="1.6"/>'
     s += f'<path fill="none" stroke="{INK}" stroke-width="1.6" d="M{tx-10*k:.1f} {top}L{tx} {top-12*k:.1f}L{tx+10*k:.1f} {top}Z"/>'
@@ -36,8 +37,13 @@ def bridge(tx, top, deck, x0, x1, n_l, n_r, k=1.0):
             q = j / (n - 1); ay = top + 10 + q * (deck - top) * .38; bx = end + (tx + side * 28 * k - end) * q
             css += f"#c{i}{{animation:pl 7s {i*.22:.2f}s infinite}}"
             s += f'<path id="c{i}" stroke="{LINE}" stroke-opacity=".7" stroke-width="1.4" d="M{tx} {ay:.1f}L{bx:.1f} {deck}"/><circle cx="{bx:.1f}" cy="{deck}" r="2" fill="{LINE}"/>'
+            if labels and j < n - 2:  # each long cable carries a skill, written along it
+                ang = math.degrees(math.atan2(ay - deck, tx - bx)); f = .2; lx, ly = bx + (tx - bx) * f, deck + (ay - deck) * f
+                if side > 0: ang += 180
+                css += f"#l{i}{{animation:lb 7s {i*.22:.2f}s infinite}}"
+                s += f'<g id="l{i}" transform="translate({lx:.1f} {ly:.1f}) rotate({ang:.1f})">' + text(CABLES[i % len(CABLES)], 0 if side < 0 else -width(CABLES[i % len(CABLES)], 9.5 * k, "600"), -4, 9.5 * k, fill=SKY, w="600") + "</g>"
             i += 1
-    css = "@keyframes pl{0%,6%{stroke:#B4CDFF;stroke-opacity:.7;stroke-width:1.4}2%{stroke:#FFB627;stroke-opacity:1;stroke-width:3}}" + css
+    css = "@keyframes pl{0%,6%{stroke:#B4CDFF;stroke-opacity:.7;stroke-width:1.4}2%{stroke:#FFB627;stroke-opacity:1;stroke-width:3}}@keyframes lb{0%,6%{fill:#6FC3FF}2%{fill:#FFB627}}" + css
     s += "".join(f'<path stroke="{LINE}" stroke-opacity=".35" d="M{x} {deck+44}q8 -4 16 0t16 0"/>' for x in range(x0 - 30, x1 + 30, 34))
     return s, css
 
@@ -167,4 +173,4 @@ def button(n, label, main=False):
     open(p, "w").write(svg(round(w), 46, label, label, f'<rect x="1" y="1" width="{w-2:.0f}" height="44" rx="10" fill="{HI if main else PAPER}" stroke="{HI if main else LINE}" stroke-opacity="{1 if main else .5}"/>' + text(label, w / 2, 29.5, 19, fill=PAPER if main else INK, w="600", anchor="middle")))
 
 if __name__ == "__main__":
-    for ph in (0, 1): header(ph); board(ph); skills(ph)
+    for ph in (0, 1): header(ph); skills(ph)
