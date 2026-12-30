@@ -6,6 +6,8 @@
   <a href="mailto:pritam14chavhan@gmail.com"><img src="assets/v3/btn-email.svg" height="42" alt="Email me"></a>
 </p>
 
+<p align="center"><sub>AI engineer and product builder &nbsp;·&nbsp; RAG, LLM evaluation, guardrails, agentic AI &nbsp;·&nbsp; Python, SQL, TypeScript, Next.js &nbsp;·&nbsp; PRDs, product analytics, user research &nbsp;·&nbsp; IIT Gandhinagar</sub></p>
+
 <picture><source media="(max-width: 640px)" srcset="assets/v3/solo-phone.svg"><img src="assets/v3/solo.svg" width="100%" alt="Solo projects. KNOT: Every event at IIT Gandhinagar, who&#x27;s going, and an easy way to go together. AI reads the campus inbox. When it isn&#x27;t sure, a person checks. Live used on campus. Tensile: Pull strings out of thin air and play them. 0 audio samples. Mirro: A live whiteboard. AI sorts notes into themes. 0.6 s opens 2,000 objects. Clause Finder: Building law in plain words. No exact quote, no answer. 84% right clause, up from 63%. MedRAG: 616 guideline pages. Cites the page, or says it can&#x27;t. 13/13 questions found."></picture>
 
 <p align="center">
@@ -28,6 +30,8 @@
   <a href="https://github.com/OmRohamare/hotel-oversell"><img src="assets/v3/link-hotel.svg" height="32" alt="Hotel overselling team repo"></a>
   <a href="https://github.com/OmRohamare/Kalpa-Medical-Study"><img src="assets/v3/link-kalpa.svg" height="32" alt="Kalpa Health team repo"></a>
 </p>
+
+<picture><source media="(max-width: 640px)" srcset="assets/v3/how-phone.svg"><img src="assets/v3/how.svg" width="100%" alt="How I work, the same loop on every project. 1. Find the real problem: Talk to people before writing code. KNOT: began with campus events lost in email. Meesho: 15+ stakeholder interviews traced a 20% sales leak. 2. Ship the smallest thing that works: Put it in front of real users early. KNOT: live on campus, shaped by student feedback. Bank triage: shipped the simpler model: it met all 5 client terms. 3. Measure where it fails: Write the test set first, publish the misses. Clause Finder: 19 held-out questions, 63% to 84%. MedRAG: 13/13 found, and it says when evidence is missing."></picture>
 
 <picture><source media="(max-width: 640px)" srcset="assets/v3/toolkit-phone.svg"><img src="assets/v3/toolkit.svg" width="100%" alt="Skills in four groups, each used in a project. AI and LLMs (used in Clause Finder, MedRAG, KNOT, Mirro): RAG, Hybrid search, Reranking, LLM evaluation, Guardrails, Agentic AI, Prompting, Gemini and Claude APIs. ML and data (used in Bank triage, hotel, Kalpa, Retail SQL): Python, SQL, pandas, scikit-learn, PyTorch, Calibration, Power BI, Excel. Building (used in KNOT, Mirro, Tensile): TypeScript, Next.js, React, Node.js, PostgreSQL, Supabase, Redis, WebSockets, MediaPipe, Web Audio. Product (used in KNOT, bank triage, Meesho, Intervue): User research, PRDs, Product analytics, Root-cause analysis, Ship decisions, Stakeholder interviews."></picture>
 
@@ -164,4 +168,4 @@ Two searches, one by meaning and one by keyword, are merged and reranked to five
 </details>
 </details>
 
-<a href="mailto:pritam14chavhan@gmail.com"><picture><source media="(max-width: 640px)" srcset="assets/v3/signoff-phone.svg"><img src="assets/v3/signoff.svg" width="100%" alt="Have a heavy problem? Let&#x27;s build it. Email pritam14chavhan@gmail.com. Drawing title block: drawn by Pritam Chavhan, checked: load-tested, scale 1 to 1, sheet 05 of 05."></picture></a>
+<a href="mailto:pritam14chavhan@gmail.com"><picture><source media="(max-width: 640px)" srcset="assets/v3/signoff-phone.svg"><img src="assets/v3/signoff.svg" width="100%" alt="Have a heavy problem? Let&#x27;s build it. Email pritam14chavhan@gmail.com. Drawing title block: drawn by Pritam Chavhan, checked: load-tested, scale 1 to 1, sheet 06 of 06."></picture></a>
