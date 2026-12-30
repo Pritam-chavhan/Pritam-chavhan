@@ -8,15 +8,23 @@
 
 <p align="center">I find a problem people really have, build the AI product end to end, and test it until I know where it fails.<br>Civil engineering taught me to check that things hold before anyone stands on them. I build AI the same way.</p>
 
-<a href="https://pritamchavhan.vercel.app/#work"><picture><source media="(max-width: 640px)" srcset="assets/v2/projects-phone.svg"><img src="assets/v2/projects.svg" width="100%" alt="Six projects. KNOT: founder, live at IIT Gandhinagar. Tensile: play strings in mid-air, no audio samples. Mirro: realtime whiteboard with an AI facilitator, opens 2,000 objects in 0.6 seconds. Clause Finder: right clause in the top five rose from 63% to 84%. MedRAG: 13 of 13 test questions found. Bank triage, team project: 0 of 240 fraud messages missed."></picture></a>
+<a href="https://pritamchavhan.vercel.app/#work"><picture><source media="(max-width: 640px)" srcset="assets/v2/solo-phone.svg"><img src="assets/v2/solo.svg" width="100%" alt="Solo projects. KNOT: Every event at IIT Gandhinagar, who&#x27;s going, and an easy way to go together. AI reads the campus inbox; when it isn&#x27;t sure, a person checks. Live used on campus. Tensile: Pull strings out of thin air and play them. Sound made live from physics. 0 audio samples. Mirro: Realtime whiteboard. An AI facilitator sorts the notes into themes. 0.6 s to open 2,000 objects. Clause Finder: Building rules in plain words. No exact quote from the law, no answer. 63 to 84% right clause, top five. MedRAG: 616 guideline pages. Cites the page, or says the evidence isn&#x27;t there. 13/13 test questions found."></picture></a>
 
 <p align="center">
   <b>KNOT</b> <a href="https://knot-tau.vercel.app">app</a> / <a href="https://github.com/Pritam-chavhan/knot-showcase">case study</a> &nbsp;|&nbsp;
   <b>Tensile</b> <a href="https://tensile-kappa.vercel.app">play</a> / <a href="https://github.com/Pritam-chavhan/tensile">code</a> &nbsp;|&nbsp;
   <b>Mirro</b> <a href="https://mirro-board.vercel.app">app</a> / <a href="https://github.com/Pritam-chavhan/mirro">code</a><br>
   <b>Clause Finder</b> <a href="https://clause-finder.streamlit.app">app</a> / <a href="https://github.com/Pritam-chavhan/clause-finder">code</a> &nbsp;|&nbsp;
-  <b>MedRAG</b> <a href="https://github.com/Pritam-chavhan/MedRAG">code</a> &nbsp;|&nbsp;
-  <b>Bank triage</b> <a href="https://github.com/OmRohamare/Phish_and_Chips">team repo</a>
+  <b>MedRAG</b> <a href="https://github.com/Pritam-chavhan/MedRAG">code</a>
+</p>
+
+<picture><source media="(max-width: 640px)" srcset="assets/v2/team-phone.svg"><img src="assets/v2/team.svg" width="100%" alt="Team projects, each with my role. Bank triage (my role: product owner): Routes bank support messages to the right desk, or to a person. I wrote the PRD and the safety tests, and made the ship call. 0/240 fraud messages missed. Contract assistant (my role: team lead): Ask about a partner agreement, get the clause word for word or a plain no. Every quote is checked in code. Lead of a team of 4. Hotel overselling (my role: cost model + forecasts): How many extra rooms to sell. I wrote the cost rule and compared four forecasting methods. 73% lower cost, 486 nights. Kalpa Health (my role: business analysis lead): Why bookings grew 5% against an 18% plan. I led the analysis and the board deck. 74% of the gap was the plan."></picture>
+
+<p align="center">
+  <b>Bank triage</b> <a href="https://github.com/OmRohamare/Phish_and_Chips">team repo</a> &nbsp;|&nbsp;
+  <b>Hotel overselling</b> <a href="https://github.com/OmRohamare/hotel-oversell">team repo</a> &nbsp;|&nbsp;
+  <b>Kalpa Health</b> <a href="https://github.com/OmRohamare/Kalpa-Medical-Study">team repo</a> &nbsp;|&nbsp;
+  <b>Contract assistant</b> in progress
 </p>
 
 <picture><source media="(max-width: 640px)" srcset="assets/v2/skills-phone.svg"><img src="assets/v2/skills.svg" width="100%" alt="Skills in four groups, each with the projects that prove it. AI and LLMs (proof: Clause Finder, MedRAG, KNOT, Mirro): RAG, Hybrid search, Reranking, LLM evaluation, Guardrails, Agentic AI, Prompting, Gemini and Claude APIs. ML and data (proof: Bank triage, hotel, Kalpa, Retail SQL): Python, SQL, pandas, scikit-learn, PyTorch, Calibration, Power BI, Excel. Building (proof: KNOT, Mirro, Tensile): TypeScript, Next.js, React, Node.js, PostgreSQL, Supabase, Redis, WebSockets, MediaPipe, Web Audio. Product (proof: KNOT, bank triage, Meesho, Intervue): User research, PRDs, Product analytics, Root-cause analysis, Ship decisions, Stakeholder interviews."></picture>
@@ -100,7 +108,7 @@ Two searches, one by meaning and one by keyword, are merged and reranked to five
 </details>
 
 <details>
-<summary><b>Experience and team projects</b></summary>
+<summary><b>Experience, and more on the team projects</b></summary>
 <br>
 
 <picture><source media="(max-width: 640px)" srcset="assets/impact-phone.svg"><img src="assets/impact.svg" width="100%" alt="66% less operational workload and 40% fewer interview drop-offs at Intervue. More than 25,000 customers reached at Team Innovation. 7th in India at the MeitY product hackathon."></picture>
