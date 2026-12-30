@@ -1,4 +1,4 @@
-<picture><source media="(prefers-reduced-motion: reduce) and (max-width: 640px)" srcset="assets/hero-phone-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg"><source media="(max-width: 640px)" srcset="assets/hero-phone.svg"><img src="assets/hero.svg" width="100%" alt="Pritam Chavhan. Heavy problems go in, working AI products come out. AI engineer and product builder, civil engineer by training, studying at IIT Gandhinagar. KNOT is live and used by students. 0 of 240 fraud messages missed by our bank triage AI. Legal search improved from 63% to 84% in Clause Finder. 7th in India at the MeitY product hackathon."></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (max-width: 640px)" srcset="assets/hero-phone-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg"><source media="(max-width: 640px)" srcset="assets/hero-phone.svg"><img src="assets/hero.svg" width="100%" alt="Pritam Chavhan. Heavy problems go in, working AI products come out. AI engineer and product builder, civil engineer by training, studying at IIT Gandhinagar. KNOT is live and used by students. 0 of 240 fraud messages missed by our bank triage AI. Legal search improved from 63% to 84% in Clause Finder. 7th in India at the MeitY product hackathon. Products shown: KNOT, Mirro, Clause Finder, MedRAG and Tensile."></picture>
 
 <p align="center">
   <a href="https://pritamchavhan.vercel.app"><img src="assets/links/portfolio.svg" height="42" alt="Portfolio"></a>&nbsp;
@@ -19,6 +19,16 @@ Students were missing events buried in campus email. I wrote the PRD, designed t
 `Next.js` `TypeScript` `PostgreSQL` `Supabase` `LLM pipeline`
 
 **[Open KNOT](https://knot-tau.vercel.app)** or **[read the case study](https://github.com/Pritam-chavhan/knot-showcase)**. The code is private because real students use it.
+
+<br>
+
+<a href="https://tensile-kappa.vercel.app"><picture><source media="(max-width: 640px)" srcset="assets/tensile-phone.svg"><img src="assets/tensile.svg" width="100%" alt="Tensile. Pull strings out of thin air and play them with your fingers. Every sound is synthesized live. A real frame from the app at a village chaupal, with glowing strings, and three more of its stages: a paan shop, a highway dhaba and a Diwali rooftop."></picture></a>
+
+Pinch with both hands and pull, and a glowing string stays in the air. Swipe a fingertip through it and it rings, at a pitch set by its length, like a real string under tension. Guitar, harp, sitar and tabla, with a crowd that claps when you play well. Fast strums never skip a string, because each fingertip's path between frames is tested against every string. Hand tracking runs on your device, so no video leaves the browser.
+
+`JavaScript` `MediaPipe` `Web Audio` `AudioWorklet` `Karplus–Strong` `Canvas 2D` `0 dependencies`
+
+**[Play it live](https://tensile-kappa.vercel.app)** or **[read the code](https://github.com/Pritam-chavhan/tensile)**
 
 <br>
 
@@ -117,9 +127,9 @@ Built with classmates at IIT Gandhinagar, from client-style briefs with real or 
 
 ## Skills
 
-<picture><source media="(max-width: 640px)" srcset="assets/skills-phone.svg"><img src="assets/skills.svg" width="100%" alt="Skills against projects. LLM features: KNOT, Mirro, Clause Finder, MedRAG. Search and RAG: Clause Finder, MedRAG. Safety checks: KNOT, Mirro, Clause Finder, MedRAG, Bank triage. Testing AI: Clause Finder, MedRAG, Bank triage, Hotel. Machine learning: Bank triage, Hotel. Full stack: KNOT, Mirro. Data: KNOT, Mirro, Bank triage, Hotel, Kalpa. Product: KNOT, Bank triage, Kalpa."></picture>
+<picture><source media="(max-width: 640px)" srcset="assets/skills-phone.svg"><img src="assets/skills.svg" width="100%" alt="Skills against projects. LLM features: KNOT, Mirro, Clause Finder, MedRAG. Search and RAG: Clause Finder, MedRAG. Safety checks: KNOT, Mirro, Clause Finder, MedRAG, Bank triage. Testing AI: Clause Finder, MedRAG, Bank triage, Hotel. Machine learning: Bank triage, Hotel. Vision and audio: Tensile. Full stack: KNOT, Mirro. Data: KNOT, Mirro, Bank triage, Hotel, Kalpa. Product: KNOT, Bank triage, Kalpa."></picture>
 
-**See the proof:** [PRD for the bank project](https://github.com/OmRohamare/Phish_and_Chips/blob/main/docs/PRD.md), [retail promotions in SQL](https://github.com/Pritam-chavhan/retail-promotions-sql), [the 3D portfolio site](https://github.com/Pritam-chavhan/portfolio).
+**See the proof:** [PRD for the bank project](https://github.com/OmRohamare/Phish_and_Chips/blob/main/docs/PRD.md), [retail promotions in SQL](https://github.com/Pritam-chavhan/retail-promotions-sql), [my portfolio site, a bridge you can play](https://github.com/Pritam-chavhan/portfolio).
 
 <details>
 <summary><b>My commits, drawn as a city</b></summary>
