@@ -1,16 +1,29 @@
-<picture><source media="(prefers-reduced-motion: reduce) and (max-width: 640px)" srcset="assets/hero-phone-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg"><source media="(max-width: 640px)" srcset="assets/hero-phone.svg"><img src="assets/hero.svg" width="100%" alt="Pritam Chavhan. Heavy problems go in, working AI products come out. AI engineer and product builder, civil engineer by training, studying at IIT Gandhinagar. KNOT is live and used by students. 0 of 240 fraud messages missed by our bank triage AI. Legal search improved from 63% to 84% in Clause Finder. 7th in India at the MeitY product hackathon. Products shown: KNOT, Mirro, Clause Finder, MedRAG and Tensile."></picture>
+<a href="https://pritamchavhan.vercel.app"><picture><source media="(max-width: 640px)" srcset="assets/v2/header-phone.svg"><img src="assets/v2/header.svg" width="100%" alt="Pritam Chavhan. AI engineer, GenAI developer and technical product builder. Civil engineer turned AI product builder, founder of KNOT, studying AI-ML and Agentic AI at IIT Gandhinagar. KNOT is live at IIT Gandhinagar. Clause Finder: 63 to 84% right clause in the top five. MedRAG: 13 of 13 test questions. Bank triage: 0 of 240 fraud messages missed. 7th in India at the MeitY product hackathon."></picture></a>
 
 <p align="center">
-  <a href="https://pritamchavhan.vercel.app"><img src="assets/links/portfolio.svg" height="42" alt="Portfolio"></a>&nbsp;
-  <a href="https://linkedin.com/in/pritam-chavhan-8581b6421"><img src="assets/links/linkedin.svg" height="42" alt="LinkedIn"></a>&nbsp;
-  <a href="mailto:pritam14chavhan@gmail.com"><img src="assets/links/email.svg" height="42" alt="Email"></a>
+  <a href="https://pritamchavhan.vercel.app"><img src="assets/v2/btn-portfolio.svg" height="40" alt="Portfolio"></a>&nbsp;
+  <a href="https://linkedin.com/in/pritam-chavhan-8581b6421"><img src="assets/v2/btn-linkedin.svg" height="40" alt="LinkedIn"></a>&nbsp;
+  <a href="mailto:pritam14chavhan@gmail.com"><img src="assets/v2/btn-email.svg" height="40" alt="Email"></a>
 </p>
 
-I find a problem people really have, build the AI product end to end, and test it until I know where it fails. My civil engineering degree taught me to check that things hold before anyone stands on them. I build AI the same way.
+<p align="center">I find a problem people really have, build the AI product end to end, and test it until I know where it fails.<br>Civil engineering taught me to check that things hold before anyone stands on them. I build AI the same way.</p>
 
-**Now:** founder of KNOT, and a full-time PG Diploma in AI-ML and Agentic AI at IIT Gandhinagar until March 2027.
+<a href="https://pritamchavhan.vercel.app/#work"><picture><source media="(max-width: 640px)" srcset="assets/v2/projects-phone.svg"><img src="assets/v2/projects.svg" width="100%" alt="Six projects. KNOT: founder, live at IIT Gandhinagar. Tensile: play strings in mid-air, no audio samples. Mirro: realtime whiteboard with an AI facilitator, opens 2,000 objects in 0.6 seconds. Clause Finder: right clause in the top five rose from 63% to 84%. MedRAG: 13 of 13 test questions found. Bank triage, team project: 0 of 240 fraud messages missed."></picture></a>
 
-## Products I built
+<p align="center">
+  <b>KNOT</b> <a href="https://knot-tau.vercel.app">app</a> / <a href="https://github.com/Pritam-chavhan/knot-showcase">case study</a> &nbsp;|&nbsp;
+  <b>Tensile</b> <a href="https://tensile-kappa.vercel.app">play</a> / <a href="https://github.com/Pritam-chavhan/tensile">code</a> &nbsp;|&nbsp;
+  <b>Mirro</b> <a href="https://mirro-board.vercel.app">app</a> / <a href="https://github.com/Pritam-chavhan/mirro">code</a><br>
+  <b>Clause Finder</b> <a href="https://clause-finder.streamlit.app">app</a> / <a href="https://github.com/Pritam-chavhan/clause-finder">code</a> &nbsp;|&nbsp;
+  <b>MedRAG</b> <a href="https://github.com/Pritam-chavhan/MedRAG">code</a> &nbsp;|&nbsp;
+  <b>Bank triage</b> <a href="https://github.com/OmRohamare/Phish_and_Chips">team repo</a>
+</p>
+
+<picture><source media="(max-width: 640px)" srcset="assets/v2/skills-phone.svg"><img src="assets/v2/skills.svg" width="100%" alt="Skills in four groups, each with the projects that prove it. AI and LLMs (proof: Clause Finder, MedRAG, KNOT, Mirro): RAG, Hybrid search, Reranking, LLM evaluation, Guardrails, Agentic AI, Prompting, Gemini and Claude APIs. ML and data (proof: Bank triage, hotel, Kalpa, Retail SQL): Python, SQL, pandas, scikit-learn, PyTorch, Calibration, Power BI, Excel. Building (proof: KNOT, Mirro, Tensile): TypeScript, Next.js, React, Node.js, PostgreSQL, Supabase, Redis, WebSockets, MediaPipe, Web Audio. Product (proof: KNOT, bank triage, Meesho, Intervue): User research, PRDs, Product analytics, Root-cause analysis, Ship decisions, Stakeholder interviews."></picture>
+
+<details>
+<summary><b>Project deep dives: how each one works, with architecture</b></summary>
+<br>
 
 <a href="https://knot-tau.vercel.app"><picture><source media="(max-width: 640px)" srcset="assets/knot-phone.svg"><img src="assets/knot.svg" width="100%" alt="KNOT. Founder, live at IIT Gandhinagar. AI reads the campus inbox, publishes the events it's sure of, and sends the rest to a person. Screens show example people and events."></picture></a>
 
@@ -84,9 +97,20 @@ Two searches, one by meaning and one by keyword, are merged and reranked to five
 
 </details>
 
-## Team projects
+</details>
 
-Built with classmates at IIT Gandhinagar, from client-style briefs with real or supplied data. Here's what the team achieved, and which part was mine.
+<details>
+<summary><b>Experience and team projects</b></summary>
+<br>
+
+<picture><source media="(max-width: 640px)" srcset="assets/impact-phone.svg"><img src="assets/impact.svg" width="100%" alt="66% less operational workload and 40% fewer interview drop-offs at Intervue. More than 25,000 customers reached at Team Innovation. 7th in India at the MeitY product hackathon."></picture>
+
+- **Intervue**, product operations intern, Nov 2024 to Jan 2025. I automated onboarding, which cut the team's workload by two thirds.
+- **Team Innovation**, growth and product operations associate, Nov 2023 to Sep 2024. I tracked the metrics behind ₹20 lakh+ of daily business.
+- **Meesho DICE Challenge**, business track, Sep 2025. I interviewed more than 15 stakeholders and traced an estimated 20% leak in sales value.
+- **MeitY product hackathon**, Government of India, Jul 2025. My roadmap was for a medical tourism platform.
+
+**Team projects.** Built with classmates at IIT Gandhinagar, from client-style briefs with real or supplied data. Here's what the team achieved, and which part was mine.
 
 <a href="https://github.com/OmRohamare/Phish_and_Chips"><picture><source media="(max-width: 640px)" srcset="assets/bank-triage-phone.svg"><img src="assets/bank-triage.svg" width="100%" alt="Bank support triage, team project. 3,380 test messages flow to seven bank desks or a person, drawn to scale. 0 of 240 fraud messages missed. Rs 3,201 per 1,000 messages, down from Rs 12,000 with people reading everything."></picture></a>
 
@@ -116,20 +140,9 @@ Built with classmates at IIT Gandhinagar, from client-style briefs with real or 
 
 **[See the project](https://github.com/OmRohamare/Kalpa-Medical-Study)** or **[read my write-up](https://github.com/OmRohamare/Kalpa-Medical-Study/blob/main/Writeups/PRITAM_CHAVHAN_Kalpa_Individual_Writeup.md)**
 
-## Experience
-
-<picture><source media="(max-width: 640px)" srcset="assets/impact-phone.svg"><img src="assets/impact.svg" width="100%" alt="66% less operational workload and 40% fewer interview drop-offs at Intervue. More than 25,000 customers reached at Team Innovation. 7th in India at the MeitY product hackathon."></picture>
-
-- **Intervue**, product operations intern, Nov 2024 to Jan 2025. I automated onboarding, which cut the team's workload by two thirds.
-- **Team Innovation**, growth and product operations associate, Nov 2023 to Sep 2024. I tracked the metrics behind ₹20 lakh+ of daily business.
-- **Meesho DICE Challenge**, business track, Sep 2025. I interviewed more than 15 stakeholders and traced an estimated 20% leak in sales value.
-- **MeitY product hackathon**, Government of India, Jul 2025. My roadmap was for a medical tourism platform.
-
-## Skills
-
-<picture><source media="(max-width: 640px)" srcset="assets/skills-phone.svg"><img src="assets/skills.svg" width="100%" alt="Skills against projects. LLM features: KNOT, Mirro, Clause Finder, MedRAG. Search and RAG: Clause Finder, MedRAG. Safety checks: KNOT, Mirro, Clause Finder, MedRAG, Bank triage. Testing AI: Clause Finder, MedRAG, Bank triage, Hotel. Machine learning: Bank triage, Hotel. Vision and audio: Tensile. Full stack: KNOT, Mirro. Data: KNOT, Mirro, Bank triage, Hotel, Kalpa. Product: KNOT, Bank triage, Kalpa."></picture>
-
 **See the proof:** [PRD for the bank project](https://github.com/OmRohamare/Phish_and_Chips/blob/main/docs/PRD.md), [retail promotions in SQL](https://github.com/Pritam-chavhan/retail-promotions-sql), [my portfolio site, a bridge you can play](https://github.com/Pritam-chavhan/portfolio).
+
+</details>
 
 <details>
 <summary><b>My commits, drawn as a city</b></summary>
@@ -139,7 +152,6 @@ Built with classmates at IIT Gandhinagar, from client-style briefs with real or 
 
 <sub>Redrawn twice a day from live GitHub data by <a href="scripts/skyline.py">a script in this repo</a>.</sub>
 </details>
+</details>
 
-## Have a heavy problem?
-
-I'd like to hear about it: **[pritam14chavhan@gmail.com](mailto:pritam14chavhan@gmail.com)** or **[LinkedIn](https://linkedin.com/in/pritam-chavhan-8581b6421)**.
+<p align="center">Have a heavy problem? <b><a href="mailto:pritam14chavhan@gmail.com">pritam14chavhan@gmail.com</a></b> or <b><a href="https://linkedin.com/in/pritam-chavhan-8581b6421">LinkedIn</a></b></p>
