@@ -253,8 +253,8 @@ def linkchip(n, label, kind):
             + text(label, kw + 14, 23.5, 14, fill=INK, w="600") + f'<g transform="translate({w-22:.0f} 14)" stroke="{kc}">{ARROW}</g>')
     os.makedirs(OUT, exist_ok=True); open(os.path.join(OUT, f"link-{n}.svg"), "w").write(svg(round(w), 36, f"{label}, {kind.lower()}", f"{label}, {kind.lower()}", body))
 def button(n, label, main=False):
-    w = width(label, 17, "800") + 52
-    body = f'<rect x="1" y="1" width="{w-2:.0f}" height="44" rx="22" fill="{HI if main else "#0D2150"}" stroke="{HI if main else LINE}" stroke-opacity="{1 if main else .45}"/>' + text(label, 24, 29, 17, fill=BG if main else INK, w="800") + f'<g transform="translate({w-25:.0f} 19)" stroke="{BG if main else HI}">{ARROW}</g>'
+    w = width(label, 17, "800") + 66
+    body = f'<rect x="1" y="1" width="{w-2:.0f}" height="44" rx="22" fill="{HI if main else "#0D2150"}" stroke="{HI if main else LINE}" stroke-opacity="{1 if main else .45}"/>' + text(label, 24, 29, 17, fill=BG if main else INK, w="800") + f'<g transform="translate({w-30:.0f} 19)" stroke="{BG if main else HI}">{ARROW}</g>'
     open(os.path.join(OUT, f"btn-{n}.svg"), "w").write(svg(round(w), 46, label, label, body))
 
 if __name__ == "__main__":
