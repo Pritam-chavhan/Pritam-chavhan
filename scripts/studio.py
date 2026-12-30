@@ -7,17 +7,32 @@ from sheets import wrap, v_knot, v_tensile, v_mirro, v_clause, v_medrag, v_bank,
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "..", "assets", "v3")
 BG, PANEL, PANEL2, INK, SOFT, DIM, HI, SKY, LINE = "#071530", "#0D2150", "#102860", "#F2F6FF", "#B3C3E8", "#7088BC", "#FFB627", "#7CC8FF", "#B4CDFF"
 
+AMB = {  # ambient light behind the glass, per sheet: (x, y, radius, colour), in fractions of the sheet
+    "hero": [(.82, .25, .55, "#FFB627"), (.15, .1, .6, "#6C4BFF"), (.55, .95, .5, "#1FA7FF")],
+    "solo": [(.1, .2, .5, "#7B4DFF"), (.9, .15, .45, "#FF8A3D"), (.5, 1, .55, "#1FA7FF")],
+    "team": [(.9, .2, .5, "#17C3B2"), (.1, .9, .5, "#3D6BFF"), (.5, .1, .4, "#FFB627")],
+    "how": [(.15, .3, .5, "#FFB627"), (.85, .8, .5, "#7B4DFF")],
+    "toolkit": [(.85, .2, .5, "#1FA7FF"), (.1, .85, .5, "#7B4DFF")],
+    "experience": [(.2, .2, .5, "#17C3B2"), (.85, .9, .5, "#FFB627")],
+    "signoff": [(.15, .5, .6, "#FFB627"), (.85, .3, .55, "#FF4D8D")],
+}
 def save(name, W, H, title, desc, body, css="", frame=True):
-    os.makedirs(OUT, exist_ok=True)
+    os.makedirs(OUT, exist_ok=True); key = name.replace("-phone", "")
     g1 = "".join(f"M{x} 0V{H}" for x in range(0, W, 20)) + "".join(f"M0 {y}H{W}" for y in range(0, H, 20))
     g2 = "".join(f"M{x} 0V{H}" for x in range(0, W, 100)) + "".join(f"M0 {y}H{W}" for y in range(0, H, 100))
-    defs = (f'<radialGradient id="vg" cx="50%" cy="35%" r="75%"><stop offset=".55" stop-color="{BG}" stop-opacity="0"/><stop offset="1" stop-color="#030A1C" stop-opacity=".85"/></radialGradient>'
-            f'<linearGradient id="pn" x1="0" y1="0" x2="0" y2="1"><stop stop-color="{PANEL2}"/><stop offset="1" stop-color="{PANEL}"/></linearGradient>'
-            f'<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{LINE}" stop-opacity=".5"/><stop offset=".5" stop-color="{LINE}" stop-opacity=".1"/><stop offset="1" stop-color="{HI}" stop-opacity=".35"/></linearGradient>'
-            f'<filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#000" flood-opacity=".45"/></filter>'
-            f'<clipPath id="pg"><rect width="{W}" height="{H}" rx="20"/></clipPath>')
-    bg = f'<rect width="{W}" height="{H}" fill="{BG}"/><path stroke="{LINE}" stroke-opacity=".045" d="{g1}"/><path stroke="{LINE}" stroke-opacity=".1" d="{g2}"/><rect width="{W}" height="{H}" fill="url(#vg)"/>'
-    fr = f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="20" fill="none" stroke="{LINE}" stroke-opacity=".28"/>' + ticks(W, H) if frame else ""
+    amb = ""; R = max(W, H)
+    for i, (fx, fy, fr, c) in enumerate(AMB.get(key, [])):
+        amb += f'<radialGradient id="am{i}"><stop stop-color="{c}" stop-opacity=".55"/><stop offset=".45" stop-color="{c}" stop-opacity=".18"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient>'
+        css += f"@keyframes dr{i}{{0%,100%{{transform:translate(0,0)}}50%{{transform:translate({(-1)**i*24}px,{(-1)**(i+1)*16}px)}}}}.dr{i}{{animation:dr{i} {16+i*5}s ease-in-out infinite}}"
+    blobs = "".join(f'<circle class="dr{i}" cx="{fx*W:.0f}" cy="{fy*H:.0f}" r="{fr*R:.0f}" fill="url(#am{i})"/>' for i, (fx, fy, fr, c) in enumerate(AMB.get(key, [])))
+    defs = (amb + f'<radialGradient id="vg" cx="50%" cy="40%" r="80%"><stop offset=".6" stop-color="#030A1C" stop-opacity="0"/><stop offset="1" stop-color="#030A1C" stop-opacity=".7"/></radialGradient>'
+            f'<linearGradient id="pn" x1="0" y1="0" x2=".4" y2="1"><stop stop-color="#FFFFFF" stop-opacity=".13"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity=".06"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".035"/></linearGradient>'
+            f'<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFFFFF" stop-opacity=".55"/><stop offset=".35" stop-color="#FFFFFF" stop-opacity=".12"/><stop offset=".75" stop-color="#FFFFFF" stop-opacity=".05"/><stop offset="1" stop-color="{HI}" stop-opacity=".3"/></linearGradient>'
+            f'<linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity=".35"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>'
+            f'<filter id="sh" x="-10%" y="-10%" width="120%" height="135%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#020814" flood-opacity=".55"/></filter>'
+            f'<clipPath id="pg"><rect width="{W}" height="{H}" rx="22"/></clipPath>')
+    bg = f'<rect width="{W}" height="{H}" fill="{BG}"/>{blobs}<path stroke="{LINE}" stroke-opacity=".05" d="{g1}"/><path stroke="{LINE}" stroke-opacity=".1" d="{g2}"/><rect width="{W}" height="{H}" fill="url(#vg)"/>'
+    fr = f'<rect x=".75" y=".75" width="{W-1.5}" height="{H-1.5}" rx="22" fill="none" stroke="url(#rim)" stroke-width="1.5"/>' + ticks(W, H) if frame else ""
     s = svg(W, H, title, desc, f'<defs>{defs}</defs><g clip-path="url(#pg)">{bg}{body}</g>{fr}', css)
     open(os.path.join(OUT, name + ".svg"), "w").write(s); print(name, len(s) // 1024, "KB")
 
@@ -33,7 +48,8 @@ def heading(x, y, num, title, sub, W_right=None, small=False):
     return s
 
 def panel(x, y, w, h, r=14):
-    return f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{r}" fill="url(#pn)" filter="url(#sh)"/><rect x="{x+.5:.1f}" y="{y+.5:.1f}" width="{w-1:.1f}" height="{h-1:.1f}" rx="{r}" fill="none" stroke="url(#rim)"/>'
+    return (f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{r}" fill="#0B1C46" fill-opacity=".55" filter="url(#sh)"/><rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{r}" fill="url(#pn)"/>'
+            f'<rect x="{x+.5:.1f}" y="{y+.5:.1f}" width="{w-1:.1f}" height="{h-1:.1f}" rx="{r}" fill="none" stroke="url(#rim)"/><path stroke="url(#sheen)" stroke-width="1.2" d="M{x+r:.1f} {y+.8:.1f}H{x+w-r:.1f}"/>')
 
 def chip(s, x, y, size=10, ink=SOFT, stroke=LINE, so=".35", fill="none"):
     w = width(s, size, "600") + size * 1.3; h = size * 1.95
@@ -41,7 +57,7 @@ def chip(s, x, y, size=10, ink=SOFT, stroke=LINE, so=".35", fill="none"):
 
 # ===================== 00 hero: a bridge under a load test =====================
 CABLES = ["RAG", "LLM evals", "Agents", "Guardrails", "Reranking", "Python", "SQL", "TypeScript", "Next.js", "PyTorch", "Product", "MediaPipe"]
-STATS = [("Live", "KNOT, my campus app", "at IIT Gandhinagar"), ("63 to 84%", "right clause in top five", "Clause Finder"), ("13/13", "test questions found", "MedRAG"), ("0/240", "fraud messages missed", "bank triage, team"), ("7th", "in India, MeitY", "product hackathon")]
+STATS = [("Live", "KNOT, used by students", "at IIT Gandhinagar"), ("63 to 84%", "right clause in top five", "Clause Finder"), ("13/13", "test questions found", "MedRAG"), ("0/240", "fraud messages missed", "bank triage, team"), ("7th", "in India, MeitY", "product hackathon")]
 
 def bridge(tx, top, deck, x0, x1, nl, nr, T=9.0, k=1.0):
     D = (x1 + 60) - (x0 - 60); css = f"@keyframes tk{{0%{{transform:translateX(0)}}100%{{transform:translateX({D:.0f}px)}}}}.tk{{animation:tk {T}s linear infinite}}"
@@ -82,20 +98,22 @@ def hero(ph):
         s = text("PRITAM CHAVHAN  /  DRAWING SET  /  SHEET 00", m, 44, 10.5, fill=HI, w="600")
         s += text("Pritam", m - 3, 112, 64, w="800") + text("Chavhan", m - 3, 172, 64, w="800")
         s += text("AI ENGINEER  /  GENAI DEVELOPER", m, 208, 12.5, fill=SKY, w="600") + text("TECHNICAL PRODUCT BUILDER", m, 228, 12.5, fill=SKY, w="600")
-        s += text("I build AI products,", m, 274, 22, fill=INK, w="600") + text("then load-test them.", m, 302, 22, fill=HI, w="600")
+        s += text("I build AI products,", m, 270, 22, fill=INK, w="600") + text("then load-test them.", m, 298, 22, fill=HI, w="600")
+        s += text("Founder of KNOT  /  IIT Gandhinagar", m, 324, 11.5, fill=SOFT, w="600")
         s += b + f'<g class="ok">{chip("LOAD TEST PASSED", 200, 506, 9.5, ink=BG, stroke=HI, so="1", fill=HI)[1]}</g>'
-        s += f'<rect y="566" width="{W}" height="{H-566}" fill="#0A1A40"/><path stroke="{LINE}" stroke-opacity=".25" d="M0 566H{W}"/>'
+        s += f'<rect y="566" width="{W}" height="{H-566}" fill="url(#pn)"/><rect y="566" width="{W}" height="{H-566}" fill="#0B1C46" fill-opacity=".35"/><path stroke="url(#sheen)" stroke-width="1.5" d="M0 566H{W}"/>'
         for i, (a, l1, l2) in enumerate(STATS[:4]):
             x = m + (i % 2) * 220; y = 606 + (i // 2) * 76; s += text(a, x, y, 28, fill=HI, w="800") + text(l1, x, y + 20, 11.5, fill=SOFT) + text(l2, x, y + 35, 11.5, fill=DIM)
     else:
         W, H = 840, 470; m = 44
         b, css = bridge(688, 92, 300, 490, 812, 7, 5)
-        s = text("PRITAM CHAVHAN  /  DRAWING SET  /  SHEET 00 OF 05", m, 50, 11, fill=HI, w="600") + text("IIT GANDHINAGAR  /  2026", W - m, 50, 11, fill=DIM, w="600", anchor="end")
+        s = text("PRITAM CHAVHAN  /  DRAWING SET  /  SHEET 00 OF 06", m, 50, 11, fill=HI, w="600") + text("IIT GANDHINAGAR  /  2026", W - m, 50, 11, fill=DIM, w="600", anchor="end")
         s += text("Pritam", m - 4, 132, 76, w="800") + text("Chavhan", m - 4, 204, 76, w="800")
         s += text("AI ENGINEER  /  GENAI DEVELOPER  /  TECHNICAL PRODUCT BUILDER", m, 240, 12, fill=SKY, w="600")
-        s += text("I build AI products,", m, 288, 26, fill=INK, w="600") + text("then load-test them.", m, 322, 26, fill=HI, w="600")
+        s += text("I build AI products,", m, 282, 26, fill=INK, w="600") + text("then load-test them.", m, 314, 26, fill=HI, w="600")
+        s += text("Founder of KNOT  /  IIT Gandhinagar  /  Civil engineer", m, 344, 11.5, fill=SOFT, w="600")
         s += b + f'<g class="ok">{chip("LOAD TEST PASSED", 570, 322, 10, ink=BG, stroke=HI, so="1", fill=HI)[1]}</g>'
-        s += f'<rect y="364" width="{W}" height="{H-364}" fill="#0A1A40"/><path stroke="{LINE}" stroke-opacity=".25" d="M0 364H{W}"/>'
+        s += f'<rect y="364" width="{W}" height="{H-364}" fill="url(#pn)"/><rect y="364" width="{W}" height="{H-364}" fill="#0B1C46" fill-opacity=".35"/><path stroke="url(#sheen)" stroke-width="1.5" d="M0 364H{W}"/>'
         cw = (W - 2 * m) / 5
         for i, (a, l1, l2) in enumerate(STATS):
             x = m + i * cw
@@ -129,7 +147,7 @@ def card(x, y, w, h, p, n, team, lay, vsz):
     if team:
         rw = width("MY ROLE  " + p["role"], 10, "600") + 18
         s += f'<rect x="{X}" y="{yy+9}" width="{rw:.0f}" height="21" rx="10.5" fill="{HI}"/>' + text("MY ROLE", X + 9, yy + 23.5, 10, fill=BG, w="800") + text(p["role"], X + 9 + width("MY ROLE  ", 10, "800"), yy + 23.5, 10, fill=BG, w="600"); yy += 28
-    big = lay == "right"; nsz = 34 if big else (26 if width(p["name"], 26, "800") < Wt - 8 else 21)
+    big = lay == "right"; nsz = 34 if big else (26 if width(p["name"], 26, "800") < Wt - 22 else 21)
     s += text(p["name"], X - 1, yy + (44 if big else 34), nsz, w="800"); yy += 44 if big else 34
     asz = 14 if big else 12.5; lead = asz * 1.42; ab = wrap(p["about"], asz, Wt)
     bottom = y + h - 14; room = int((bottom - 46 - yy - 6) // lead); ab = ab[:max(1, room)]
@@ -191,9 +209,9 @@ def toolkit(ph):
         for it in items:
             w_ = width(it, 12, "600") + 22
             if x + w_ > gw - 16: x = 18; y += 34
-            b += f'<rect x="{x}" y="{y}" width="{w_:.1f}" height="26" rx="13" fill="#0A1A40" stroke="{LINE}" stroke-opacity=".3"/>' + text(it, x + 11, y + 17.5, 12, fill=INK, w="600"); x += w_ + 7
+            b += f'<rect x="{x}" y="{y}" width="{w_:.1f}" height="26" rx="13" fill="#FFFFFF" fill-opacity=".07" stroke="#FFFFFF" stroke-opacity=".22"/>' + text(it, x + 11, y + 17.5, 12, fill=INK, w="600"); x += w_ + 7
         hs.append(y + 44); blocks.append(b)
-    s = heading(m + 4, 58, "03", "Toolkit", None if ph else "Every skill here is used in a project above.", None if ph else W - m - 4, small=ph); y0 = 84
+    s = heading(m + 4, 58, "04", "Toolkit", None if ph else "Every skill here is used in a project above.", None if ph else W - m - 4, small=ph); y0 = 84
     if ph: s += text("Every skill is used in a project above.", m + 6, 80, 12.5, fill=DIM); y0 = 98
     rows = [hs[i:i + cols] for i in range(0, 4, cols)]; y = y0; k = 0
     for r in rows:
@@ -203,7 +221,39 @@ def toolkit(ph):
         y += rh + g
     save("toolkit" + ("-phone" if ph else ""), W, y + 12, "Toolkit", "Skills in four groups, each used in a project. " + " ".join(f"{n} (used in {p}): " + ", ".join(i) + "." for n, p, i in GROUPS), s)
 
-# ===================== 04 experience =====================
+# ===================== 03 how I work =====================
+STEPS = [("Find the real problem", "Talk to people before writing code.", [("KNOT", "began with campus events lost in email"), ("Meesho", "15+ stakeholder interviews traced a 20% sales leak")]),
+         ("Ship the smallest thing that works", "Put it in front of real users early.", [("KNOT", "live on campus, shaped by student feedback"), ("Bank triage", "shipped the simpler model: it met all 5 client terms")]),
+         ("Measure where it fails", "Write the test set first, publish the misses.", [("Clause Finder", "19 held-out questions, 63% to 84%"), ("MedRAG", "13/13 found, and it says when evidence is missing")])]
+def icon(k, x, y):
+    if k == 0: return f'<g fill="none" stroke="{HI}" stroke-width="2"><circle cx="{x+10}" cy="{y+10}" r="8"/><path stroke-linecap="round" d="M{x+16} {y+16}l7 7"/></g>'
+    if k == 1: return f'<g fill="none" stroke="{HI}" stroke-width="2" stroke-linejoin="round"><path d="M{x+2} {y+20}l8-18 8 18M{x+5} {y+14}h10M{x+20} {y+2}v6M{x+17} {y+5}h6"/></g>'
+    return f'<g fill="none" stroke="{HI}" stroke-width="2" stroke-linecap="round"><path d="M{x+1} {y+22}h22M{x+4} {y+18}v-6M{x+10} {y+18}v-12M{x+16} {y+18}v-9M{x+22} {y+18}v-15"/></g>'
+def how(ph):
+    css = "@keyframes ar{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}.ar{animation:ar 2.4s ease-in-out infinite}"
+    if ph:
+        W = 480; m = 16; s = heading(m + 6, 52, "03", "How I work", None, small=True) + text("The same loop on every project, solo or team.", m + 6, 76, 12.5, fill=DIM); y = 96; ch = 182
+        for k, (t, sub, pr) in enumerate(STEPS):
+            s += panel(m, y, W - 2 * m, ch) + icon(k, m + 18, y + 18) + text(f"0{k+1}", W - m - 18, y + 36, 22, fill=DIM, w="800", anchor="end") + text(t, m + 52, y + 36, 18, w="800") + text(sub, m + 18, y + 64, 12.5, fill=SOFT)
+            for j, (p, line) in enumerate(pr):
+                yy = y + 92 + j * 40; s += f'<path stroke="{LINE}" stroke-opacity=".15" d="M{m+18} {yy-12}H{W-m-18}"/>' + text(p, m + 18, yy + 6, 11.5, fill=HI, w="800") + text(line, m + 18, yy + 22, 11.5, fill=SOFT)
+            y += ch + 12
+        H = y + 8
+    else:
+        W = 840; m = 24; g = 16; s = heading(m + 4, 58, "03", "How I work", "The same loop on every project, solo or team.", W - m - 4); cw = (W - 2 * m - 2 * g) / 3; ch = 282; y = 84
+        for k, (t, sub, pr) in enumerate(STEPS):
+            x = m + k * (cw + g); s += panel(x, y, cw, ch) + icon(k, x + 18, y + 20) + text(f"0{k+1}", x + cw - 18, y + 40, 26, fill=DIM, w="800", anchor="end")
+            tl = wrap(t, 19, cw - 36); s += "".join(text(l, x + 18, y + 72 + i * 23, 19, w="800") for i, l in enumerate(tl)); yy = y + 72 + len(tl) * 23
+            s += text(sub, x + 18, yy + 4, 12, fill=SOFT); yy += 26
+            for j, (p, line) in enumerate(pr):
+                s += f'<path stroke="{LINE}" stroke-opacity=".15" d="M{x+18} {yy:.0f}H{x+cw-18:.0f}"/>' + text(p, x + 18, yy + 20, 11.5, fill=HI, w="800")
+                for i, l in enumerate(wrap(line, 11.5, cw - 36)[:2]): s += text(l, x + 18, yy + 37 + i * 15, 11.5, fill=SOFT)
+                yy += 64
+            if k < 2: s += f'<g class="ar"><path fill="none" stroke="{HI}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M{x+cw+3:.0f} {y+ch/2:.0f}h8M{x+cw+8:.0f} {y+ch/2-4:.0f}l4 4-4 4"/></g>'
+        H = y + ch + 26
+    save("how" + ("-phone" if ph else ""), W, H, "How I work", "How I work, the same loop on every project. " + " ".join(f"{k+1}. {t}: {sub} " + " ".join(f"{p}: {l}." for p, l in pr) for k, (t, sub, pr) in enumerate(STEPS)), s, css)
+
+# ===================== 05 experience =====================
 JOBS = [("NOV 2023 TO SEP 2024", "Team Innovation", "Growth and product ops", "25,000+", "customers reached"),
         ("NOV 2024 TO JAN 2025", "Intervue", "Product operations intern", "66%", "less ops workload"),
         ("JUL 2025", "MeitY hackathon", "Product hackathon, Government of India", "7th", "in India"),
@@ -212,7 +262,7 @@ JOBS = [("NOV 2023 TO SEP 2024", "Team Innovation", "Growth and product ops", "2
 def record(ph):
     css = "@keyframes rn{0%{stroke-dashoffset:1}40%,100%{stroke-dashoffset:0}}.rn{stroke-dasharray:1;animation:rn 6s ease-out infinite}@keyframes nd{0%,100%{r:5}50%{r:7}}"
     if ph:
-        W = 480; m = 16; s = heading(m + 6, 52, "04", "Experience", None, small=True) + text("B.Tech Civil Engineering, TCET Mumbai, 2025.", m + 6, 76, 12.5, fill=DIM); y0 = 104; rh = 92
+        W = 480; m = 16; s = heading(m + 6, 52, "05", "Experience", None, small=True) + text("B.Tech Civil Engineering, TCET Mumbai, 2025.", m + 6, 76, 12.5, fill=DIM); y0 = 104; rh = 92
         lx = m + 22; s += f'<path class="rn" pathLength="1" stroke="{HI}" stroke-width="2" d="M{lx} {y0}V{y0+rh*len(JOBS)-40}"/>'
         for i, (d, org, role, n, lab) in enumerate(JOBS):
             y = y0 + i * rh; s += f'<circle cx="{lx}" cy="{y+6}" r="6" fill="{BG}" stroke="{HI}" stroke-width="2"/>'
@@ -220,7 +270,7 @@ def record(ph):
             s += text(n, W - m - 10, y + 36, 24, fill=HI, w="800", anchor="end") + text(lab, W - m - 10, y + 53, 10.5, fill=DIM, anchor="end")
         H = y0 + rh * len(JOBS) - 20
     else:
-        W = 840; m = 24; s = heading(m + 4, 58, "04", "Experience", "B.Tech Civil Engineering, TCET Mumbai, 2025.", W - m - 4); H = 300
+        W = 840; m = 24; s = heading(m + 4, 58, "05", "Experience", "B.Tech Civil Engineering, TCET Mumbai, 2025.", W - m - 4); H = 300
         ly = 120; cw = (W - 2 * m) / 5; s += f'<path class="rn" pathLength="1" stroke="{HI}" stroke-width="2" d="M{m+10} {ly}H{W-m-10}"/>'
         for i, (d, org, role, n, lab) in enumerate(JOBS):
             x = m + i * cw + 10; s += f'<circle cx="{x+6}" cy="{ly}" r="6" fill="{BG}" stroke="{HI}" stroke-width="2"/>'
@@ -233,17 +283,17 @@ def record(ph):
 def titleblock(ph):
     if ph:
         W, H = 480, 330; m = 26
-        s = text("Have a heavy problem?", m, 62, 28, w="800") + text("Let's build it.", m, 98, 28, fill=HI, w="800") + text("pritam14chavhan@gmail.com", m, 130, 15, fill=SKY, w="600")
-        y0 = 160; rows = [("DRAWN BY", "Pritam Chavhan"), ("CHECKED", "Load-tested"), ("SCALE", "1 : 1"), ("SHEET", "05 of 05")]
+        s = text("Have a heavy problem?", m, 62, 28, w="800") + text("Let's build it.", m, 98, 28, fill=HI, w="800") + text("pritam14chavhan@gmail.com", m, 130, 15, fill=INK, w="600")
+        y0 = 160; rows = [("DRAWN BY", "Pritam Chavhan"), ("CHECKED", "Load-tested"), ("SCALE", "1 : 1"), ("SHEET", "06 of 06")]
         for i, (a, b) in enumerate(rows):
-            x = m + (i % 2) * 214; y = y0 + (i // 2) * 66; s += f'<rect x="{x}" y="{y}" width="208" height="60" fill="none" stroke="{LINE}" stroke-opacity=".35"/>' + text(a, x + 12, y + 20, 9.5, fill=DIM, w="600") + text(b, x + 12, y + 44, 15, fill=INK, w="800")
+            x = m + (i % 2) * 214; y = y0 + (i // 2) * 66; s += f'<rect x="{x}" y="{y}" width="208" height="60" fill="#FFFFFF" fill-opacity=".05" stroke="#FFFFFF" stroke-opacity=".25"/>' + text(a, x + 12, y + 20, 9.5, fill=DIM, w="600") + text(b, x + 12, y + 44, 15, fill=INK, w="800")
     else:
         W, H = 840, 210; m = 44
-        s = text("Have a heavy problem?", m, 82, 36, w="800") + text("Let's build it.", m, 126, 36, fill=HI, w="800") + text("pritam14chavhan@gmail.com", m, 164, 16, fill=SKY, w="600")
-        x0 = 470; rows = [("DRAWN BY", "Pritam Chavhan"), ("CHECKED", "Load-tested"), ("SCALE", "1 : 1"), ("SHEET", "05 of 05"), ("DATE", "2026"), ("SET", "Profile")]
+        s = text("Have a heavy problem?", m, 82, 36, w="800") + text("Let's build it.", m, 126, 36, fill=HI, w="800") + text("pritam14chavhan@gmail.com", m, 164, 16, fill=INK, w="600")
+        x0 = 470; rows = [("DRAWN BY", "Pritam Chavhan"), ("CHECKED", "Load-tested"), ("SCALE", "1 : 1"), ("SHEET", "06 of 06"), ("DATE", "2026"), ("SET", "Profile")]
         for i, (a, b) in enumerate(rows):
-            x = x0 + (i % 3) * 112; y = 40 + (i // 3) * 66; s += f'<rect x="{x}" y="{y}" width="112" height="66" fill="none" stroke="{LINE}" stroke-opacity=".35"/>' + text(a, x + 12, y + 22, 9.5, fill=DIM, w="600") + text(b, x + 12, y + 46, 14 if width(b, 14, "800") < 92 else 12, fill=INK, w="800")
-    save("signoff" + ("-phone" if ph else ""), W, H, "Have a heavy problem? Let's build it.", "Have a heavy problem? Let's build it. Email pritam14chavhan@gmail.com. Drawing title block: drawn by Pritam Chavhan, checked: load-tested, scale 1 to 1, sheet 05 of 05.", s)
+            x = x0 + (i % 3) * 112; y = 40 + (i // 3) * 66; s += f'<rect x="{x}" y="{y}" width="112" height="66" fill="#FFFFFF" fill-opacity=".05" stroke="#FFFFFF" stroke-opacity=".25"/>' + text(a, x + 12, y + 22, 9.5, fill=DIM, w="600") + text(b, x + 12, y + 46, 14 if width(b, 14, "800") < 92 else 12, fill=INK, w="800")
+    save("signoff" + ("-phone" if ph else ""), W, H, "Have a heavy problem? Let's build it.", "Have a heavy problem? Let's build it. Email pritam14chavhan@gmail.com. Drawing title block: drawn by Pritam Chavhan, checked: load-tested, scale 1 to 1, sheet 06 of 06.", s)
 
 # ===================== links and buttons =====================
 ARROW = f'<path fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M0 8L8 0M2 0h6v6"/>'
@@ -258,7 +308,7 @@ def button(n, label, main=False):
     open(os.path.join(OUT, f"btn-{n}.svg"), "w").write(svg(round(w), 46, label, label, body))
 
 if __name__ == "__main__":
-    for ph in (0, 1): hero(ph); sheet(0, ph); sheet(1, ph); toolkit(ph); record(ph); titleblock(ph)
+    for ph in (0, 1): hero(ph); sheet(0, ph); sheet(1, ph); how(ph); toolkit(ph); record(ph); titleblock(ph)
     button("portfolio", "Portfolio", True); button("linkedin", "LinkedIn"); button("email", "Email me")
     for n, l, k in [("knot", "KNOT", "LIVE"), ("tensile", "Tensile", "LIVE"), ("mirro", "Mirro", "LIVE"), ("clause", "Clause Finder", "LIVE"),
                     ("knot-case", "KNOT", "CASE"), ("tensile-code", "Tensile", "CODE"), ("mirro-code", "Mirro", "CODE"), ("clause-code", "Clause Finder", "CODE"), ("medrag-code", "MedRAG", "CODE"),
