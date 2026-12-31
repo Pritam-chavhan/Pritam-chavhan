@@ -6,7 +6,9 @@
   <a href="mailto:pritam14chavhan@gmail.com"><img src="assets/v3/btn-email.svg" height="42" alt="Email me"></a>
 </p>
 
-<p align="center"><sub>AI engineer and product builder &nbsp;·&nbsp; RAG, LLM evaluation, guardrails, agentic AI &nbsp;·&nbsp; Python, SQL, TypeScript, Next.js &nbsp;·&nbsp; PRDs, product analytics, user research &nbsp;·&nbsp; IIT Gandhinagar</sub></p>
+<picture><source media="(max-width: 640px)" srcset="assets/v3/skills-phone.svg"><img src="assets/v3/skills.svg" width="100%" alt="Skills in four areas. AI and LLMs: RAG, Hybrid search, Reranking, LLM evaluation, Guardrails, Agentic AI, Prompt design, Gemini and Claude APIs. ML and data: Python, SQL, pandas, scikit-learn, PyTorch, Calibration, Forecasting, Power BI. Full-stack: TypeScript, Next.js, React, Node.js, PostgreSQL, Supabase, Redis, WebSockets. Product: User research, PRDs, Product analytics, Root-cause analysis, Roadmaps, Ship decisions."></picture>
+
+<p align="center"><img src="https://skillicons.dev/icons?i=py,pytorch,sklearn,mysql,ts,nextjs,react,nodejs,postgres,supabase,redis,vercel,git&perline=13" alt="Python, PyTorch, scikit-learn, MySQL, TypeScript, Next.js, React, Node.js, PostgreSQL, Supabase, Redis, Vercel, Git"></p>
 
 <picture><source media="(max-width: 640px)" srcset="assets/v3/solo-phone.svg"><img src="assets/v3/solo.svg" width="100%" alt="Solo projects. KNOT: Every event at IIT Gandhinagar, who&#x27;s going, and an easy way to go together. AI reads the campus inbox. When it isn&#x27;t sure, a person checks. Live used on campus. Tensile: Pull strings out of thin air and play them. 0 audio samples. Mirro: A live whiteboard. AI sorts notes into themes. 0.6 s opens 2,000 objects. Clause Finder: Building law in plain words. No exact quote, no answer. 84% right clause, up from 63%. MedRAG: 616 guideline pages. Cites the page, or says it can&#x27;t. 13/13 questions found."></picture>
 
@@ -15,11 +17,6 @@
   <a href="https://tensile-kappa.vercel.app"><img src="assets/v3/link-tensile.svg" height="32" alt="Tensile, play it live"></a>
   <a href="https://mirro-board.vercel.app"><img src="assets/v3/link-mirro.svg" height="32" alt="Mirro, live app"></a>
   <a href="https://clause-finder.streamlit.app"><img src="assets/v3/link-clause.svg" height="32" alt="Clause Finder, live app"></a>
-  <br>
-  <a href="https://github.com/Pritam-chavhan/knot-showcase"><img src="assets/v3/link-knot-case.svg" height="32" alt="KNOT case study"></a>
-  <a href="https://github.com/Pritam-chavhan/tensile"><img src="assets/v3/link-tensile-code.svg" height="32" alt="Tensile code"></a>
-  <a href="https://github.com/Pritam-chavhan/mirro"><img src="assets/v3/link-mirro-code.svg" height="32" alt="Mirro code"></a>
-  <a href="https://github.com/Pritam-chavhan/clause-finder"><img src="assets/v3/link-clause-code.svg" height="32" alt="Clause Finder code"></a>
   <a href="https://github.com/Pritam-chavhan/MedRAG"><img src="assets/v3/link-medrag-code.svg" height="32" alt="MedRAG code"></a>
 </p>
 
@@ -31,21 +28,22 @@
   <a href="https://github.com/OmRohamare/Kalpa-Medical-Study"><img src="assets/v3/link-kalpa.svg" height="32" alt="Kalpa Health team repo"></a>
 </p>
 
-<picture><source media="(max-width: 640px)" srcset="assets/v3/how-phone.svg"><img src="assets/v3/how.svg" width="100%" alt="How I work, the same loop on every project. 1. Find the real problem: Talk to people before writing code. KNOT: began with campus events lost in email. Meesho: 15+ stakeholder interviews traced a 20% sales leak. 2. Ship the smallest thing that works: Put it in front of real users early. KNOT: live on campus, shaped by student feedback. Bank triage: shipped the simpler model: it met all 5 client terms. 3. Measure where it fails: Write the test set first, publish the misses. Clause Finder: 19 held-out questions, 63% to 84%. MedRAG: 13/13 found, and it says when evidence is missing."></picture>
+<a href="mailto:pritam14chavhan@gmail.com"><picture><source media="(max-width: 640px)" srcset="assets/v3/contact-phone.svg"><img src="assets/v3/contact.svg" width="100%" alt="Have a heavy problem? Let&#x27;s build it. Email pritam14chavhan@gmail.com."></picture></a>
 
-<picture><source media="(max-width: 640px)" srcset="assets/v3/skills-ai-phone.svg"><img src="assets/v3/skills-ai.svg" width="100%" alt="AI and LLM engineering. Retrieval and LLM systems that show their evidence, and say no when they should. Tools: Python, Gemini API, Claude API, BM25, Embeddings, Cross-encoders, Streamlit. RAG and hybrid search: Keyword and meaning search merged by rank fusion (Clause Finder, MedRAG). Reranking: Cross-encoder cuts candidates to the five best passages (MedRAG). LLM evaluation: Held-out test sets: 63% to 84%, and 13 of 13 (Clause Finder, MedRAG). Guardrails: Every quote checked in code before an answer shows (Clause Finder, Build 4). Agentic pipelines: Reads campus mail, publishes sure events, asks a person (KNOT). AI inside products: AI facilitator sorts notes; output validated, undoable (Mirro)."></picture>
-
-<picture><source media="(max-width: 640px)" srcset="assets/v3/skills-ml-phone.svg"><img src="assets/v3/skills-ml.svg" width="100%" alt="Machine learning and data. Models chosen by what they cost when wrong, not by accuracy alone. Tools: pandas, scikit-learn, PyTorch, SQL, DVC, MLflow, Power BI. Classification and calibration: Bank messages routed to 7 desks; 0 of 240 fraud missed (Bank triage). Forecasting and cost models: Compared 4 methods; 73% lower cost over 486 nights (Hotel overselling). Root-cause analysis: 568,007 bookings; 74% of the gap was the plan itself (Kalpa Health). SQL analysis: 20 queries on 1,500 promotion events, findings written up (Retail SQL). ML pipelines: Versioned data and tracked runs with DVC, MLflow, CI (Hotel overselling)."></picture>
-
-<picture><source media="(max-width: 640px)" srcset="assets/v3/skills-build-phone.svg"><img src="assets/v3/skills-build.svg" width="100%" alt="Full-stack product engineering. Shipped, live software that real people use, built end to end. Tools: TypeScript, Next.js, React, Node.js, PostgreSQL, Supabase, Redis. Web apps end to end: Next.js, TypeScript and Supabase, live on campus (KNOT). Privacy in the database: Row-level access rules on every table (KNOT). Realtime collaboration: WebSockets, Yjs and Redis across two synced servers (Mirro). Vision and audio in the browser: Hand tracking plus strings synthesized from physics (Tensile). Performance: Opens a 2,000-object board in 0.6 seconds (Mirro)."></picture>
-
-<picture><source media="(max-width: 640px)" srcset="assets/v3/skills-product-phone.svg"><img src="assets/v3/skills-product.svg" width="100%" alt="Product management. Find the real problem, decide with data, and ship. Tools: User research, PRDs, Analytics, Excel, Roadmaps. Problem discovery: 15+ stakeholder interviews traced a 20% sales leak (Meesho DICE). PRDs and specs: Wrote the PRDs before building (KNOT, Bank triage). Ship decisions: Picked the model that met all 5 client terms (Bank triage). Ops automation: Automated onboarding: 66% less team workload (Intervue). Metrics and growth: Tracked the metrics behind Rs 20 lakh+ daily business (Team Innovation). Roadmaps: 7th in India with a medical tourism roadmap (MeitY hackathon)."></picture>
+<details>
+<summary><b>More: experience, how I work, and how each project is built</b></summary>
+<br>
 
 <picture><source media="(max-width: 640px)" srcset="assets/v3/experience-phone.svg"><img src="assets/v3/experience.svg" width="100%" alt="Experience. NOV 2023 TO SEP 2024: Team Innovation, Growth and product ops. 25,000+ customers reached. NOV 2024 TO JAN 2025: Intervue, Product operations intern. 66% less ops workload. JUL 2025: MeitY hackathon, Product hackathon, Government of India. 7th in India. SEP 2025: Meesho DICE, Business track. 15+ stakeholders interviewed. 2025 TO MAR 2027: IIT Gandhinagar, PG Diploma, AI-ML and Agentic AI. Now full-time, founder of KNOT. B.Tech Civil Engineering, TCET Mumbai, 2025."></picture>
 
-<details>
-<summary><b>Project deep dives: how each one works, with architecture</b></summary>
-<br>
+<picture><source media="(max-width: 640px)" srcset="assets/v3/how-phone.svg"><img src="assets/v3/how.svg" width="100%" alt="How I work, the same loop on every project. 1. Find the real problem: Talk to people before writing code. KNOT: began with campus events lost in email. Meesho: 15+ stakeholder interviews traced a 20% sales leak. 2. Ship the smallest thing that works: Put it in front of real users early. KNOT: live on campus, shaped by student feedback. Bank triage: shipped the simpler model: it met all 5 client terms. 3. Measure where it fails: Write the test set first, publish the misses. Clause Finder: 19 held-out questions, 63% to 84%. MedRAG: 13/13 found, and it says when evidence is missing."></picture>
+
+<p>
+  <a href="https://github.com/Pritam-chavhan/knot-showcase"><img src="assets/v3/link-knot-case.svg" height="32" alt="KNOT case study"></a>
+  <a href="https://github.com/Pritam-chavhan/tensile"><img src="assets/v3/link-tensile-code.svg" height="32" alt="Tensile code"></a>
+  <a href="https://github.com/Pritam-chavhan/mirro"><img src="assets/v3/link-mirro-code.svg" height="32" alt="Mirro code"></a>
+  <a href="https://github.com/Pritam-chavhan/clause-finder"><img src="assets/v3/link-clause-code.svg" height="32" alt="Clause Finder code"></a>
+</p>
 
 <a href="https://knot-tau.vercel.app"><picture><source media="(max-width: 640px)" srcset="assets/knot-phone.svg"><img src="assets/knot.svg" width="100%" alt="KNOT. Founder, live at IIT Gandhinagar. AI reads the campus inbox, publishes the events it's sure of, and sends the rest to a person. Screens show example people and events."></picture></a>
 
@@ -119,12 +117,6 @@ Two searches, one by meaning and one by keyword, are merged and reranked to five
 
 </details>
 
-</details>
-
-<details>
-<summary><b>More detail: each job, and my part in each team project</b></summary>
-<br>
-
 - **Intervue**, product operations intern, Nov 2024 to Jan 2025. I automated onboarding, which cut the team's workload by two thirds.
 - **Team Innovation**, growth and product operations associate, Nov 2023 to Sep 2024. I tracked the metrics behind ₹20 lakh+ of daily business.
 - **Meesho DICE Challenge**, business track, Sep 2025. I interviewed more than 15 stakeholders and traced an estimated 20% leak in sales value.
@@ -162,16 +154,10 @@ Two searches, one by meaning and one by keyword, are merged and reranked to five
 
 **See the proof:** [PRD for the bank project](https://github.com/OmRohamare/Phish_and_Chips/blob/main/docs/PRD.md), [retail promotions in SQL](https://github.com/Pritam-chavhan/retail-promotions-sql), [my portfolio site, a bridge you can play](https://github.com/Pritam-chavhan/portfolio).
 
-</details>
-
-<details>
-<summary><b>My commits, drawn as a city</b></summary>
-<br>
+<h4>My commits, drawn as a city</h4>
 
 <picture><source media="(max-width: 640px)" srcset="https://github.com/Pritam-chavhan/Pritam-chavhan/raw/output/city-phone.svg"><img src="https://github.com/Pritam-chavhan/Pritam-chavhan/raw/output/city.svg" width="100%" alt="My GitHub contributions as a grid that tilts back and grows into a city, one lit window per contribution."></picture>
 
 <sub>Redrawn twice a day from live GitHub data by <a href="scripts/skyline.py">a script in this repo</a>.</sub>
-</details>
-</details>
 
-<a href="mailto:pritam14chavhan@gmail.com"><picture><source media="(max-width: 640px)" srcset="assets/v3/signoff-phone.svg"><img src="assets/v3/signoff.svg" width="100%" alt="Have a heavy problem? Let&#x27;s build it. Email pritam14chavhan@gmail.com. Drawing title block: drawn by Pritam Chavhan, checked: load-tested, scale 1 to 1, sheet 06 of 06."></picture></a>
+</details>
