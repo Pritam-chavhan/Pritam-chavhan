@@ -94,6 +94,65 @@ def figure(big, lab, x, y, w, h, uid):  # no screenshot: the number is the pictu
     sz = min(64, w / max(3.2, len(big) * .62)); s += text(big, x + w / 2, y + h / 2 + sz * .28, sz, fill=ACC, w="800", anchor="middle")
     return s + text(lab, x + w / 2, y + h / 2 + sz * .28 + 26, 12, fill=MUTED, w="600", anchor="middle")
 
+
+def panel(x, y, w, h):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{MEDIA}" stroke="#FFFFFF" stroke-opacity=".08"/>'
+
+def hbars(title, src, rows, x, y, w, h, ref=None, vmax=None, uid=""):
+    """A real result from the project, drawn as a quiet bar chart. rows: (label, value, shown, hi, note)."""
+    s = panel(x, y, w, h); p = 16
+    s += text(title, x + p, y + p + 10, 11, fill=INK, w="600")
+    lw = max(width(r[0], 10.5, "600") for r in rows) + 10; vw = max(width(r[2], 11, "800") for r in rows) + 8
+    bx = x + p + lw; bw = w - 2 * p - lw - vw; top = y + p + 26; bot = y + h - p - 14
+    rh = (bot - top) / len(rows); vmax = vmax or max(r[1] for r in rows); bh = min(12, rh * .5)
+    for i, (lab, v, shown, hi, note) in enumerate(rows):
+        cy = top + rh * i + rh / 2
+        s += text(lab, bx - 10, cy + 3.6, 10.5, fill=INK if hi else MUTED, w="600", anchor="end")
+        s += f'<rect x="{bx}" y="{cy-bh/2:.1f}" width="{bw}" height="{bh:.1f}" rx="{bh/2:.1f}" fill="#FFFFFF" fill-opacity=".04"/>'
+        L = max(bh, bw * min(v, vmax) / vmax)
+        s += f'<rect x="{bx}" y="{cy-bh/2:.1f}" width="{L:.1f}" height="{bh:.1f}" rx="{bh/2:.1f}" fill="{ACC if hi else "#FFFFFF"}" fill-opacity="{1 if hi else .28}"/>'
+        s += text(shown, x + w - p, cy + 4, 11, fill=ACC if hi else INK, w="800", anchor="end")
+        if note: s += text(note, bx + L + 6, cy + 3.4, 9, fill=ACC if hi else DIM, w="600") if L + width(note, 9, "600") + 10 < bw else ""
+    if ref:
+        rv, rl = ref; rx = bx + bw * rv / vmax
+        s += f'<path stroke="{INK}" stroke-opacity=".55" stroke-dasharray="3 3" d="M{rx:.1f} {top-4}V{bot+2}"/>' + text(rl, rx + 4, top - 7, 9, fill=MUTED, w="600")
+    return s + text(src, x + p, y + h - p + 2, 9, fill=DIM, w="600")
+
+def pipeline(x, y, w, h, uid=""):
+    """MedRAG's retrieval path, from its own architecture diagram."""
+    s = panel(x, y, w, h); p = 16; g = 26
+    s += text("How a question is answered", x + p, y + p + 10, 11, fill=INK, w="600")
+    bw = (w - 2 * p - g) / 2; bh = (h - 2 * p - 26 - 20 - 18) / 2; y1 = y + p + 24; y2 = y1 + bh + 20
+    boxes = [(x + p, y1, "616 guideline pages", "2 PDFs, 1,382 chunks", 0), (x + p + bw + g, y1, "Hybrid search", "meaning + keyword", 0),
+             (x + p + bw + g, y2, "Rerank to 5", "cross-encoder", 0), (x + p, y2, "Cited answer", "or 'not enough evidence'", 1)]
+    for bx, by, t1, t2, hi in boxes:
+        s += f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="8" fill="{"#1A1608" if hi else "#151922"}" stroke="{ACC if hi else "#FFFFFF"}" stroke-opacity="{.9 if hi else .14}"/>'
+        s += text(t1, bx + bw / 2, by + bh / 2 - 1, 12, fill=ACC if hi else INK, w="800", anchor="middle") + text(t2, bx + bw / 2, by + bh / 2 + 15, 9.5, fill=MUTED, w="600", anchor="middle")
+    a = f'stroke="{ACC}" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"'
+    mx1 = x + p + bw; ym1 = y1 + bh / 2; s += f'<path {a} d="M{mx1+5:.1f} {ym1:.1f}H{mx1+g-6:.1f}M{mx1+g-11:.1f} {ym1-4:.1f}l5 4l-5 4"/>'
+    cx = x + p + bw + g + bw / 2; s += f'<path {a} d="M{cx:.1f} {y1+bh+4:.1f}V{y2-5:.1f}M{cx-4:.1f} {y2-10:.1f}l4 5l4 -5"/>'
+    ym2 = y2 + bh / 2; s += f'<path {a} d="M{mx1+g-5:.1f} {ym2:.1f}H{mx1+6:.1f}M{mx1+11:.1f} {ym2-4:.1f}l-5 4l5 4"/>'
+    return s + text("Answers only from the five passages it found", x + p, y + h - p + 2, 9, fill=DIM, w="600")
+
+CHART_DESC = {
+    "bank": "Chart: cost per 1,000 messages on the frozen test set. All-human baseline Rs 12,000, keyword rules Rs 59,593, PyTorch model Rs 3,523, shipped model Rs 3,201, against the bank's limit of Rs 12,000.",
+    "hotel": "Chart: cost over 486 hotel nights. Selling no extra rooms EUR 4.83M, flat rule 2.02M, segment table 1.78M, random forest 1.37M but breaks the walk limit, logistic 1.32M, chosen.",
+    "kalpa": "Chart: bookings as a share of plan, January to June 2026. Ahmedabad 93.7%, Hyderabad 91.0%, Pune 90.9%, Bengaluru 89.7%, Chennai 86.0%, Jaipur 76.8%, network 88.8%.",
+    "medrag": "Diagram: 616 guideline pages, then hybrid meaning and keyword search, then rerank to five passages, then a cited answer or 'not enough evidence'.",
+}
+CHARTS = {
+    "bank": lambda x, y, w, h: hbars("Cost per 1,000 messages, frozen test set", "From the team repo: results/final, 3,380 messages",
+        [("All-human baseline", 12000, "Rs 12,000", 0, ""), ("Keyword rules", 59593, "Rs 59,593", 0, ""),
+         ("PyTorch model", 3523, "Rs 3,523", 0, ""), ("Shipped model", 3201, "Rs 3,201", 1, "my ship call")], x, y, w, h, ref=(12000, "bank's limit")),
+    "hotel": lambda x, y, w, h: hbars("Cost over 486 hotel nights, EUR", "From the team repo: proof period, deduplicated",
+        [("Sell no extra rooms", 4.83, "4.83M", 0, ""), ("Flat rule", 2.02, "2.02M", 0, ""), ("Segment table", 1.78, "1.78M", 0, ""),
+         ("Random forest", 1.37, "1.37M", 0, "breaks walk limit"), ("Logistic", 1.32, "1.32M", 1, "chosen")], x, y, w, h),
+    "kalpa": lambda x, y, w, h: hbars("Bookings as a share of plan, Jan to Jun 2026", "From the team repo: 458,002 booked vs 515,740 planned",
+        [("Ahmedabad", 93.7, "93.7%", 0, ""), ("Hyderabad", 91.0, "91.0%", 0, ""), ("Pune", 90.9, "90.9%", 0, ""), ("Bengaluru", 89.7, "89.7%", 0, ""),
+         ("Chennai", 86.0, "86.0%", 0, ""), ("Jaipur", 76.8, "76.8%", 0, ""), ("Network", 88.8, "88.8%", 1, "")], x, y, w, h, ref=(100, "plan"), vmax=100),
+    "medrag": pipeline,
+}
+
 CARDS = {
     "knot": dict(kind="FOUNDER  /  LIVE APP", name="KNOT", desc="Every campus event, who's going, and an easy way to go together. AI reads the campus inbox and asks a person when unsure.", stack="Next.js  /  TypeScript  /  Supabase  /  LLM pipeline", stat=("Live", "used by students at IIT Gandhinagar"), cta="Open the app", media=("shot", "knot-live.jpg", "xMinYMin")),
     "tensile": dict(kind="SOLO  /  LIVE APP", name="Tensile", desc="Pull strings out of thin air and play them. Hand tracking, with sound synthesized from string physics.", stack="MediaPipe  /  Web Audio  /  Canvas", stat=("0", "audio samples, all synthesized"), cta="Play it", media=("shot", "tensile-live.jpg", "xMidYMid")),
@@ -110,7 +169,8 @@ def card(key, ph):
         W = 480; mx, my, mw, mh = 12, 12, 456, 214; X, Wt = 24, 432; Y = mh + 40
     else:
         W = 840; mx, my, mw, mh = 12, 12, 336, 196; X, Wt = 376, 432; Y = 42
-    s = shot(media[1], mx, my, mw, mh, key, media[2]) if media[0] == "shot" else figure(media[1], media[2], mx, my, mw, mh, key)
+    if key in CHARTS: s = CHARTS[key](mx, my, mw, mh)
+    else: s = shot(media[1], mx, my, mw, mh, key, media[2]) if media[0] == "shot" else figure(media[1], media[2], mx, my, mw, mh, key)
     s += text(kind, X, Y, 10.5, fill=ACC, w="600") + text(nm, X - 1, Y + 32, 24, fill=INK, w="800")
     dl = wrap(desc, 13, Wt)[:3]; s += "".join(text(l, X, Y + 58 + i * 19, 13, fill=MUTED) for i, l in enumerate(dl)); yy = Y + 58 + len(dl) * 19 + 4
     s += text(stack, X, yy + 4, 11, fill=DIM, w="600")
@@ -120,7 +180,8 @@ def card(key, ph):
     if ph and width(sn, 20, "800") + width(sl, 11) + cw_ + 40 > Wt:  # move the call to action under the number on narrow cards
         pass
     H = base + 22 if ph else 220
-    save(f"card-{key}" + ("-phone" if ph else ""), W, H, nm, f"{nm}. {kind.title()}. {desc} {sn} {sl}. {cta}.", s)
+    k = kind.lower().replace("  /  ", ", ").replace(" ai", " AI").replace("knot", "KNOT"); k = k[0].upper() + k[1:]
+    save(f"card-{key}" + ("-phone" if ph else ""), W, H, nm, f"{nm}. {k}. {desc} {CHART_DESC.get(key, '')} {sn} {sl}. {cta}.".replace("  ", " "), s)
 
 def button(n, label, main=False):
     w = width(label, 15, "800") + 66; fg = BG if main else INK
