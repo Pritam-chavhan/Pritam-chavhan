@@ -135,7 +135,7 @@ def pipeline(x, y, w, h, uid=""):
     return s + text("Answers only from the five passages it found", x + p, y + h - p + 2, 9, fill=DIM, w="600")
 
 CHART_DESC = {
-    "bank": "Chart: cost per 1,000 messages on the frozen test set. All-human baseline Rs 12,000, keyword rules Rs 59,593, PyTorch model Rs 3,523, shipped model Rs 3,201, against the bank's limit of Rs 12,000.",
+    "bank": "Chart: cost per 1,000 messages on the frozen test set. All-human baseline Rs 12,000, keyword rules Rs 59,593, PyTorch model Rs 3,523, shipped model (my ship call) Rs 3,201, against the bank's limit of Rs 12,000.",
     "hotel": "Chart: cost over 486 hotel nights. Selling no extra rooms EUR 4.83M, flat rule 2.02M, segment table 1.78M, random forest 1.37M but breaks the walk limit, logistic 1.32M, chosen.",
     "kalpa": "Chart: bookings as a share of plan, January to June 2026. Ahmedabad 93.7%, Hyderabad 91.0%, Pune 90.9%, Bengaluru 89.7%, Chennai 86.0%, Jaipur 76.8%, network 88.8%.",
     "medrag": "Diagram: 616 guideline pages, then hybrid meaning and keyword search, then rerank to five passages, then a cited answer or 'not enough evidence'.",
@@ -143,7 +143,7 @@ CHART_DESC = {
 CHARTS = {
     "bank": lambda x, y, w, h: hbars("Cost per 1,000 messages, frozen test set", "From the team repo: results/final, 3,380 messages",
         [("All-human baseline", 12000, "Rs 12,000", 0, ""), ("Keyword rules", 59593, "Rs 59,593", 0, ""),
-         ("PyTorch model", 3523, "Rs 3,523", 0, ""), ("Shipped model", 3201, "Rs 3,201", 1, "my ship call")], x, y, w, h, ref=(12000, "bank's limit")),
+         ("PyTorch model", 3523, "Rs 3,523", 0, ""), ("Shipped, my call", 3201, "Rs 3,201", 1, "")], x, y, w, h, ref=(12000, "bank's limit")),
     "hotel": lambda x, y, w, h: hbars("Cost over 486 hotel nights, EUR", "From the team repo: proof period, deduplicated",
         [("Sell no extra rooms", 4.83, "4.83M", 0, ""), ("Flat rule", 2.02, "2.02M", 0, ""), ("Segment table", 1.78, "1.78M", 0, ""),
          ("Random forest", 1.37, "1.37M", 0, "breaks walk limit"), ("Logistic", 1.32, "1.32M", 1, "chosen")], x, y, w, h),
