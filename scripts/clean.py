@@ -123,8 +123,8 @@ def card(key, ph):
     save(f"card-{key}" + ("-phone" if ph else ""), W, H, nm, f"{nm}. {kind.title()}. {desc} {sn} {sl}. {cta}.", s)
 
 def button(n, label, main=False):
-    w = width(label, 15, "800") + 54; fg = BG if main else INK
-    body = f'<rect x="1" y="1" width="{w-2:.0f}" height="40" rx="10" fill="{ACC if main else "#10131A"}" stroke="{ACC if main else "#FFFFFF"}" stroke-opacity="{1 if main else .16}"/>' + text(label, 20, 26.5, 15, fill=fg, w="800") + arrow(w - 30, 17, fg, .85)
+    w = width(label, 15, "800") + 66; fg = BG if main else INK
+    body = f'<rect x="1" y="1" width="{w-2:.0f}" height="40" rx="10" fill="{ACC if main else "#10131A"}" stroke="{ACC if main else "#FFFFFF"}" stroke-opacity="{1 if main else .16}"/>' + text(label, 20, 26.5, 15, fill=fg, w="800") + arrow(w - 31, 17, fg, .85)
     open(os.path.join(OUT, f"btn-{n}.svg"), "w").write(svg(round(w), 42, label, label, body))
 
 if __name__ == "__main__":
