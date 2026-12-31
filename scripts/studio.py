@@ -116,7 +116,7 @@ def hero(ph):
             x = m + i * cw
             if i: s += f'<path stroke="{LINE}" stroke-opacity=".18" d="M{x-16:.0f} 384V{H-20}"/>'
             s += text(a, x, 414, 28, fill=HI, w="800") + text(l1, x, 436, 11.5, fill=SOFT) + text(l2, x, 452, 11.5, fill=DIM)
-    save("hero" + ("-phone" if ph else ""), W, H, "Pritam Chavhan", "Pritam Chavhan. AI engineer, GenAI developer and technical product builder. I build AI products, then load-test them. A cable-stayed bridge with light running down its cables, each cable naming a skill: " + ", ".join(CABLES) + ". KNOT is live at IIT Gandhinagar. Clause Finder: right clause in the top five rose from 63% to 84%. MedRAG: 13 of 13 test questions found. Bank triage, team project: 0 of 240 fraud messages missed. 7th in India at the MeitY product hackathon.", s, css)
+    save("hero" + ("-phone" if ph else ""), W, H, "Pritam Chavhan", "Pritam Chavhan. AI engineer, GenAI developer and technical product builder. I build AI products, then load-test them. A cable-stayed bridge with light running down its cables. KNOT is live at IIT Gandhinagar. Clause Finder: right clause in the top five rose from 63% to 84%. MedRAG: 13 of 13 test questions found. Bank triage, team project: 0 of 240 fraud messages missed. 7th in India at the MeitY product hackathon.", s, css)
 
 # ===================== 01 solo and 02 team =====================
 SOLO = [
