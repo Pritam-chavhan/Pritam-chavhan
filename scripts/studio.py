@@ -41,6 +41,7 @@ def ticks(W, H):  # drawing-border ticks, like the edge of a real sheet
     return f'<path stroke="{LINE}" stroke-opacity=".35" d="{t}"/>'
 
 def heading(x, y, num, title, sub, W_right=None, small=False):
+    if not num: return text(title, x, y, 30 if not small else 26, fill=INK, w="800") + ((text(sub, W_right, y - 2, 12.5, fill=DIM, anchor="end") if W_right else text(sub, x, y + 22, 12.5, fill=DIM)) if sub else "")
     s = text(num, x, y, 30 if not small else 26, fill=HI, w="800") + text(title, x + width(num, 30 if not small else 26, "800") + 12, y, 30 if not small else 26, fill=INK, w="800")
     if sub:
         if W_right: s += text(sub, W_right, y - 2, 12.5, fill=DIM, anchor="end")
@@ -74,7 +75,7 @@ def bridge(tx, top, deck, x0, x1, nl, nr, T=6.0, k=1.0):
             glow += f'<path class="fl" pathLength="2" style="animation-delay:-{(i*0.27)%3.2:.2f}s" stroke="{HI}" stroke-width="2.4" stroke-linecap="round" d="M{tx} {ay:.1f}L{bx:.1f} {deck}"/>'
             refl += f'<path stroke="{SKY}" stroke-opacity=".08" d="M{tx} {2*deck+16-ay:.1f}L{bx:.1f} {deck+16}"/>'
             cab += f'<circle cx="{bx:.1f}" cy="{deck}" r="1.8" fill="{INK}"/>'
-            if j < (n - 2 if side < 0 else n - 3) and i < len(CABLES):
+            if False:
                 ang = math.degrees(math.atan2(ay - deck, tx - bx)); lx, ly = bx + (tx - bx) * .2, deck + (ay - deck) * .2
                 if side > 0: ang += 180
                 nm = CABLES[i]; lab += f'<g transform="translate({lx:.1f} {ly:.1f}) rotate({ang:.1f})">' + text(nm, 0 if side < 0 else -width(nm, 10 * k, "600"), -5, 10 * k, fill=SKY, w="600") + "</g>"
@@ -91,7 +92,7 @@ def hero(ph):
     if ph:
         W, H = 480, 760; m = 26
         b, css = bridge(338, 352, 488, 140, 460, 7, 5, k=.8)
-        s = text("PRITAM CHAVHAN  /  DRAWING SET  /  SHEET 00", m, 44, 10.5, fill=HI, w="600")
+        s = ""
         s += text("Pritam", m - 3, 112, 64, w="800") + text("Chavhan", m - 3, 172, 64, w="800")
         s += text("AI ENGINEER  /  GENAI DEVELOPER", m, 208, 12.5, fill=SKY, w="600") + text("TECHNICAL PRODUCT BUILDER", m, 228, 12.5, fill=SKY, w="600")
         s += text("I build AI products,", m, 270, 22, fill=INK, w="600") + text("then load-test them.", m, 298, 22, fill=HI, w="600")
@@ -103,15 +104,15 @@ def hero(ph):
     else:
         W, H = 840, 470; m = 44
         b, css = bridge(688, 92, 300, 490, 812, 7, 5)
-        s = text("PRITAM CHAVHAN  /  DRAWING SET  /  SHEET 00 OF 06", m, 50, 11, fill=HI, w="600") + text("IIT GANDHINAGAR  /  2026", W - m, 50, 11, fill=DIM, w="600", anchor="end")
+        s = ""
         s += text("Pritam", m - 4, 132, 76, w="800") + text("Chavhan", m - 4, 204, 76, w="800")
         s += text("AI ENGINEER  /  GENAI DEVELOPER  /  TECHNICAL PRODUCT BUILDER", m, 240, 12, fill=SKY, w="600")
         s += text("I build AI products,", m, 282, 26, fill=INK, w="600") + text("then load-test them.", m, 314, 26, fill=HI, w="600")
         s += text("Founder of KNOT  /  IIT Gandhinagar  /  Civil engineer", m, 344, 11.5, fill=SOFT, w="600")
         s += b
         s += f'<rect y="364" width="{W}" height="{H-364}" fill="url(#pn)"/><rect y="364" width="{W}" height="{H-364}" fill="#0B1C46" fill-opacity=".35"/><path stroke="url(#sheen)" stroke-width="1.5" d="M0 364H{W}"/>'
-        cw = (W - 2 * m) / 5
-        for i, (a, l1, l2) in enumerate(STATS):
+        cw = (W - 2 * m) / 4
+        for i, (a, l1, l2) in enumerate(STATS[:4]):
             x = m + i * cw
             if i: s += f'<path stroke="{LINE}" stroke-opacity=".18" d="M{x-16:.0f} 384V{H-20}"/>'
             s += text(a, x, 414, 28, fill=HI, w="800") + text(l1, x, 436, 11.5, fill=SOFT) + text(l2, x, 452, 11.5, fill=DIM)
@@ -139,7 +140,7 @@ def card(x, y, w, h, p, n, team, lay, vsz):
     else: vx, vy, vw, vh = x + w - vsz - 10, y + 10, vsz, h - 20; X, Y, Wt = x + 22, y + 14, w - vsz - 48
     v, css = p["v"](vx, vy, vw, vh, n); s += v + f'<rect x="{vx:.1f}" y="{vy:.1f}" width="{vw:.1f}" height="{vh:.1f}" rx="9" fill="none" stroke="#fff" stroke-opacity=".08"/>'
     code = ("T-0" if team else "S-0") + str(n); yy = Y + 20
-    s += text(code, X, yy, 10, fill=DIM, w="600") + text(p["tag"], X + width(code, 10, "600") + 10, yy, 10, fill=HI, w="600")
+    s += text(p["tag"], X, yy, 10, fill=HI, w="600")
     if team:
         rw = width("MY ROLE  " + p["role"], 10, "600") + 18
         s += f'<rect x="{X}" y="{yy+9}" width="{rw:.0f}" height="21" rx="10.5" fill="{HI}"/>' + text("MY ROLE", X + 9, yy + 23.5, 10, fill=BG, w="800") + text(p["role"], X + 9 + width("MY ROLE  ", 10, "800"), yy + 23.5, 10, fill=BG, w="600"); yy += 28
@@ -161,7 +162,7 @@ def card(x, y, w, h, p, n, team, lay, vsz):
 
 def sheet(team, ph):
     items = TEAM if team else SOLO; css = ""; body = ""
-    num, title, sub = ("02", "Team work", "Built with classmates at IIT Gandhinagar. My role is on each card.") if team else ("01", "Solo work", "I found the problem, designed it, built it and shipped it.")
+    num, title, sub = ("", "Team projects", "Built with classmates at IIT Gandhinagar. My role is on each card.") if team else ("", "Solo projects", "I found the problem, designed it, built it and shipped it.")
     if ph:
         W = 480; m = 16; body = heading(m + 6, 52, num, title, None, small=True) + "".join(text(l, m + 6, 76 + i * 16, 12.5, fill=DIM) for i, l in enumerate(wrap(sub, 12.5, W - 2 * m - 12)))
         y = 76 + 16 * len(wrap(sub, 12.5, W - 2 * m - 12)) + 10; ch = 246 if team else 222
@@ -319,6 +320,37 @@ def skill_panel(idx, ph):
     AMB["skills-" + key] = [(.9, .1, .5, c), (.05, .95, .45, "#3D6BFF")]
     save(f"skills-{key}" + ("-phone" if ph else ""), W, H, title, f"{title}. {line} Tools: " + ", ".join(n for _, n in tools) + ". " + " ".join(f"{a}: {b} ({w_})." for a, b, w_ in rows), s, css)
 
+# ===================== skills, simple =====================
+SIMPLE = [("AI and LLMs", "#FFB627", ["RAG", "Hybrid search", "Reranking", "LLM evaluation", "Guardrails", "Agentic AI", "Prompt design", "Gemini and Claude APIs"]),
+          ("ML and data", "#7CC8FF", ["Python", "SQL", "pandas", "scikit-learn", "PyTorch", "Calibration", "Forecasting", "Power BI"]),
+          ("Full-stack", "#46E0A2", ["TypeScript", "Next.js", "React", "Node.js", "PostgreSQL", "Supabase", "Redis", "WebSockets"]),
+          ("Product", "#B39BFF", ["User research", "PRDs", "Product analytics", "Root-cause analysis", "Roadmaps", "Ship decisions"])]
+def skills_simple(ph):
+    W = 480 if ph else 840; m = 16 if ph else 24; cols = 2 if ph else 4; g = 12; cw = (W - 2 * m - (cols - 1) * g) / cols
+    s = heading(m + 4, 56, "", "Skills", None if ph else "Four areas, each used in the projects below.", None if ph else W - m - 4, small=ph); y0 = 80
+    blocks = []
+    for name, c, items in SIMPLE:
+        b = f'<rect x="18" y="20" width="4" height="22" rx="2" fill="{c}"/>' + "".join(text(l, 30, 37 + i * 20, 16, w="800") for i, l in enumerate(wrap(name, 16, cw - 44)))
+        y = 37 + 20 * len(wrap(name, 16, cw - 44)) + 6; x = 18
+        for it in items:
+            w_ = width(it, 11.5, "600") + 22
+            if x + w_ > cw - 14: x = 18; y += 33
+            b += f'<rect x="{x:.1f}" y="{y}" width="{w_:.1f}" height="26" rx="13" fill="{c}" fill-opacity=".1" stroke="{c}" stroke-opacity=".45"/>' + text(it, x + 11, y + 17.5, 11.5, fill=INK, w="600"); x += w_ + 6
+        blocks.append((b, y + 44))
+    rows = [blocks[i:i + cols] for i in range(0, 4, cols)]; y = y0
+    for r in rows:
+        rh = max(h for _, h in r)
+        for k, (b, _) in enumerate(r): s += f'<g transform="translate({m + k * (cw + g):.0f} {y})">{panel(0, 0, cw, rh)}{b}</g>'
+        y += rh + g
+    AMB["skills"] = [(.85, .1, .5, "#1FA7FF"), (.1, .9, .5, "#7B4DFF")]
+    save("skills" + ("-phone" if ph else ""), W, y + 10, "Skills", "Skills in four areas. " + " ".join(f"{n}: " + ", ".join(i) + "." for n, _, i in SIMPLE), s)
+
+def contact(ph):
+    W, H = (480, 150) if ph else (840, 120); m = 26 if ph else 40
+    s = text("Have a heavy problem? Let's build it.", m, 58 if ph else 66, 21 if ph else 26, w="800") + text("pritam14chavhan@gmail.com", m, 92 if ph else 94, 14, fill=HI, w="600")
+    AMB["contact"] = [(.1, .5, .6, "#FFB627"), (.9, .5, .5, "#7B4DFF")]
+    save("contact" + ("-phone" if ph else ""), W, H, "Contact", "Have a heavy problem? Let's build it. Email pritam14chavhan@gmail.com.", s)
+
 # ===================== 05 experience =====================
 JOBS = [("NOV 2023 TO SEP 2024", "Team Innovation", "Growth and product ops", "25,000+", "customers reached"),
         ("NOV 2024 TO JAN 2025", "Intervue", "Product operations intern", "66%", "less ops workload"),
@@ -374,7 +406,7 @@ def button(n, label, main=False):
     open(os.path.join(OUT, f"btn-{n}.svg"), "w").write(svg(round(w), 46, label, label, body))
 
 if __name__ == "__main__":
-    for ph in (0, 1): hero(ph); sheet(0, ph); sheet(1, ph); how(ph); [skill_panel(i, ph) for i in range(4)]; record(ph); titleblock(ph)
+    for ph in (0, 1): hero(ph); sheet(0, ph); sheet(1, ph); skills_simple(ph); contact(ph); how(ph); record(ph)
     button("portfolio", "Portfolio", True); button("linkedin", "LinkedIn"); button("email", "Email me")
     for n, l, k in [("knot", "KNOT", "LIVE"), ("tensile", "Tensile", "LIVE"), ("mirro", "Mirro", "LIVE"), ("clause", "Clause Finder", "LIVE"),
                     ("knot-case", "KNOT", "CASE"), ("tensile-code", "Tensile", "CODE"), ("mirro-code", "Mirro", "CODE"), ("clause-code", "Clause Finder", "CODE"), ("medrag-code", "MedRAG", "CODE"),
