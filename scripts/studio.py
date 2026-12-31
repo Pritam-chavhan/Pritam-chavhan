@@ -59,37 +59,33 @@ def chip(s, x, y, size=10, ink=SOFT, stroke=LINE, so=".35", fill="none"):
 CABLES = ["RAG", "LLM evals", "Agents", "Guardrails", "Reranking", "Python", "SQL", "TypeScript", "Next.js", "PyTorch", "Product", "MediaPipe"]
 STATS = [("Live", "KNOT, used by students", "at IIT Gandhinagar"), ("63 to 84%", "right clause in top five", "Clause Finder"), ("13/13", "test questions found", "MedRAG"), ("0/240", "fraud messages missed", "bank triage, team"), ("7th", "in India, MeitY", "product hackathon")]
 
-def bridge(tx, top, deck, x0, x1, nl, nr, T=9.0, k=1.0):
-    D = (x1 + 60) - (x0 - 60); css = f"@keyframes tk{{0%{{transform:translateX(0)}}100%{{transform:translateX({D:.0f}px)}}}}.tk{{animation:tk {T}s linear infinite}}"
-    s = f'<path stroke="{HI}" stroke-opacity=".35" stroke-dasharray="12 4 2 4" d="M{tx} {top-26}V{deck+60}"/>'
-    # cables, each lighting as the truck passes its anchor
-    i = 0; cab = ""; lab = ""
+def bridge(tx, top, deck, x0, x1, nl, nr, T=6.0, k=1.0):
+    """A cable-stayed bridge drawn like a lit model: light runs down each cable in turn, and the water holds a faint reflection."""
+    css = ("@keyframes fl{0%{stroke-dashoffset:1}100%{stroke-dashoffset:-1}}.fl{stroke-dasharray:.12 1.88;animation:fl 3.2s linear infinite}"
+           "@keyframes gw{0%,100%{opacity:.55}50%{opacity:1}}.gw{animation:gw 3.2s ease-in-out infinite}")
+    s = f'<defs><linearGradient id="py" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFFFFF" stop-opacity=".95"/><stop offset="1" stop-color="{SKY}" stop-opacity=".5"/></linearGradient>'
+    s += f'<radialGradient id="glw"><stop stop-color="{HI}" stop-opacity=".55"/><stop offset="1" stop-color="{HI}" stop-opacity="0"/></radialGradient></defs>'
+    s += f'<circle class="gw" cx="{tx}" cy="{top-6}" r="{46*k:.0f}" fill="url(#glw)"/>'
+    i = 0; cab = ""; glow = ""; lab = ""; refl = ""
     for side, n, end in ((-1, nl, x0), (1, nr, x1)):
         for j in range(n):
             q = j / (n - 1); ay = top + 14 + q * (deck - top) * .36; bx = end + (tx + side * 26 * k - end) * q
-            p = ((bx - (x0 - 60)) / D) * 100
-            css += f"@keyframes c{i}{{0%,{max(0,p-1.5):.1f}%,{min(100,p+9):.1f}%,100%{{stroke:{LINE};stroke-opacity:.55;stroke-width:1.3}}{p:.1f}%{{stroke:{HI};stroke-opacity:1;stroke-width:3}}}}#c{i}{{animation:c{i} {T}s linear infinite}}"
-            cab += f'<path id="c{i}" stroke="{LINE}" stroke-opacity=".55" stroke-width="1.3" d="M{tx} {ay:.1f}L{bx:.1f} {deck}"/><circle cx="{bx:.1f}" cy="{deck}" r="2.2" fill="{LINE}"/>'
+            cab += f'<path stroke="{LINE}" stroke-opacity=".5" stroke-width="1.1" d="M{tx} {ay:.1f}L{bx:.1f} {deck}"/>'
+            glow += f'<path class="fl" pathLength="2" style="animation-delay:-{(i*0.27)%3.2:.2f}s" stroke="{HI}" stroke-width="2.4" stroke-linecap="round" d="M{tx} {ay:.1f}L{bx:.1f} {deck}"/>'
+            refl += f'<path stroke="{SKY}" stroke-opacity=".08" d="M{tx} {2*deck+16-ay:.1f}L{bx:.1f} {deck+16}"/>'
+            cab += f'<circle cx="{bx:.1f}" cy="{deck}" r="1.8" fill="{INK}"/>'
             if j < (n - 2 if side < 0 else n - 3) and i < len(CABLES):
                 ang = math.degrees(math.atan2(ay - deck, tx - bx)); lx, ly = bx + (tx - bx) * .2, deck + (ay - deck) * .2
                 if side > 0: ang += 180
-                css += f"@keyframes l{i}{{0%,{max(0,p-1.5):.1f}%,{min(100,p+12):.1f}%,100%{{fill:{SKY}}}{p:.1f}%{{fill:{HI}}}}}#l{i} g{{animation:l{i} {T}s linear infinite}}"
-                nm = CABLES[i]; lab += f'<g id="l{i}" transform="translate({lx:.1f} {ly:.1f}) rotate({ang:.1f})">' + text(nm, 0 if side < 0 else -width(nm, 10 * k, "600"), -5, 10 * k, fill=SKY, w="600") + "</g>"
+                nm = CABLES[i]; lab += f'<g transform="translate({lx:.1f} {ly:.1f}) rotate({ang:.1f})">' + text(nm, 0 if side < 0 else -width(nm, 10 * k, "600"), -5, 10 * k, fill=SKY, w="600") + "</g>"
             i += 1
-    s += cab + lab
-    # pylon and deck
-    s += f'<path fill="{BG}" stroke="{INK}" stroke-width="1.8" d="M{tx-7*k:.1f} {deck+56}L{tx-5*k:.1f} {top}H{tx+5*k:.1f}L{tx+7*k:.1f} {deck+56}Z"/><path fill="none" stroke="{INK}" stroke-width="1.8" d="M{tx-11*k:.1f} {top}L{tx} {top-14*k:.1f}L{tx+11*k:.1f} {top}"/>'
-    s += f'<rect x="{x0-60}" y="{deck}" width="{x1-x0+120}" height="{8*k:.0f}" fill="{BG}" stroke="{INK}" stroke-width="1.8"/>'
-    for px in (x0 - 20, x1 + 20): s += f'<path fill="{BG}" stroke="{INK}" stroke-width="1.6" d="M{px-6} {deck+8*k:.0f}V{deck+56}H{px+6}V{deck+8*k:.0f}"/>'
-    # water
-    wv = "".join(f"q9 -5 18 0t18 0" for _ in range(int((x1 - x0 + 200) / 36) + 2))
-    css += "@keyframes wv{to{transform:translateX(-36px)}}.wv{animation:wv 3s linear infinite}"
-    s += f'<path class="wv" fill="none" stroke="{SKY}" stroke-opacity=".35" d="M{x0-90} {deck+50}{wv}"/><path class="wv" style="animation-duration:4.5s" fill="none" stroke="{SKY}" stroke-opacity=".18" d="M{x0-100} {deck+62}{wv}"/>'
-    # the test truck
-    tr = (f'<g class="tk"><g transform="translate({x0-60-46} {deck-17*k:.1f}) scale({k})"><rect width="30" height="15" rx="2" fill="{HI}"/><path fill="{HI}" d="M31 4h7l5 6v5H31z"/><path fill="{BG}" d="M33 6h4l3.5 4H33z"/>'
-          f'<circle cx="8" cy="16" r="3.2" fill="{BG}" stroke="{HI}" stroke-width="1.6"/><circle cx="36" cy="16" r="3.2" fill="{BG}" stroke="{HI}" stroke-width="1.6"/>' + text("LOAD", 4, 10.5, 7, fill=BG, w="800") + "</g></g>")
-    css += f"@keyframes ok{{0%,80%{{opacity:0}}84%,98%{{opacity:1}}100%{{opacity:0}}}}.ok{{animation:ok {T}s linear infinite}}"
-    return s + tr, css
+    s += refl + cab + glow + lab
+    s += f'<path fill="url(#py)" d="M{tx-6*k:.1f} {deck+56}L{tx-4*k:.1f} {top}H{tx+4*k:.1f}L{tx+6*k:.1f} {deck+56}Z"/><path fill="none" stroke="#fff" stroke-width="1.6" d="M{tx-10*k:.1f} {top}L{tx} {top-14*k:.1f}L{tx+10*k:.1f} {top}"/>'
+    s += f'<rect x="{x0-60}" y="{deck}" width="{x1-x0+120}" height="{6*k:.0f}" rx="1" fill="#E8F0FF"/>'
+    s += "".join(f'<circle class="gw" style="animation-delay:-{(n_*.4)%3:.1f}s" cx="{x}" cy="{deck+3*k:.0f}" r="1.3" fill="{HI}"/>' for n_, x in enumerate(range(x0 - 50, x1 + 60, 22)))
+    for px in (x0 - 20, x1 + 20): s += f'<rect x="{px-4}" y="{deck+6*k:.0f}" width="8" height="{50-6*k:.0f}" fill="#C9D8F5" fill-opacity=".85"/>'
+    s += f'<path stroke="{SKY}" stroke-opacity=".25" d="M{x0-120} {deck+50}H{x1+120}"/><rect x="{x0-120}" y="{deck+50}" width="{x1-x0+240}" height="60" fill="{SKY}" fill-opacity=".04"/>'
+    return s, css
 
 def hero(ph):
     if ph:
@@ -100,7 +96,7 @@ def hero(ph):
         s += text("AI ENGINEER  /  GENAI DEVELOPER", m, 208, 12.5, fill=SKY, w="600") + text("TECHNICAL PRODUCT BUILDER", m, 228, 12.5, fill=SKY, w="600")
         s += text("I build AI products,", m, 270, 22, fill=INK, w="600") + text("then load-test them.", m, 298, 22, fill=HI, w="600")
         s += text("Founder of KNOT  /  IIT Gandhinagar", m, 324, 11.5, fill=SOFT, w="600")
-        s += b + f'<g class="ok">{chip("LOAD TEST PASSED", 200, 506, 9.5, ink=BG, stroke=HI, so="1", fill=HI)[1]}</g>'
+        s += b
         s += f'<rect y="566" width="{W}" height="{H-566}" fill="url(#pn)"/><rect y="566" width="{W}" height="{H-566}" fill="#0B1C46" fill-opacity=".35"/><path stroke="url(#sheen)" stroke-width="1.5" d="M0 566H{W}"/>'
         for i, (a, l1, l2) in enumerate(STATS[:4]):
             x = m + (i % 2) * 220; y = 606 + (i // 2) * 76; s += text(a, x, y, 28, fill=HI, w="800") + text(l1, x, y + 20, 11.5, fill=SOFT) + text(l2, x, y + 35, 11.5, fill=DIM)
@@ -112,14 +108,14 @@ def hero(ph):
         s += text("AI ENGINEER  /  GENAI DEVELOPER  /  TECHNICAL PRODUCT BUILDER", m, 240, 12, fill=SKY, w="600")
         s += text("I build AI products,", m, 282, 26, fill=INK, w="600") + text("then load-test them.", m, 314, 26, fill=HI, w="600")
         s += text("Founder of KNOT  /  IIT Gandhinagar  /  Civil engineer", m, 344, 11.5, fill=SOFT, w="600")
-        s += b + f'<g class="ok">{chip("LOAD TEST PASSED", 570, 322, 10, ink=BG, stroke=HI, so="1", fill=HI)[1]}</g>'
+        s += b
         s += f'<rect y="364" width="{W}" height="{H-364}" fill="url(#pn)"/><rect y="364" width="{W}" height="{H-364}" fill="#0B1C46" fill-opacity=".35"/><path stroke="url(#sheen)" stroke-width="1.5" d="M0 364H{W}"/>'
         cw = (W - 2 * m) / 5
         for i, (a, l1, l2) in enumerate(STATS):
             x = m + i * cw
             if i: s += f'<path stroke="{LINE}" stroke-opacity=".18" d="M{x-16:.0f} 384V{H-20}"/>'
             s += text(a, x, 414, 28, fill=HI, w="800") + text(l1, x, 436, 11.5, fill=SOFT) + text(l2, x, 452, 11.5, fill=DIM)
-    save("hero" + ("-phone" if ph else ""), W, H, "Pritam Chavhan", "Pritam Chavhan. AI engineer, GenAI developer and technical product builder. I build AI products, then load-test them. A cable-stayed bridge carries a test truck; each cable it passes lights up and names a skill: " + ", ".join(CABLES) + ". KNOT is live at IIT Gandhinagar. Clause Finder: right clause in the top five rose from 63% to 84%. MedRAG: 13 of 13 test questions found. Bank triage, team project: 0 of 240 fraud messages missed. 7th in India at the MeitY product hackathon.", s, css)
+    save("hero" + ("-phone" if ph else ""), W, H, "Pritam Chavhan", "Pritam Chavhan. AI engineer, GenAI developer and technical product builder. I build AI products, then load-test them. A cable-stayed bridge with light running down its cables, each cable naming a skill: " + ", ".join(CABLES) + ". KNOT is live at IIT Gandhinagar. Clause Finder: right clause in the top five rose from 63% to 84%. MedRAG: 13 of 13 test questions found. Bank triage, team project: 0 of 240 fraud messages missed. 7th in India at the MeitY product hackathon.", s, css)
 
 # ===================== 01 solo and 02 team =====================
 SOLO = [
@@ -253,6 +249,76 @@ def how(ph):
         H = y + ch + 26
     save("how" + ("-phone" if ph else ""), W, H, "How I work", "How I work, the same loop on every project. " + " ".join(f"{k+1}. {t}: {sub} " + " ".join(f"{p}: {l}." for p, l in pr) for k, (t, sub, pr) in enumerate(STEPS)), s, css)
 
+# ===================== 04 skills: one panel per discipline, every skill with its proof =====================
+SKILLS = [
+    ("ai", "A", "AI and LLM engineering", "Retrieval and LLM systems that show their evidence, and say no when they should.", "#FFB627",
+     [("Py", "Python"), ("Ge", "Gemini API"), ("Cl", "Claude API"), ("BM", "BM25"), ("Em", "Embeddings"), ("CE", "Cross-encoders"), ("St", "Streamlit")],
+     [("RAG and hybrid search", "Keyword and meaning search merged by rank fusion", "Clause Finder, MedRAG"),
+      ("Reranking", "Cross-encoder cuts candidates to the five best passages", "MedRAG"),
+      ("LLM evaluation", "Held-out test sets: 63% to 84%, and 13 of 13", "Clause Finder, MedRAG"),
+      ("Guardrails", "Every quote checked in code before an answer shows", "Clause Finder, Build 4"),
+      ("Agentic pipelines", "Reads campus mail, publishes sure events, asks a person", "KNOT"),
+      ("AI inside products", "AI facilitator sorts notes; output validated, undoable", "Mirro")]),
+    ("ml", "B", "Machine learning and data", "Models chosen by what they cost when wrong, not by accuracy alone.", "#7CC8FF",
+     [("Pd", "pandas"), ("SK", "scikit-learn"), ("PT", "PyTorch"), ("SQ", "SQL"), ("DV", "DVC"), ("MF", "MLflow"), ("BI", "Power BI")],
+     [("Classification and calibration", "Bank messages routed to 7 desks; 0 of 240 fraud missed", "Bank triage"),
+      ("Forecasting and cost models", "Compared 4 methods; 73% lower cost over 486 nights", "Hotel overselling"),
+      ("Root-cause analysis", "568,007 bookings; 74% of the gap was the plan itself", "Kalpa Health"),
+      ("SQL analysis", "20 queries on 1,500 promotion events, findings written up", "Retail SQL"),
+      ("ML pipelines", "Versioned data and tracked runs with DVC, MLflow, CI", "Hotel overselling")]),
+    ("build", "C", "Full-stack product engineering", "Shipped, live software that real people use, built end to end.", "#46E0A2",
+     [("TS", "TypeScript"), ("Nx", "Next.js"), ("Re", "React"), ("No", "Node.js"), ("Pg", "PostgreSQL"), ("Sb", "Supabase"), ("Rd", "Redis")],
+     [("Web apps end to end", "Next.js, TypeScript and Supabase, live on campus", "KNOT"),
+      ("Privacy in the database", "Row-level access rules on every table", "KNOT"),
+      ("Realtime collaboration", "WebSockets, Yjs and Redis across two synced servers", "Mirro"),
+      ("Vision and audio in the browser", "Hand tracking plus strings synthesized from physics", "Tensile"),
+      ("Performance", "Opens a 2,000-object board in 0.6 seconds", "Mirro")]),
+    ("product", "D", "Product management", "Find the real problem, decide with data, and ship.", "#B39BFF",
+     [("Re", "User research"), ("PR", "PRDs"), ("An", "Analytics"), ("Ex", "Excel"), ("Ro", "Roadmaps")],
+     [("Problem discovery", "15+ stakeholder interviews traced a 20% sales leak", "Meesho DICE"),
+      ("PRDs and specs", "Wrote the PRDs before building", "KNOT, Bank triage"),
+      ("Ship decisions", "Picked the model that met all 5 client terms", "Bank triage"),
+      ("Ops automation", "Automated onboarding: 66% less team workload", "Intervue"),
+      ("Metrics and growth", "Tracked the metrics behind Rs 20 lakh+ daily business", "Team Innovation"),
+      ("Roadmaps", "7th in India with a medical tourism roadmap", "MeitY hackathon")]),
+]
+def tool(mono, name, x, y, c):
+    w = width(name, 11.5, "600") + 44
+    return w, (f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="32" rx="9" fill="#FFFFFF" fill-opacity=".06" stroke="#FFFFFF" stroke-opacity=".18"/>'
+               f'<rect x="{x+5:.1f}" y="{y+5:.1f}" width="22" height="22" rx="6" fill="{c}" fill-opacity=".18" stroke="{c}" stroke-opacity=".6"/>' + text(mono, x + 16, y + 20.5, 9.5, fill=c, w="800", anchor="middle") + text(name, x + 34, y + 20.5, 11.5, fill=INK, w="600"))
+def skill_panel(idx, ph):
+    key, letter, title, line, c, tools, rows = SKILLS[idx]; W = 480 if ph else 840; m = 16 if ph else 24
+    css = f"@keyframes sc{{0%{{transform:scaleX(0)}}30%,100%{{transform:none}}}}.sc{{transform-box:fill-box;transform-origin:0 0;animation:sc 5s cubic-bezier(.2,.8,.2,1) infinite}}"
+    s = ""; y = 26
+    if idx == 0:
+        s += heading(m + 4, 58, "04", "Skills", None if ph else "Four disciplines. Every skill shown where I used it.", None if ph else W - m - 4, small=ph); y = 84
+        if ph: s += text("Every skill shown where I used it.", m + 6, 80, 12.5, fill=DIM); y = 98
+    top = y; body = ""; X = m + 22; IW = W - 2 * m - 44
+    body += f'<rect x="{X}" y="{y+18}" width="4" height="40" rx="2" fill="{c}"/>' + text(f"04.{letter}", X + 16, y + 32, 10.5, fill=c, w="800")
+    body += text(title, X + 16, y + 56, 22 if ph else 26, w="800")
+    ll = wrap(line, 12.5, IW - 16); body += "".join(text(l, X + 16, y + 78 + i * 17, 12.5, fill=SOFT) for i, l in enumerate(ll)); y += 78 + 17 * len(ll) + 8
+    tx = X
+    for mono, nm in tools:
+        tw, t = tool(mono, nm, 0, 0, c)
+        if tx + tw > X + IW: tx = X; y += 40
+        body += tool(mono, nm, tx, y, c)[1]; tx += tw + 8
+    y += 50
+    if not ph: body += text("SKILL", X, y, 9.5, fill=DIM, w="800") + text("WHAT I DID", X + 230, y, 9.5, fill=DIM, w="800") + text("WHERE", X + IW, y, 9.5, fill=DIM, w="800", anchor="end"); y += 12
+    for r, (sk, did, where) in enumerate(rows):
+        body += f'<path stroke="#FFFFFF" stroke-opacity=".1" d="M{X} {y}H{X+IW}"/>'
+        if ph:
+            body += text(sk, X, y + 24, 14, w="800") + "".join(text(l, X, y + 43 + i * 16, 12, fill=SOFT) for i, l in enumerate(wrap(did, 12, IW)))
+            nl = len(wrap(did, 12, IW)); body += text(where, X, y + 47 + nl * 16, 10.5, fill=c, w="800"); y += 58 + nl * 16
+        else:
+            body += f'<rect class="sc" style="animation-delay:{r*.12:.2f}s" x="{X}" y="{y+14}" width="3" height="16" rx="1.5" fill="{c}"/>' + text(sk, X + 12, y + 27, 14, w="800")
+            body += text(did, X + 230, y + 27, 12.5, fill=SOFT)
+            ww = width(where, 10.5, "800") + 16; body += f'<rect x="{X+IW-ww:.1f}" y="{y+12}" width="{ww:.1f}" height="21" rx="10.5" fill="{c}" fill-opacity=".14" stroke="{c}" stroke-opacity=".5"/>' + text(where, X + IW - ww / 2, y + 26.5, 10.5, fill=c, w="800", anchor="middle")
+            y += 44
+    y += 14; s += panel(m, top, W - 2 * m, y - top) + body; H = y + 22
+    global AMB
+    AMB["skills-" + key] = [(.9, .1, .5, c), (.05, .95, .45, "#3D6BFF")]
+    save(f"skills-{key}" + ("-phone" if ph else ""), W, H, title, f"{title}. {line} Tools: " + ", ".join(n for _, n in tools) + ". " + " ".join(f"{a}: {b} ({w_})." for a, b, w_ in rows), s, css)
+
 # ===================== 05 experience =====================
 JOBS = [("NOV 2023 TO SEP 2024", "Team Innovation", "Growth and product ops", "25,000+", "customers reached"),
         ("NOV 2024 TO JAN 2025", "Intervue", "Product operations intern", "66%", "less ops workload"),
@@ -308,7 +374,7 @@ def button(n, label, main=False):
     open(os.path.join(OUT, f"btn-{n}.svg"), "w").write(svg(round(w), 46, label, label, body))
 
 if __name__ == "__main__":
-    for ph in (0, 1): hero(ph); sheet(0, ph); sheet(1, ph); how(ph); toolkit(ph); record(ph); titleblock(ph)
+    for ph in (0, 1): hero(ph); sheet(0, ph); sheet(1, ph); how(ph); [skill_panel(i, ph) for i in range(4)]; record(ph); titleblock(ph)
     button("portfolio", "Portfolio", True); button("linkedin", "LinkedIn"); button("email", "Email me")
     for n, l, k in [("knot", "KNOT", "LIVE"), ("tensile", "Tensile", "LIVE"), ("mirro", "Mirro", "LIVE"), ("clause", "Clause Finder", "LIVE"),
                     ("knot-case", "KNOT", "CASE"), ("tensile-code", "Tensile", "CODE"), ("mirro-code", "Mirro", "CODE"), ("clause-code", "Clause Finder", "CODE"), ("medrag-code", "MedRAG", "CODE"),
