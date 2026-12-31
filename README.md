@@ -18,13 +18,15 @@
 
 <a href="https://tensile-kappa.vercel.app"><picture><source media="(max-width: 640px)" srcset="assets/v4/card-tensile-phone.svg"><img src="assets/v4/card-tensile.svg" width="100%" alt="Tensile. Solo, live app. Pull strings out of thin air and play them. Hand tracking, with sound synthesized from string physics. 0 audio samples, all synthesized. Play it."></picture></a>
 
+<a href="https://truss-lab-eight.vercel.app"><picture><source media="(max-width: 640px)" srcset="assets/v4/card-truss-phone.svg"><img src="assets/v4/card-truss.svg" width="100%" alt="Truss Lab. Solo, live app. Build a bridge, then race a genetic algorithm to the cheapest design that still carries a truck. Real physics, all in the browser. 3 of 5 levels where the AI beats the textbook. Play it."></picture></a>
+
 <a href="https://mirro-board.vercel.app"><picture><source media="(max-width: 640px)" srcset="assets/v4/card-mirro-phone.svg"><img src="assets/v4/card-mirro.svg" width="100%" alt="Mirro. Solo, live app. A realtime whiteboard for teams, with an AI facilitator that sorts the notes into themes. 0.6 s to open 2,000 objects. Open the app."></picture></a>
 
 <a href="https://clause-finder.streamlit.app"><picture><source media="(max-width: 640px)" srcset="assets/v4/card-clause-phone.svg"><img src="assets/v4/card-clause.svg" width="100%" alt="Clause Finder. Civil x AI, live app. Gujarat building rules in plain words. If the quote isn&#x27;t in the law word for word, there&#x27;s no answer. 63 to 84% right clause in the top five. Ask a question."></picture></a>
 
 <a href="https://github.com/Pritam-chavhan/MedRAG"><picture><source media="(max-width: 640px)" srcset="assets/v4/card-medrag-phone.svg"><img src="assets/v4/card-medrag.svg" width="100%" alt="MedRAG. Solo, code. Searches 616 guideline pages and cites the page, or says the evidence isn&#x27;t there. Diagram: 616 guideline pages, then hybrid meaning and keyword search, then rerank to five passages, then a cited answer or &#x27;not enough evidence&#x27;. 13/13 test questions found. Read the code."></picture></a>
 
-<p align="center"><sub>Code: <a href="https://github.com/Pritam-chavhan/knot-showcase">KNOT case study</a> · <a href="https://github.com/Pritam-chavhan/tensile">Tensile</a> · <a href="https://github.com/Pritam-chavhan/mirro">Mirro</a> · <a href="https://github.com/Pritam-chavhan/clause-finder">Clause Finder</a> · <a href="https://github.com/Pritam-chavhan/MedRAG">MedRAG</a></sub></p>
+<p align="center"><sub>Code: <a href="https://github.com/Pritam-chavhan/knot-showcase">KNOT case study</a> · <a href="https://github.com/Pritam-chavhan/tensile">Tensile</a> · <a href="https://github.com/Pritam-chavhan/truss-lab">Truss Lab</a> · <a href="https://github.com/Pritam-chavhan/mirro">Mirro</a> · <a href="https://github.com/Pritam-chavhan/clause-finder">Clause Finder</a> · <a href="https://github.com/Pritam-chavhan/MedRAG">MedRAG</a></sub></p>
 
 ## Team projects
 
